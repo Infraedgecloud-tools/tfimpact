@@ -27,6 +27,7 @@ meaning; a rule that needs different semantics gets a new ID.
 ### Fixed
 - Addresses and attribute names in the Markdown report are code spans again. They were
   printed with visible backslashes and backticks.
+- Built with Go 1.27.5, which fixes GO-2026-7052 in `net/http`.
 
 ## [0.2.1] - 2026-10-20
 
