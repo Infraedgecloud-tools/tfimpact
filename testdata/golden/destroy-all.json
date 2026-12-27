@@ -1,4 +1,25 @@
 {
+  "apply": {
+    "failing": [
+      "aws_db_instance.app"
+    ],
+    "left_destroyed": [],
+    "not_applied": [
+      "aws_db_subnet_group.app",
+      "aws_subnet.a",
+      "aws_subnet.b",
+      "aws_vpc.main"
+    ],
+    "still_applied": [
+      "aws_cloudwatch_log_group.keep",
+      "aws_dynamodb_table.orders",
+      "aws_lb.public",
+      "aws_s3_bucket.exports",
+      "aws_sns_topic.alerts"
+    ],
+    "unclear": [],
+    "verdict": "fails"
+  },
   "drift": [],
   "findings": [
     {
@@ -31,7 +52,7 @@
     },
     {
       "domain": "data",
-      "id": "fnd_19f9eaa4b49931cd",
+      "id": "fnd_2c8490d578a90bc8",
       "line": null,
       "metadata": {
         "action_reason": "delete_because_no_resource_config",
@@ -44,7 +65,7 @@
           "a final snapshot will be taken first, so the data can be restored"
         ]
       },
-      "observed": "The RDS database instance is destroyed because it is no longer in the configuration. Automated backups are disabled (`backup_retention_period` = 0). Deletion protection is on, so AWS will refuse the delete and the apply will fail before anything is lost; a final snapshot will be taken first, so the data can be restored.",
+      "observed": "This apply cannot delete it (see PLAN-FAIL-001), so the data survives until that is cleared; an apply after that loses it. The RDS database instance is destroyed because it is no longer in the configuration. Automated backups are disabled (`backup_retention_period` = 0). Deletion protection is on, so AWS will refuse the delete and the apply will fail before anything is lost; a final snapshot will be taken first, so the data can be restored.",
       "path": "aws_db_instance.app",
       "product": "tfimpact",
       "recommendation": "If removing it is intended, take a backup or snapshot first and keep it until the change has settled. If it was renamed or moved in code, add a `moved` block instead of recreating it.",
@@ -58,7 +79,31 @@
         "data-loss",
         "destroy"
       ],
-      "title": "`aws_db_instance.app` will be destroyed, losing the database and everything stored in it"
+      "title": "`aws_db_instance.app` is planned for destruction, which would lose the database and everything stored in it"
+    },
+    {
+      "domain": "apply",
+      "id": "fnd_044939a2682f5b55",
+      "line": null,
+      "metadata": {
+        "error": "InvalidParameterCombination: Cannot delete protected DB Instance",
+        "resource_type": "aws_db_instance",
+        "step": "delete"
+      },
+      "observed": "`deletion_protection` is on, so AWS refuses the delete. Terraform plans this without complaint; the apply stops with `InvalidParameterCombination: Cannot delete protected DB Instance`.",
+      "path": "aws_db_instance.app",
+      "product": "tfimpact",
+      "recommendation": "If it really should go, turn `deletion_protection` off and apply that on its own first.",
+      "rule_id": "PLAN-FAIL-001",
+      "severity": "high",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_db_instance",
+        "apply-fails"
+      ],
+      "title": "The apply will fail at `aws_db_instance.app`, when deleting it"
     },
     {
       "domain": "data",
@@ -266,7 +311,7 @@
     "uploaded": false
   },
   "routine": [],
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "source": {
     "format_version": "1.2",
     "kind": "terraform-plan",
@@ -288,18 +333,18 @@
       "tag_only": 0
     },
     "excluded_files": 0,
-    "findings": 10,
+    "findings": 11,
     "resources": 10,
     "scanned_files": 1,
     "severity": {
       "critical": 1,
-      "high": 2,
+      "high": 3,
       "low": 2,
       "medium": 5
     },
     "skipped_files": 0,
     "suppressed_findings": 0,
-    "total_findings": 10
+    "total_findings": 11
   },
   "tool": "tfimpact",
   "tool_version": "test"

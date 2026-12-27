@@ -1,0 +1,21 @@
+{
+  "completed": [
+    {
+      "action": "delete",
+      "address": "aws_iam_role.app"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "creating IAM Role (app): operation error IAM: CreateRole, https response error StatusCode: 409, EntityAlreadyExists: Role with name app already exists."
+  ],
+  "failed": [
+    {
+      "action": "create",
+      "address": "aws_iam_role.application"
+    }
+  ]
+}

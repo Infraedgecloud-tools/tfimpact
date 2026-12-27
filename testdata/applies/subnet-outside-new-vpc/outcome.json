@@ -1,0 +1,21 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "aws_vpc.v"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "creating EC2 Subnet: operation error EC2: CreateSubnet, https response error StatusCode: 400, api error InvalidSubnet.Range: The CIDR '10.1.0.0/24' is invalid."
+  ],
+  "failed": [
+    {
+      "action": "create",
+      "address": "aws_subnet.a"
+    }
+  ]
+}

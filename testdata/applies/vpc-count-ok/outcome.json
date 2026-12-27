@@ -1,0 +1,34 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "aws_security_group.g[0]"
+    },
+    {
+      "action": "create",
+      "address": "aws_security_group.g[1]"
+    },
+    {
+      "action": "create",
+      "address": "aws_subnet.s[0]"
+    },
+    {
+      "action": "create",
+      "address": "aws_subnet.s[1]"
+    },
+    {
+      "action": "create",
+      "address": "aws_vpc.v[0]"
+    },
+    {
+      "action": "create",
+      "address": "aws_vpc.v[1]"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

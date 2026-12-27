@@ -35,3 +35,17 @@ attr = "metadata_options[0].http_tokens"
 unsafe = "optional"
 message = "IMDSv1 is allowed (`http_tokens` = optional), which weakens protection against credential theft via SSRF"
 severity = "medium"
+
+[[blocker]]
+certain = true
+error = "OperationNotPermitted: The instance may not be terminated"
+message = "`disable_api_termination` is on, so AWS refuses to terminate the instance"
+fix = "If it really should go, turn `disable_api_termination` off and apply that on its own first."
+
+[[blocker.when]]
+attr = "disable_api_termination"
+equals = true
+
+[[blocker.when]]
+attr = "force_destroy"
+not_equals = true

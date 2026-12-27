@@ -1,0 +1,14 @@
+{
+  "completed": [
+    {
+      "action": "delete",
+      "address": "aws_db_instance.db"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

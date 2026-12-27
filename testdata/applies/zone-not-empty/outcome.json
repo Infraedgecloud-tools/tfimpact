@@ -1,0 +1,17 @@
+{
+  "completed": [
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "deleting Route53 Hosted Zone (X5X46VPUMXXSXVZ1XS6QR8): operation error Route 53: DeleteHostedZone, https response error StatusCode: 400, HostedZoneNotEmpty: The hosted zone contains resource records that are not SOA or NS records."
+  ],
+  "failed": [
+    {
+      "action": "delete",
+      "address": "aws_route53_zone.z"
+    }
+  ]
+}

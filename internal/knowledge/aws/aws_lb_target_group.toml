@@ -1,0 +1,20 @@
+type = "aws_lb_target_group"
+display = "load balancer target group"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lb_target_group"
+identity = ["name"]
+
+[[unique]]
+attrs = ["name"]
+error = "DuplicateTargetGroupName"
+
+[[in_use]]
+by = "aws_lb_listener"
+attrs = ["default_action.target_group_arn", "default_action.forward.target_group.arn"]
+key = "arn"
+error = "ResourceInUse: Target group is currently in use by a listener or a rule"
+
+[[in_use]]
+by = "aws_lb_listener_rule"
+attrs = ["action.target_group_arn", "action.forward.target_group.arn"]
+key = "arn"
+error = "ResourceInUse: Target group is currently in use by a listener or a rule"

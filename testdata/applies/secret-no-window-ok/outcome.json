@@ -1,0 +1,22 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "aws_secretsmanager_secret.s"
+    },
+    {
+      "action": "delete",
+      "address": "aws_secretsmanager_secret.s"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    },
+    {
+      "action": "update",
+      "address": "terraform_data.v"
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

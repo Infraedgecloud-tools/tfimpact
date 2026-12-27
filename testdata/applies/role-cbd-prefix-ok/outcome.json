@@ -1,0 +1,18 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "aws_iam_role.app"
+    },
+    {
+      "action": "delete",
+      "address": "aws_iam_role.app"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

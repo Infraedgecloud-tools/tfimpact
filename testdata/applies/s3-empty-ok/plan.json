@@ -1,0 +1,665 @@
+{
+  "applyable": true,
+  "complete": true,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "expressions": {
+          "access_key": {
+            "constant_value": "testing"
+          },
+          "default_tags": [
+            {
+              "tags": {
+                "references": [
+                  "var.cost_centre"
+                ]
+              }
+            }
+          ],
+          "region": {
+            "constant_value": "eu-west-2"
+          },
+          "s3_use_path_style": {
+            "constant_value": true
+          },
+          "secret_key": {
+            "constant_value": "testing"
+          },
+          "skip_credentials_validation": {
+            "constant_value": true
+          },
+          "skip_metadata_api_check": {
+            "constant_value": true
+          },
+          "skip_requesting_account_id": {
+            "constant_value": true
+          }
+        },
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "name": "aws",
+        "version_constraint": "~> 6.0"
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_ssm_parameter.bystander",
+          "expressions": {
+            "description": {
+              "constant_value": "v2"
+            },
+            "name": {
+              "constant_value": "/bystander"
+            },
+            "type": {
+              "constant_value": "String"
+            },
+            "value": {
+              "constant_value": "x"
+            }
+          },
+          "mode": "managed",
+          "name": "bystander",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_ssm_parameter"
+        }
+      ],
+      "variables": {
+        "cost_centre": {
+          "default": "platform"
+        }
+      }
+    }
+  },
+  "errored": false,
+  "format_version": "1.2",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_ssm_parameter.bystander",
+          "identity": {
+            "account_id": "",
+            "name": "/bystander",
+            "region": "eu-west-2"
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "bystander",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "tags": {},
+            "tags_all": {},
+            "value": true,
+            "value_wo": true
+          },
+          "type": "aws_ssm_parameter",
+          "values": {
+            "allowed_pattern": "",
+            "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+            "data_type": "text",
+            "description": "v2",
+            "has_value_wo": false,
+            "id": "/bystander",
+            "insecure_value": null,
+            "key_id": "",
+            "name": "/bystander",
+            "overwrite": null,
+            "region": "eu-west-2",
+            "tags": {},
+            "tags_all": {
+              "CostCentre": "platform",
+              "Project": "fixture"
+            },
+            "tier": "Standard",
+            "type": "String",
+            "value": "x",
+            "value_wo": null,
+            "value_wo_version": null
+          }
+        }
+      ]
+    }
+  },
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.13.3",
+    "values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "aws_s3_bucket.logs",
+            "identity": {
+              "account_id": "",
+              "bucket": "fixture-logs",
+              "region": "eu-west-2"
+            },
+            "identity_schema_version": 0,
+            "mode": "managed",
+            "name": "logs",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "cors_rule": [],
+              "grant": [
+                {
+                  "permissions": [
+                    false
+                  ]
+                }
+              ],
+              "lifecycle_rule": [],
+              "logging": [],
+              "object_lock_configuration": [],
+              "replication_configuration": [],
+              "server_side_encryption_configuration": [],
+              "tags": {},
+              "tags_all": {},
+              "versioning": [
+                {}
+              ],
+              "website": []
+            },
+            "type": "aws_s3_bucket",
+            "values": {
+              "acceleration_status": "",
+              "acl": null,
+              "arn": "arn:aws:s3:::fixture-logs",
+              "bucket": "fixture-logs",
+              "bucket_domain_name": "fixture-logs.s3.amazonaws.com",
+              "bucket_namespace": "global",
+              "bucket_prefix": "",
+              "bucket_region": "eu-west-2",
+              "bucket_regional_domain_name": "fixture-logs.s3.eu-west-2.amazonaws.com",
+              "cors_rule": [],
+              "force_destroy": false,
+              "grant": [
+                {
+                  "id": "75aa57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a",
+                  "permissions": [
+                    "FULL_CONTROL"
+                  ],
+                  "type": "CanonicalUser",
+                  "uri": ""
+                }
+              ],
+              "hosted_zone_id": "Z3GKZC51ZF0DB4",
+              "id": "fixture-logs",
+              "lifecycle_rule": [],
+              "logging": [],
+              "object_lock_configuration": [],
+              "object_lock_enabled": false,
+              "policy": "",
+              "region": "eu-west-2",
+              "replication_configuration": [],
+              "request_payer": "",
+              "server_side_encryption_configuration": [],
+              "tags": {},
+              "tags_all": {},
+              "timeouts": null,
+              "versioning": [
+                {
+                  "enabled": false,
+                  "mfa_delete": false
+                }
+              ],
+              "website": [],
+              "website_domain": null,
+              "website_endpoint": null
+            }
+          },
+          {
+            "address": "aws_ssm_parameter.bystander",
+            "identity": {
+              "account_id": "",
+              "name": "/bystander",
+              "region": "eu-west-2"
+            },
+            "identity_schema_version": 0,
+            "mode": "managed",
+            "name": "bystander",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "tags": {},
+              "tags_all": {},
+              "value": true,
+              "value_wo": true
+            },
+            "type": "aws_ssm_parameter",
+            "values": {
+              "allowed_pattern": "",
+              "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+              "data_type": "text",
+              "description": "v1",
+              "has_value_wo": false,
+              "id": "/bystander",
+              "insecure_value": null,
+              "key_id": "",
+              "name": "/bystander",
+              "overwrite": null,
+              "region": "eu-west-2",
+              "tags": {},
+              "tags_all": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "tier": "Standard",
+              "type": "String",
+              "value": "x",
+              "value_wo": null,
+              "value_wo_version": null,
+              "version": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "resource_changes": [
+    {
+      "action_reason": "delete_because_no_resource_config",
+      "address": "aws_s3_bucket.logs",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "after": null,
+        "after_sensitive": false,
+        "after_unknown": {},
+        "before": {
+          "acceleration_status": "",
+          "acl": null,
+          "arn": "arn:aws:s3:::fixture-logs",
+          "bucket": "fixture-logs",
+          "bucket_domain_name": "fixture-logs.s3.amazonaws.com",
+          "bucket_namespace": "global",
+          "bucket_prefix": "",
+          "bucket_region": "eu-west-2",
+          "bucket_regional_domain_name": "fixture-logs.s3.eu-west-2.amazonaws.com",
+          "cors_rule": [],
+          "force_destroy": false,
+          "grant": [
+            {
+              "id": "75aa57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a",
+              "permissions": [
+                "FULL_CONTROL"
+              ],
+              "type": "CanonicalUser",
+              "uri": ""
+            }
+          ],
+          "hosted_zone_id": "Z3GKZC51ZF0DB4",
+          "id": "fixture-logs",
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "object_lock_enabled": false,
+          "policy": "",
+          "region": "eu-west-2",
+          "replication_configuration": [],
+          "request_payer": "",
+          "server_side_encryption_configuration": [],
+          "tags": {},
+          "tags_all": {},
+          "timeouts": null,
+          "versioning": [
+            {
+              "enabled": false,
+              "mfa_delete": false
+            }
+          ],
+          "website": [],
+          "website_domain": null,
+          "website_endpoint": null
+        },
+        "before_identity": {
+          "account_id": "",
+          "bucket": "fixture-logs",
+          "region": "eu-west-2"
+        },
+        "before_sensitive": {
+          "cors_rule": [],
+          "grant": [
+            {
+              "permissions": [
+                false
+              ]
+            }
+          ],
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "replication_configuration": [],
+          "server_side_encryption_configuration": [],
+          "tags": {},
+          "tags_all": {},
+          "versioning": [
+            {}
+          ],
+          "website": []
+        }
+      },
+      "mode": "managed",
+      "name": "logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_s3_bucket"
+    },
+    {
+      "address": "aws_ssm_parameter.bystander",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v2",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null
+        },
+        "after_identity": {
+          "account_id": "",
+          "name": "/bystander",
+          "region": "eu-west-2"
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        },
+        "after_unknown": {
+          "tags": {},
+          "tags_all": {},
+          "version": true
+        },
+        "before": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "before_identity": {
+          "account_id": "",
+          "name": "/bystander",
+          "region": "eu-west-2"
+        },
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        }
+      },
+      "mode": "managed",
+      "name": "bystander",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_ssm_parameter"
+    }
+  ],
+  "resource_drift": [
+    {
+      "address": "aws_s3_bucket.logs",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "acceleration_status": "",
+          "acl": null,
+          "arn": "arn:aws:s3:::fixture-logs",
+          "bucket": "fixture-logs",
+          "bucket_domain_name": "fixture-logs.s3.amazonaws.com",
+          "bucket_namespace": "global",
+          "bucket_prefix": "",
+          "bucket_region": "eu-west-2",
+          "bucket_regional_domain_name": "fixture-logs.s3.eu-west-2.amazonaws.com",
+          "cors_rule": [],
+          "force_destroy": false,
+          "grant": [
+            {
+              "id": "75aa57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a",
+              "permissions": [
+                "FULL_CONTROL"
+              ],
+              "type": "CanonicalUser",
+              "uri": ""
+            }
+          ],
+          "hosted_zone_id": "Z3GKZC51ZF0DB4",
+          "id": "fixture-logs",
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "object_lock_enabled": false,
+          "policy": "",
+          "region": "eu-west-2",
+          "replication_configuration": [],
+          "request_payer": "",
+          "server_side_encryption_configuration": [],
+          "tags": {},
+          "tags_all": {},
+          "timeouts": null,
+          "versioning": [
+            {
+              "enabled": false,
+              "mfa_delete": false
+            }
+          ],
+          "website": [],
+          "website_domain": null,
+          "website_endpoint": null
+        },
+        "after_sensitive": {
+          "cors_rule": [],
+          "grant": [
+            {
+              "permissions": [
+                false
+              ]
+            }
+          ],
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "replication_configuration": [],
+          "server_side_encryption_configuration": [],
+          "tags": {},
+          "tags_all": {},
+          "versioning": [
+            {}
+          ],
+          "website": []
+        },
+        "after_unknown": {},
+        "before": {
+          "acceleration_status": "",
+          "acl": null,
+          "arn": "arn:aws:s3:::fixture-logs",
+          "bucket": "fixture-logs",
+          "bucket_domain_name": "fixture-logs.s3.amazonaws.com",
+          "bucket_namespace": "global",
+          "bucket_prefix": "",
+          "bucket_region": "eu-west-2",
+          "bucket_regional_domain_name": "fixture-logs.s3.eu-west-2.amazonaws.com",
+          "cors_rule": [],
+          "force_destroy": false,
+          "grant": [
+            {
+              "id": "75aa57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a",
+              "permissions": [
+                "FULL_CONTROL"
+              ],
+              "type": "CanonicalUser",
+              "uri": ""
+            }
+          ],
+          "hosted_zone_id": "Z3GKZC51ZF0DB4",
+          "id": "fixture-logs",
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "object_lock_enabled": false,
+          "policy": "",
+          "region": "eu-west-2",
+          "replication_configuration": [],
+          "request_payer": "",
+          "server_side_encryption_configuration": [],
+          "tags": null,
+          "tags_all": {},
+          "timeouts": null,
+          "versioning": [
+            {
+              "enabled": false,
+              "mfa_delete": false
+            }
+          ],
+          "website": [],
+          "website_domain": null,
+          "website_endpoint": null
+        },
+        "before_sensitive": {
+          "cors_rule": [],
+          "grant": [
+            {
+              "permissions": [
+                false
+              ]
+            }
+          ],
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "replication_configuration": [],
+          "server_side_encryption_configuration": [],
+          "tags_all": {},
+          "versioning": [
+            {}
+          ],
+          "website": []
+        }
+      },
+      "mode": "managed",
+      "name": "logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_s3_bucket"
+    },
+    {
+      "address": "aws_ssm_parameter.bystander",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        },
+        "after_unknown": {},
+        "before": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": null,
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "before_sensitive": {
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        }
+      },
+      "mode": "managed",
+      "name": "bystander",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_ssm_parameter"
+    }
+  ],
+  "terraform_version": "1.13.3",
+  "timestamp": "2026-12-27T21:17:27Z",
+  "variables": {
+    "cost_centre": {
+      "value": "platform"
+    }
+  }
+}

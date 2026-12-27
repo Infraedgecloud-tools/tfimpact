@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/infraedgecloud-tools/tfimpact/main/docs/findings.schema.json",
   "title": "tfimpact findings",
-  "description": "The envelope `tfimpact explain --format json` (and `--json FILE`) writes: InfraEdge findings schema 1.1. Rule IDs never change meaning; a rule that needs different semantics gets a new ID.",
+  "description": "The envelope `tfimpact explain --format json` (and `--json FILE`) writes: InfraEdge findings schema 1.2. Rule IDs never change meaning; a rule that needs different semantics gets a new ID.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -13,6 +13,7 @@
     "source",
     "policy",
     "summary",
+    "apply",
     "findings",
     "routine",
     "moves",
@@ -21,7 +22,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1.1"
+      "const": "1.2"
     },
     "tool": {
       "const": "tfimpact"
@@ -218,6 +219,64 @@
               "minimum": 0
             }
           }
+        }
+      }
+    },
+    "apply": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verdict",
+        "failing",
+        "left_destroyed",
+        "not_applied",
+        "still_applied",
+        "unclear"
+      ],
+      "description": "Whether the apply will finish and what it leaves behind if not. Added in 1.2.",
+      "properties": {
+        "verdict": {
+          "enum": [
+            "fails",
+            "may-fail",
+            "no-known-blocker"
+          ],
+          "description": "no-known-blocker is not a promise: permissions, quotas and anything else outside the plan are not checked."
+        },
+        "failing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Addresses where the apply stops."
+        },
+        "left_destroyed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Deleted, but the replacement is never created."
+        },
+        "not_applied": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Waits for a failed step and never runs."
+        },
+        "still_applied": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Does not wait for a failed step, so it changes anyway."
+        },
+        "unclear": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Could go either way: waits for the loser of a race, or refers to a local value, whose dependencies the plan omits."
         }
       }
     },

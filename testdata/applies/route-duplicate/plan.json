@@ -1,0 +1,1457 @@
+{
+  "applyable": true,
+  "complete": true,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "expressions": {
+          "access_key": {
+            "constant_value": "testing"
+          },
+          "default_tags": [
+            {
+              "tags": {
+                "references": [
+                  "var.cost_centre"
+                ]
+              }
+            }
+          ],
+          "region": {
+            "constant_value": "eu-west-2"
+          },
+          "s3_use_path_style": {
+            "constant_value": true
+          },
+          "secret_key": {
+            "constant_value": "testing"
+          },
+          "skip_credentials_validation": {
+            "constant_value": true
+          },
+          "skip_metadata_api_check": {
+            "constant_value": true
+          },
+          "skip_requesting_account_id": {
+            "constant_value": true
+          }
+        },
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "name": "aws",
+        "version_constraint": "~> 6.0"
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_internet_gateway.g",
+          "expressions": {
+            "vpc_id": {
+              "references": [
+                "aws_vpc.v.id",
+                "aws_vpc.v"
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "g",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_internet_gateway"
+        },
+        {
+          "address": "aws_route.a",
+          "expressions": {
+            "destination_cidr_block": {
+              "constant_value": "0.0.0.0/0"
+            },
+            "gateway_id": {
+              "references": [
+                "aws_internet_gateway.g.id",
+                "aws_internet_gateway.g"
+              ]
+            },
+            "route_table_id": {
+              "references": [
+                "aws_route_table.r.id",
+                "aws_route_table.r"
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "a",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_route"
+        },
+        {
+          "address": "aws_route.b",
+          "expressions": {
+            "destination_cidr_block": {
+              "constant_value": "0.0.0.0/0"
+            },
+            "gateway_id": {
+              "references": [
+                "aws_internet_gateway.g.id",
+                "aws_internet_gateway.g"
+              ]
+            },
+            "route_table_id": {
+              "references": [
+                "aws_route_table.r.id",
+                "aws_route_table.r"
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "b",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_route"
+        },
+        {
+          "address": "aws_route_table.r",
+          "expressions": {
+            "vpc_id": {
+              "references": [
+                "aws_vpc.v.id",
+                "aws_vpc.v"
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "r",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_route_table"
+        },
+        {
+          "address": "aws_ssm_parameter.bystander",
+          "expressions": {
+            "description": {
+              "constant_value": "v2"
+            },
+            "name": {
+              "constant_value": "/bystander"
+            },
+            "type": {
+              "constant_value": "String"
+            },
+            "value": {
+              "constant_value": "x"
+            }
+          },
+          "mode": "managed",
+          "name": "bystander",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_ssm_parameter"
+        },
+        {
+          "address": "aws_vpc.v",
+          "expressions": {
+            "cidr_block": {
+              "constant_value": "10.0.0.0/16"
+            }
+          },
+          "mode": "managed",
+          "name": "v",
+          "provider_config_key": "aws",
+          "schema_version": 1,
+          "type": "aws_vpc"
+        }
+      ],
+      "variables": {
+        "cost_centre": {
+          "default": "platform"
+        }
+      }
+    }
+  },
+  "errored": false,
+  "format_version": "1.2",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_internet_gateway.g",
+          "identity": {
+            "account_id": "",
+            "id": "igw-82d4c71547b56201e",
+            "region": "eu-west-2"
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "g",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "tags": {},
+            "tags_all": {}
+          },
+          "type": "aws_internet_gateway",
+          "values": {
+            "arn": "arn:aws:ec2:eu-west-2:123456789012:internet-gateway/igw-82d4c71547b56201e",
+            "id": "igw-82d4c71547b56201e",
+            "owner_id": "123456789012",
+            "region": "eu-west-2",
+            "tags": {},
+            "tags_all": {
+              "CostCentre": "platform",
+              "Project": "fixture"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-3736eeaa222c1bf30"
+          }
+        },
+        {
+          "address": "aws_route.a",
+          "identity": {
+            "account_id": "",
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": null,
+            "destination_prefix_list_id": null,
+            "region": "eu-west-2",
+            "route_table_id": "rtb-62db68489f6141a1f"
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "a",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "igw_firewall": []
+          },
+          "type": "aws_route",
+          "values": {
+            "carrier_gateway_id": "",
+            "core_network_arn": "",
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": "",
+            "destination_prefix_list_id": "",
+            "egress_only_gateway_id": "",
+            "gateway_id": "igw-82d4c71547b56201e",
+            "id": "r-rtb-62db68489f6141a1f1080289494",
+            "igw_firewall": [],
+            "instance_id": "",
+            "instance_owner_id": "",
+            "local_gateway_id": "",
+            "nat_gateway_id": "",
+            "network_interface_id": "",
+            "odb_network_arn": "",
+            "origin": "CreateRoute",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-62db68489f6141a1f",
+            "state": "active",
+            "timeouts": null,
+            "transit_gateway_id": "",
+            "vpc_endpoint_id": "",
+            "vpc_peering_connection_id": ""
+          }
+        },
+        {
+          "address": "aws_route.b",
+          "identity": {
+            "account_id": null,
+            "destination_cidr_block": null,
+            "destination_ipv6_cidr_block": null,
+            "destination_prefix_list_id": null,
+            "region": null,
+            "route_table_id": null
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "b",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "igw_firewall": []
+          },
+          "type": "aws_route",
+          "values": {
+            "carrier_gateway_id": null,
+            "core_network_arn": null,
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": null,
+            "destination_prefix_list_id": null,
+            "egress_only_gateway_id": null,
+            "gateway_id": "igw-82d4c71547b56201e",
+            "local_gateway_id": null,
+            "nat_gateway_id": null,
+            "odb_network_arn": null,
+            "region": "eu-west-2",
+            "route_table_id": "rtb-62db68489f6141a1f",
+            "timeouts": null,
+            "transit_gateway_id": null,
+            "vpc_endpoint_id": null,
+            "vpc_peering_connection_id": null
+          }
+        },
+        {
+          "address": "aws_route_table.r",
+          "identity": {
+            "account_id": "",
+            "id": "rtb-62db68489f6141a1f",
+            "region": "eu-west-2"
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "r",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "propagating_vgws": [],
+            "route": [
+              {}
+            ],
+            "tags": {},
+            "tags_all": {}
+          },
+          "type": "aws_route_table",
+          "values": {
+            "arn": "arn:aws:ec2:eu-west-2:123456789012:route-table/rtb-62db68489f6141a1f",
+            "id": "rtb-62db68489f6141a1f",
+            "owner_id": "123456789012",
+            "propagating_vgws": [],
+            "region": "eu-west-2",
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "igw-82d4c71547b56201e",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {},
+            "tags_all": {
+              "CostCentre": "platform",
+              "Project": "fixture"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-3736eeaa222c1bf30"
+          }
+        },
+        {
+          "address": "aws_ssm_parameter.bystander",
+          "identity": {
+            "account_id": "",
+            "name": "/bystander",
+            "region": "eu-west-2"
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "bystander",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "tags": {},
+            "tags_all": {},
+            "value": true,
+            "value_wo": true
+          },
+          "type": "aws_ssm_parameter",
+          "values": {
+            "allowed_pattern": "",
+            "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+            "data_type": "text",
+            "description": "v2",
+            "has_value_wo": false,
+            "id": "/bystander",
+            "insecure_value": null,
+            "key_id": "",
+            "name": "/bystander",
+            "overwrite": null,
+            "region": "eu-west-2",
+            "tags": {},
+            "tags_all": {
+              "CostCentre": "platform",
+              "Project": "fixture"
+            },
+            "tier": "Standard",
+            "type": "String",
+            "value": "x",
+            "value_wo": null,
+            "value_wo_version": null
+          }
+        },
+        {
+          "address": "aws_vpc.v",
+          "identity": {
+            "account_id": "",
+            "id": "vpc-3736eeaa222c1bf30",
+            "region": "eu-west-2"
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "v",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "sensitive_values": {
+            "network_firewall_association": [],
+            "tags": {},
+            "tags_all": {}
+          },
+          "type": "aws_vpc",
+          "values": {
+            "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-3736eeaa222c1bf30",
+            "assign_generated_ipv6_cidr_block": false,
+            "cidr_block": "10.0.0.0/16",
+            "default_network_acl_id": "acl-5f6588fc344b98179",
+            "default_route_table_id": "rtb-2f1f6463d3103da8c",
+            "default_security_group_id": "sg-ff1e292a61a09ed15",
+            "dhcp_options_id": "default",
+            "enable_dns_hostnames": false,
+            "enable_dns_support": true,
+            "enable_network_address_usage_metrics": false,
+            "id": "vpc-3736eeaa222c1bf30",
+            "instance_tenancy": "default",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_association_id": "",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_network_border_group": "",
+            "ipv6_ipam_pool_id": "",
+            "ipv6_netmask_length": 0,
+            "main_route_table_id": "rtb-2f1f6463d3103da8c",
+            "network_firewall_association": [],
+            "owner_id": "123456789012",
+            "region": "eu-west-2",
+            "tags": {},
+            "tags_all": {
+              "CostCentre": "platform",
+              "Project": "fixture"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.13.3",
+    "values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "aws_internet_gateway.g",
+            "depends_on": [
+              "aws_vpc.v"
+            ],
+            "identity": {
+              "account_id": "",
+              "id": "igw-82d4c71547b56201e",
+              "region": "eu-west-2"
+            },
+            "identity_schema_version": 0,
+            "mode": "managed",
+            "name": "g",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "tags": {},
+              "tags_all": {}
+            },
+            "type": "aws_internet_gateway",
+            "values": {
+              "arn": "arn:aws:ec2:eu-west-2:123456789012:internet-gateway/igw-82d4c71547b56201e",
+              "id": "igw-82d4c71547b56201e",
+              "owner_id": "123456789012",
+              "region": "eu-west-2",
+              "tags": {},
+              "tags_all": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "timeouts": null,
+              "vpc_id": "vpc-3736eeaa222c1bf30"
+            }
+          },
+          {
+            "address": "aws_route.a",
+            "depends_on": [
+              "aws_internet_gateway.g",
+              "aws_route_table.r",
+              "aws_vpc.v"
+            ],
+            "identity": {
+              "account_id": "",
+              "destination_cidr_block": "0.0.0.0/0",
+              "destination_ipv6_cidr_block": null,
+              "destination_prefix_list_id": null,
+              "region": "eu-west-2",
+              "route_table_id": "rtb-62db68489f6141a1f"
+            },
+            "identity_schema_version": 0,
+            "mode": "managed",
+            "name": "a",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "igw_firewall": []
+            },
+            "type": "aws_route",
+            "values": {
+              "carrier_gateway_id": "",
+              "core_network_arn": "",
+              "destination_cidr_block": "0.0.0.0/0",
+              "destination_ipv6_cidr_block": "",
+              "destination_prefix_list_id": "",
+              "egress_only_gateway_id": "",
+              "gateway_id": "igw-82d4c71547b56201e",
+              "id": "r-rtb-62db68489f6141a1f1080289494",
+              "igw_firewall": [],
+              "instance_id": "",
+              "instance_owner_id": "",
+              "local_gateway_id": "",
+              "nat_gateway_id": "",
+              "network_interface_id": "",
+              "odb_network_arn": "",
+              "origin": "CreateRoute",
+              "region": "eu-west-2",
+              "route_table_id": "rtb-62db68489f6141a1f",
+              "state": "active",
+              "timeouts": null,
+              "transit_gateway_id": "",
+              "vpc_endpoint_id": "",
+              "vpc_peering_connection_id": ""
+            }
+          },
+          {
+            "address": "aws_route_table.r",
+            "depends_on": [
+              "aws_vpc.v"
+            ],
+            "identity": {
+              "account_id": "",
+              "id": "rtb-62db68489f6141a1f",
+              "region": "eu-west-2"
+            },
+            "identity_schema_version": 0,
+            "mode": "managed",
+            "name": "r",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "propagating_vgws": [],
+              "route": [
+                {}
+              ],
+              "tags": {},
+              "tags_all": {}
+            },
+            "type": "aws_route_table",
+            "values": {
+              "arn": "arn:aws:ec2:eu-west-2:123456789012:route-table/rtb-62db68489f6141a1f",
+              "id": "rtb-62db68489f6141a1f",
+              "owner_id": "123456789012",
+              "propagating_vgws": [],
+              "region": "eu-west-2",
+              "route": [
+                {
+                  "carrier_gateway_id": "",
+                  "cidr_block": "0.0.0.0/0",
+                  "core_network_arn": "",
+                  "destination_prefix_list_id": "",
+                  "egress_only_gateway_id": "",
+                  "gateway_id": "igw-82d4c71547b56201e",
+                  "ipv6_cidr_block": "",
+                  "local_gateway_id": "",
+                  "nat_gateway_id": "",
+                  "network_interface_id": "",
+                  "odb_network_arn": "",
+                  "transit_gateway_id": "",
+                  "vpc_endpoint_id": "",
+                  "vpc_peering_connection_id": ""
+                }
+              ],
+              "tags": {},
+              "tags_all": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "timeouts": null,
+              "vpc_id": "vpc-3736eeaa222c1bf30"
+            }
+          },
+          {
+            "address": "aws_ssm_parameter.bystander",
+            "identity": {
+              "account_id": "",
+              "name": "/bystander",
+              "region": "eu-west-2"
+            },
+            "identity_schema_version": 0,
+            "mode": "managed",
+            "name": "bystander",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "tags": {},
+              "tags_all": {},
+              "value": true,
+              "value_wo": true
+            },
+            "type": "aws_ssm_parameter",
+            "values": {
+              "allowed_pattern": "",
+              "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+              "data_type": "text",
+              "description": "v1",
+              "has_value_wo": false,
+              "id": "/bystander",
+              "insecure_value": null,
+              "key_id": "",
+              "name": "/bystander",
+              "overwrite": null,
+              "region": "eu-west-2",
+              "tags": {},
+              "tags_all": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "tier": "Standard",
+              "type": "String",
+              "value": "x",
+              "value_wo": null,
+              "value_wo_version": null,
+              "version": 1
+            }
+          },
+          {
+            "address": "aws_vpc.v",
+            "identity": {
+              "account_id": "",
+              "id": "vpc-3736eeaa222c1bf30",
+              "region": "eu-west-2"
+            },
+            "identity_schema_version": 0,
+            "mode": "managed",
+            "name": "v",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 1,
+            "sensitive_values": {
+              "network_firewall_association": [],
+              "tags": {},
+              "tags_all": {}
+            },
+            "type": "aws_vpc",
+            "values": {
+              "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-3736eeaa222c1bf30",
+              "assign_generated_ipv6_cidr_block": false,
+              "cidr_block": "10.0.0.0/16",
+              "default_network_acl_id": "acl-5f6588fc344b98179",
+              "default_route_table_id": "rtb-2f1f6463d3103da8c",
+              "default_security_group_id": "sg-ff1e292a61a09ed15",
+              "dhcp_options_id": "default",
+              "enable_dns_hostnames": false,
+              "enable_dns_support": true,
+              "enable_network_address_usage_metrics": false,
+              "id": "vpc-3736eeaa222c1bf30",
+              "instance_tenancy": "default",
+              "ipv4_ipam_pool_id": null,
+              "ipv4_netmask_length": null,
+              "ipv6_association_id": "",
+              "ipv6_cidr_block": "",
+              "ipv6_cidr_block_network_border_group": "",
+              "ipv6_ipam_pool_id": "",
+              "ipv6_netmask_length": 0,
+              "main_route_table_id": "rtb-2f1f6463d3103da8c",
+              "network_firewall_association": [],
+              "owner_id": "123456789012",
+              "region": "eu-west-2",
+              "tags": {},
+              "tags_all": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "relevant_attributes": [
+    {
+      "attribute": [
+        "id"
+      ],
+      "resource": "aws_internet_gateway.g"
+    },
+    {
+      "attribute": [
+        "id"
+      ],
+      "resource": "aws_route_table.r"
+    }
+  ],
+  "resource_changes": [
+    {
+      "address": "aws_internet_gateway.g",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "after": {
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:internet-gateway/igw-82d4c71547b56201e",
+          "id": "igw-82d4c71547b56201e",
+          "owner_id": "123456789012",
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "timeouts": null,
+          "vpc_id": "vpc-3736eeaa222c1bf30"
+        },
+        "after_identity": {
+          "account_id": "",
+          "id": "igw-82d4c71547b56201e",
+          "region": "eu-west-2"
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before": {
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:internet-gateway/igw-82d4c71547b56201e",
+          "id": "igw-82d4c71547b56201e",
+          "owner_id": "123456789012",
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "timeouts": null,
+          "vpc_id": "vpc-3736eeaa222c1bf30"
+        },
+        "before_identity": {
+          "account_id": "",
+          "id": "igw-82d4c71547b56201e",
+          "region": "eu-west-2"
+        },
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "mode": "managed",
+      "name": "g",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_internet_gateway"
+    },
+    {
+      "address": "aws_route.a",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "after": {
+          "carrier_gateway_id": "",
+          "core_network_arn": "",
+          "destination_cidr_block": "0.0.0.0/0",
+          "destination_ipv6_cidr_block": "",
+          "destination_prefix_list_id": "",
+          "egress_only_gateway_id": "",
+          "gateway_id": "igw-82d4c71547b56201e",
+          "id": "r-rtb-62db68489f6141a1f1080289494",
+          "igw_firewall": [],
+          "instance_id": "",
+          "instance_owner_id": "",
+          "local_gateway_id": "",
+          "nat_gateway_id": "",
+          "network_interface_id": "",
+          "odb_network_arn": "",
+          "origin": "CreateRoute",
+          "region": "eu-west-2",
+          "route_table_id": "rtb-62db68489f6141a1f",
+          "state": "active",
+          "timeouts": null,
+          "transit_gateway_id": "",
+          "vpc_endpoint_id": "",
+          "vpc_peering_connection_id": ""
+        },
+        "after_identity": {
+          "account_id": "",
+          "destination_cidr_block": "0.0.0.0/0",
+          "destination_ipv6_cidr_block": null,
+          "destination_prefix_list_id": null,
+          "region": "eu-west-2",
+          "route_table_id": "rtb-62db68489f6141a1f"
+        },
+        "after_sensitive": {
+          "igw_firewall": []
+        },
+        "after_unknown": {},
+        "before": {
+          "carrier_gateway_id": "",
+          "core_network_arn": "",
+          "destination_cidr_block": "0.0.0.0/0",
+          "destination_ipv6_cidr_block": "",
+          "destination_prefix_list_id": "",
+          "egress_only_gateway_id": "",
+          "gateway_id": "igw-82d4c71547b56201e",
+          "id": "r-rtb-62db68489f6141a1f1080289494",
+          "igw_firewall": [],
+          "instance_id": "",
+          "instance_owner_id": "",
+          "local_gateway_id": "",
+          "nat_gateway_id": "",
+          "network_interface_id": "",
+          "odb_network_arn": "",
+          "origin": "CreateRoute",
+          "region": "eu-west-2",
+          "route_table_id": "rtb-62db68489f6141a1f",
+          "state": "active",
+          "timeouts": null,
+          "transit_gateway_id": "",
+          "vpc_endpoint_id": "",
+          "vpc_peering_connection_id": ""
+        },
+        "before_identity": {
+          "account_id": "",
+          "destination_cidr_block": "0.0.0.0/0",
+          "destination_ipv6_cidr_block": null,
+          "destination_prefix_list_id": null,
+          "region": "eu-west-2",
+          "route_table_id": "rtb-62db68489f6141a1f"
+        },
+        "before_sensitive": {
+          "igw_firewall": []
+        }
+      },
+      "mode": "managed",
+      "name": "a",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_route"
+    },
+    {
+      "address": "aws_route.b",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "carrier_gateway_id": null,
+          "core_network_arn": null,
+          "destination_cidr_block": "0.0.0.0/0",
+          "destination_ipv6_cidr_block": null,
+          "destination_prefix_list_id": null,
+          "egress_only_gateway_id": null,
+          "gateway_id": "igw-82d4c71547b56201e",
+          "local_gateway_id": null,
+          "nat_gateway_id": null,
+          "odb_network_arn": null,
+          "region": "eu-west-2",
+          "route_table_id": "rtb-62db68489f6141a1f",
+          "timeouts": null,
+          "transit_gateway_id": null,
+          "vpc_endpoint_id": null,
+          "vpc_peering_connection_id": null
+        },
+        "after_identity": {
+          "account_id": null,
+          "destination_cidr_block": null,
+          "destination_ipv6_cidr_block": null,
+          "destination_prefix_list_id": null,
+          "region": null,
+          "route_table_id": null
+        },
+        "after_sensitive": {
+          "igw_firewall": []
+        },
+        "after_unknown": {
+          "id": true,
+          "igw_firewall": true,
+          "instance_id": true,
+          "instance_owner_id": true,
+          "network_interface_id": true,
+          "origin": true,
+          "state": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "b",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_route"
+    },
+    {
+      "address": "aws_route_table.r",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "after": {
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:route-table/rtb-62db68489f6141a1f",
+          "id": "rtb-62db68489f6141a1f",
+          "owner_id": "123456789012",
+          "propagating_vgws": [],
+          "region": "eu-west-2",
+          "route": [
+            {
+              "carrier_gateway_id": "",
+              "cidr_block": "0.0.0.0/0",
+              "core_network_arn": "",
+              "destination_prefix_list_id": "",
+              "egress_only_gateway_id": "",
+              "gateway_id": "igw-82d4c71547b56201e",
+              "ipv6_cidr_block": "",
+              "local_gateway_id": "",
+              "nat_gateway_id": "",
+              "network_interface_id": "",
+              "odb_network_arn": "",
+              "transit_gateway_id": "",
+              "vpc_endpoint_id": "",
+              "vpc_peering_connection_id": ""
+            }
+          ],
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "timeouts": null,
+          "vpc_id": "vpc-3736eeaa222c1bf30"
+        },
+        "after_identity": {
+          "account_id": "",
+          "id": "rtb-62db68489f6141a1f",
+          "region": "eu-west-2"
+        },
+        "after_sensitive": {
+          "propagating_vgws": [],
+          "route": [
+            {}
+          ],
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before": {
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:route-table/rtb-62db68489f6141a1f",
+          "id": "rtb-62db68489f6141a1f",
+          "owner_id": "123456789012",
+          "propagating_vgws": [],
+          "region": "eu-west-2",
+          "route": [
+            {
+              "carrier_gateway_id": "",
+              "cidr_block": "0.0.0.0/0",
+              "core_network_arn": "",
+              "destination_prefix_list_id": "",
+              "egress_only_gateway_id": "",
+              "gateway_id": "igw-82d4c71547b56201e",
+              "ipv6_cidr_block": "",
+              "local_gateway_id": "",
+              "nat_gateway_id": "",
+              "network_interface_id": "",
+              "odb_network_arn": "",
+              "transit_gateway_id": "",
+              "vpc_endpoint_id": "",
+              "vpc_peering_connection_id": ""
+            }
+          ],
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "timeouts": null,
+          "vpc_id": "vpc-3736eeaa222c1bf30"
+        },
+        "before_identity": {
+          "account_id": "",
+          "id": "rtb-62db68489f6141a1f",
+          "region": "eu-west-2"
+        },
+        "before_sensitive": {
+          "propagating_vgws": [],
+          "route": [
+            {}
+          ],
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "mode": "managed",
+      "name": "r",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_route_table"
+    },
+    {
+      "address": "aws_ssm_parameter.bystander",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v2",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null
+        },
+        "after_identity": {
+          "account_id": "",
+          "name": "/bystander",
+          "region": "eu-west-2"
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        },
+        "after_unknown": {
+          "tags": {},
+          "tags_all": {},
+          "version": true
+        },
+        "before": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "before_identity": {
+          "account_id": "",
+          "name": "/bystander",
+          "region": "eu-west-2"
+        },
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        }
+      },
+      "mode": "managed",
+      "name": "bystander",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_ssm_parameter"
+    },
+    {
+      "address": "aws_vpc.v",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "after": {
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-3736eeaa222c1bf30",
+          "assign_generated_ipv6_cidr_block": false,
+          "cidr_block": "10.0.0.0/16",
+          "default_network_acl_id": "acl-5f6588fc344b98179",
+          "default_route_table_id": "rtb-2f1f6463d3103da8c",
+          "default_security_group_id": "sg-ff1e292a61a09ed15",
+          "dhcp_options_id": "default",
+          "enable_dns_hostnames": false,
+          "enable_dns_support": true,
+          "enable_network_address_usage_metrics": false,
+          "id": "vpc-3736eeaa222c1bf30",
+          "instance_tenancy": "default",
+          "ipv4_ipam_pool_id": null,
+          "ipv4_netmask_length": null,
+          "ipv6_association_id": "",
+          "ipv6_cidr_block": "",
+          "ipv6_cidr_block_network_border_group": "",
+          "ipv6_ipam_pool_id": "",
+          "ipv6_netmask_length": 0,
+          "main_route_table_id": "rtb-2f1f6463d3103da8c",
+          "network_firewall_association": [],
+          "owner_id": "123456789012",
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          }
+        },
+        "after_identity": {
+          "account_id": "",
+          "id": "vpc-3736eeaa222c1bf30",
+          "region": "eu-west-2"
+        },
+        "after_sensitive": {
+          "network_firewall_association": [],
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before": {
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-3736eeaa222c1bf30",
+          "assign_generated_ipv6_cidr_block": false,
+          "cidr_block": "10.0.0.0/16",
+          "default_network_acl_id": "acl-5f6588fc344b98179",
+          "default_route_table_id": "rtb-2f1f6463d3103da8c",
+          "default_security_group_id": "sg-ff1e292a61a09ed15",
+          "dhcp_options_id": "default",
+          "enable_dns_hostnames": false,
+          "enable_dns_support": true,
+          "enable_network_address_usage_metrics": false,
+          "id": "vpc-3736eeaa222c1bf30",
+          "instance_tenancy": "default",
+          "ipv4_ipam_pool_id": null,
+          "ipv4_netmask_length": null,
+          "ipv6_association_id": "",
+          "ipv6_cidr_block": "",
+          "ipv6_cidr_block_network_border_group": "",
+          "ipv6_ipam_pool_id": "",
+          "ipv6_netmask_length": 0,
+          "main_route_table_id": "rtb-2f1f6463d3103da8c",
+          "network_firewall_association": [],
+          "owner_id": "123456789012",
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          }
+        },
+        "before_identity": {
+          "account_id": "",
+          "id": "vpc-3736eeaa222c1bf30",
+          "region": "eu-west-2"
+        },
+        "before_sensitive": {
+          "network_firewall_association": [],
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "mode": "managed",
+      "name": "v",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_vpc"
+    }
+  ],
+  "resource_drift": [
+    {
+      "address": "aws_internet_gateway.g",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:internet-gateway/igw-82d4c71547b56201e",
+          "id": "igw-82d4c71547b56201e",
+          "owner_id": "123456789012",
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "timeouts": null,
+          "vpc_id": "vpc-3736eeaa222c1bf30"
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before": {
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:internet-gateway/igw-82d4c71547b56201e",
+          "id": "igw-82d4c71547b56201e",
+          "owner_id": "123456789012",
+          "region": "eu-west-2",
+          "tags": null,
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "timeouts": null,
+          "vpc_id": "vpc-3736eeaa222c1bf30"
+        },
+        "before_sensitive": {
+          "tags_all": {}
+        }
+      },
+      "mode": "managed",
+      "name": "g",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_internet_gateway"
+    },
+    {
+      "address": "aws_route_table.r",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:route-table/rtb-62db68489f6141a1f",
+          "id": "rtb-62db68489f6141a1f",
+          "owner_id": "123456789012",
+          "propagating_vgws": [],
+          "region": "eu-west-2",
+          "route": [
+            {
+              "carrier_gateway_id": "",
+              "cidr_block": "0.0.0.0/0",
+              "core_network_arn": "",
+              "destination_prefix_list_id": "",
+              "egress_only_gateway_id": "",
+              "gateway_id": "igw-82d4c71547b56201e",
+              "ipv6_cidr_block": "",
+              "local_gateway_id": "",
+              "nat_gateway_id": "",
+              "network_interface_id": "",
+              "odb_network_arn": "",
+              "transit_gateway_id": "",
+              "vpc_endpoint_id": "",
+              "vpc_peering_connection_id": ""
+            }
+          ],
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "timeouts": null,
+          "vpc_id": "vpc-3736eeaa222c1bf30"
+        },
+        "after_sensitive": {
+          "propagating_vgws": [],
+          "route": [
+            {}
+          ],
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before": {
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:route-table/rtb-62db68489f6141a1f",
+          "id": "rtb-62db68489f6141a1f",
+          "owner_id": "123456789012",
+          "propagating_vgws": [],
+          "region": "eu-west-2",
+          "route": [],
+          "tags": null,
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "timeouts": null,
+          "vpc_id": "vpc-3736eeaa222c1bf30"
+        },
+        "before_sensitive": {
+          "propagating_vgws": [],
+          "route": [],
+          "tags_all": {}
+        }
+      },
+      "mode": "managed",
+      "name": "r",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_route_table"
+    },
+    {
+      "address": "aws_ssm_parameter.bystander",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        },
+        "after_unknown": {},
+        "before": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": null,
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "before_sensitive": {
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        }
+      },
+      "mode": "managed",
+      "name": "bystander",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_ssm_parameter"
+    },
+    {
+      "address": "aws_vpc.v",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-3736eeaa222c1bf30",
+          "assign_generated_ipv6_cidr_block": false,
+          "cidr_block": "10.0.0.0/16",
+          "default_network_acl_id": "acl-5f6588fc344b98179",
+          "default_route_table_id": "rtb-2f1f6463d3103da8c",
+          "default_security_group_id": "sg-ff1e292a61a09ed15",
+          "dhcp_options_id": "default",
+          "enable_dns_hostnames": false,
+          "enable_dns_support": true,
+          "enable_network_address_usage_metrics": false,
+          "id": "vpc-3736eeaa222c1bf30",
+          "instance_tenancy": "default",
+          "ipv4_ipam_pool_id": null,
+          "ipv4_netmask_length": null,
+          "ipv6_association_id": "",
+          "ipv6_cidr_block": "",
+          "ipv6_cidr_block_network_border_group": "",
+          "ipv6_ipam_pool_id": "",
+          "ipv6_netmask_length": 0,
+          "main_route_table_id": "rtb-2f1f6463d3103da8c",
+          "network_firewall_association": [],
+          "owner_id": "123456789012",
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          }
+        },
+        "after_sensitive": {
+          "network_firewall_association": [],
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before": {
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-3736eeaa222c1bf30",
+          "assign_generated_ipv6_cidr_block": false,
+          "cidr_block": "10.0.0.0/16",
+          "default_network_acl_id": "acl-5f6588fc344b98179",
+          "default_route_table_id": "rtb-2f1f6463d3103da8c",
+          "default_security_group_id": "sg-ff1e292a61a09ed15",
+          "dhcp_options_id": "default",
+          "enable_dns_hostnames": false,
+          "enable_dns_support": true,
+          "enable_network_address_usage_metrics": false,
+          "id": "vpc-3736eeaa222c1bf30",
+          "instance_tenancy": "default",
+          "ipv4_ipam_pool_id": null,
+          "ipv4_netmask_length": null,
+          "ipv6_association_id": "",
+          "ipv6_cidr_block": "",
+          "ipv6_cidr_block_network_border_group": "",
+          "ipv6_ipam_pool_id": "",
+          "ipv6_netmask_length": 0,
+          "main_route_table_id": "rtb-2f1f6463d3103da8c",
+          "network_firewall_association": [],
+          "owner_id": "123456789012",
+          "region": "eu-west-2",
+          "tags": null,
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          }
+        },
+        "before_sensitive": {
+          "network_firewall_association": [],
+          "tags_all": {}
+        }
+      },
+      "mode": "managed",
+      "name": "v",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_vpc"
+    }
+  ],
+  "terraform_version": "1.13.3",
+  "timestamp": "2026-12-27T21:17:19Z",
+  "variables": {
+    "cost_centre": {
+      "value": "platform"
+    }
+  }
+}

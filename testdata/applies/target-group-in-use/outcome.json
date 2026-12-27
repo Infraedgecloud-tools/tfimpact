@@ -1,0 +1,17 @@
+{
+  "completed": [
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "deleting ELBv2 Target Group (arn:aws:elasticloadbalancing:eu-west-2:123456789012:targetgroup/api/240dde7ab12eab4c): operation error Elastic Load Balancing v2: DeleteTargetGroup, https response error StatusCode: 400, ResourceInUse: The target group 'arn:aws:elasticloadbalancing:eu-west-2:123456789012:targetgroup/api/240dde7ab12eab4c' is currently in use by a listener or a rule"
+  ],
+  "failed": [
+    {
+      "action": "delete",
+      "address": "aws_lb_target_group.t"
+    }
+  ]
+}

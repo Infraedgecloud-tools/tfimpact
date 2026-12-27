@@ -1,0 +1,18 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "aws_dynamodb_table.t"
+    },
+    {
+      "action": "delete",
+      "address": "aws_dynamodb_table.t"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

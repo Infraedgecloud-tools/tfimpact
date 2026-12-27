@@ -4,3 +4,7 @@ doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resourc
 identity = ["name"]
 downtime_on_replace = true
 downtime = "every network interface using the group must be re-pointed; the replacement often fails with DependencyViolation because the old group is still attached"
+
+[[unique]]
+attrs = ["name", "vpc_id"]
+error = "InvalidGroup.Duplicate"

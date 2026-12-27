@@ -22,3 +22,17 @@ severity = "low"
 attr = "load_balancer_type"
 equals = "application"
 message = "application load balancer"
+
+[[blocker]]
+certain = true
+error = "OperationNotPermitted: Load balancer cannot be deleted because deletion protection is enabled"
+message = "`enable_deletion_protection` is on, so AWS refuses the delete"
+fix = "If it really should go, turn `enable_deletion_protection` off and apply that on its own first."
+
+[[blocker.when]]
+attr = "enable_deletion_protection"
+equals = true
+
+[[unique]]
+attrs = ["name"]
+error = "DuplicateLoadBalancerName"

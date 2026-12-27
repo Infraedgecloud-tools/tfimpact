@@ -1,5 +1,5 @@
 // Package findings is the public result contract: the same envelope as the
-// InfraEdge toolkit findings schema 1.1, with additive plan-specific fields.
+// InfraEdge toolkit findings schema 1.2, with additive plan-specific fields.
 package findings
 
 import (
@@ -118,6 +118,31 @@ type Drift struct {
 	Changed []string `json:"changed_attributes"`
 }
 
+// Verdicts on whether the apply will finish. ApplyNoBlocker is not a promise:
+// permissions, quotas and anything else outside the plan are not checked.
+const (
+	ApplyFails     = "fails"
+	ApplyMayFail   = "may-fail"
+	ApplyNoBlocker = "no-known-blocker"
+)
+
+// Apply says whether the apply can finish and, if not, what it leaves behind.
+type Apply struct {
+	Verdict string
+	// Failing lists the resources where it stops. With the may-fail verdict
+	// the lists below say what happens if all of them do fail.
+	Failing []string
+	// LeftDestroyed are deleted, but their replacement is never created.
+	LeftDestroyed []string
+	// NotApplied wait for a failed step and never run.
+	NotApplied []string
+	// StillApplied do not wait for it, so they change anyway.
+	StillApplied []string
+	// Unclear could go either way: they wait for the loser of a race, or refer
+	// to local values, whose dependencies the plan omits.
+	Unclear []string
+}
+
 // Result is the full output of one run.
 type Result struct {
 	Tool             string
@@ -133,6 +158,7 @@ type Result struct {
 	Moves            []Move
 	Drift            []Drift
 	Resources        int
+	Apply            *Apply
 }
 
 // Active returns unsuppressed findings sorted by severity then address.
@@ -191,7 +217,7 @@ func (r Result) Reaches(threshold Severity) bool {
 	return false
 }
 
-// Envelope renders the schema 1.1 JSON document as a map (ordered by the
+// Envelope renders the schema 1.2 JSON document as a map (ordered by the
 // encoder). Field names and the privacy block match the toolkit contract.
 func (r Result) Envelope() map[string]any {
 	fs := make([]map[string]any, 0, len(r.Findings))
@@ -232,8 +258,12 @@ func (r Result) Envelope() map[string]any {
 	if drift == nil {
 		drift = []Drift{}
 	}
+	apply := r.Apply
+	if apply == nil {
+		apply = &Apply{Verdict: ApplyNoBlocker}
+	}
 	return map[string]any{
-		"schema_version": "1.1",
+		"schema_version": "1.2",
 		"tool":           r.Tool,
 		"tool_version":   r.ToolVersion,
 		"generated_at":   r.GeneratedAt.UTC().Format(time.RFC3339),
@@ -258,6 +288,14 @@ func (r Result) Envelope() map[string]any {
 			"severity":            r.SeverityCounts(),
 			"resources":           r.Resources,
 			"changes":             r.Counts,
+		},
+		"apply": map[string]any{
+			"verdict":        apply.Verdict,
+			"failing":        nonNil(apply.Failing),
+			"left_destroyed": nonNil(apply.LeftDestroyed),
+			"not_applied":    nonNil(apply.NotApplied),
+			"still_applied":  nonNil(apply.StillApplied),
+			"unclear":        nonNil(apply.Unclear),
 		},
 		"findings": fs,
 		"routine":  routine,

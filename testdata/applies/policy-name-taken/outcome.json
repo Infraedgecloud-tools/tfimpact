@@ -1,0 +1,17 @@
+{
+  "completed": [
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "creating IAM Policy (read): operation error IAM: CreatePolicy, https response error StatusCode: 409, EntityAlreadyExists: A policy called read already exists. Duplicate names are not allowed."
+  ],
+  "failed": [
+    {
+      "action": "create",
+      "address": "aws_iam_policy.b"
+    }
+  ]
+}

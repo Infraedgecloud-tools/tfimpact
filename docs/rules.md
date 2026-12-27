@@ -6,6 +6,8 @@ them, and they never change meaning; a rule that needs different semantics gets 
 
 | Rule | Domain | Severity | What it means |
 |---|---|---|---|
+| `PLAN-FAIL-001` | apply | high | The apply cannot finish, and the plan alone shows why. A delete that is refused (deletion or termination protection, no final snapshot, a target group a listener still uses), or a create that collides (a name, rule, route or subnet range already held, or held by the old object under `create_before_destroy`). The report lists what a stopped apply leaves behind. Not raised when a value is unknown, sensitive, or belongs to another provider configuration or region. |
+| `PLAN-FAIL-002` | apply | medium | The apply stops if something outside the plan is true (a bucket, repository or zone is not empty; an IAM user has access keys), or if two steps with no fixed order run the wrong way round (a rename without a `moved` block). The finding names the condition. |
 | `PLAN-DATA-001` | data | high–critical | A resource that holds data is destroyed. The finding names what is lost and which mitigations apply or are missing: final snapshot, deletion protection, point-in-time recovery, recovery window, backups. Critical unless a safeguard is present, then high. |
 | `PLAN-DATA-002` | data | high–critical | The same resource is destroyed and recreated. The finding names the attribute that forced the replacement (`replace_paths`) and its before and after values. |
 | `PLAN-RENAME-001` | change | high–critical | A resource was renamed in code without a `moved` block. The plan destroys one address and creates another with the same identity attribute (`bucket`, `name`, `identifier`, ...). Critical when the type holds data. Also fires when a `for_each` key or `count` index changes. |

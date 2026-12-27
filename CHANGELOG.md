@@ -4,6 +4,30 @@ All notable changes to tfimpact. The format follows [Keep a Changelog](https://k
 and the project uses [Semantic Versioning](https://semver.org/). Rule IDs never change
 meaning; a rule that needs different semantics gets a new ID.
 
+## [Unreleased]
+
+### Added
+- `PLAN-FAIL-001` and `PLAN-FAIL-002`: whether the apply will finish. Terraform plans a
+  refused delete or a name that is taken without complaint, and the apply then stops
+  halfway.
+- "What this apply leaves behind": where it stops, what is destroyed and not recreated,
+  what is never reached and what changes anyway. In JSON this is the new `apply` object;
+  the findings schema is now 1.2, with nothing removed.
+- `testdata/applies`: 49 changes applied with real Terraform against a mock of AWS, and a
+  test that compares what happened with what tfimpact predicted.
+- Knowledge of `aws_iam_user`, `aws_iam_instance_profile`, `aws_route`,
+  `aws_lb_target_group` and `aws_lb_listener`.
+
+### Changed
+- `--fail-on high` now also stops on an apply that is certain to fail, and
+  `--fail-on medium` on one that may.
+- A data-loss finding no longer says a resource "will be destroyed" when this apply
+  cannot delete it. It is high at most, and says the data survives until that is cleared.
+
+### Fixed
+- Addresses and attribute names in the Markdown report are code spans again. They were
+  printed with visible backslashes and backticks.
+
 ## [0.2.1] - 2026-10-20
 
 ### Fixed

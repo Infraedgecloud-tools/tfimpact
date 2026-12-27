@@ -1,0 +1,58 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "module.extra.aws_security_group.web"
+    },
+    {
+      "action": "create",
+      "address": "module.extra.aws_subnet.a"
+    },
+    {
+      "action": "create",
+      "address": "module.extra.aws_vpc.v"
+    },
+    {
+      "action": "create",
+      "address": "module.extra.aws_vpc_security_group_ingress_rule.a"
+    },
+    {
+      "action": "create",
+      "address": "module.net[\"blue\"].aws_security_group.web"
+    },
+    {
+      "action": "create",
+      "address": "module.net[\"blue\"].aws_subnet.a"
+    },
+    {
+      "action": "create",
+      "address": "module.net[\"blue\"].aws_vpc.v"
+    },
+    {
+      "action": "create",
+      "address": "module.net[\"blue\"].aws_vpc_security_group_ingress_rule.a"
+    },
+    {
+      "action": "create",
+      "address": "module.net[\"green\"].aws_security_group.web"
+    },
+    {
+      "action": "create",
+      "address": "module.net[\"green\"].aws_subnet.a"
+    },
+    {
+      "action": "create",
+      "address": "module.net[\"green\"].aws_vpc.v"
+    },
+    {
+      "action": "create",
+      "address": "module.net[\"green\"].aws_vpc_security_group_ingress_rule.a"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

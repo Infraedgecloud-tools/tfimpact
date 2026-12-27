@@ -1,0 +1,17 @@
+{
+  "completed": [
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "RDS Cluster final_snapshot_identifier is required when skip_final_snapshot is false"
+  ],
+  "failed": [
+    {
+      "action": "delete",
+      "address": "aws_rds_cluster.c"
+    }
+  ]
+}

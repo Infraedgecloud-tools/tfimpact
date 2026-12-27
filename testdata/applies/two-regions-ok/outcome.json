@@ -1,0 +1,14 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "aws_cloudwatch_log_group.b"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

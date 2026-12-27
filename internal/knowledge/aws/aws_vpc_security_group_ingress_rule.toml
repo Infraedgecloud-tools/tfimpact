@@ -1,3 +1,7 @@
 type = "aws_vpc_security_group_ingress_rule"
 display = "security group ingress rule"
 doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_security_group_ingress_rule"
+
+[[unique]]
+attrs = ["ip_protocol", "security_group_id", "from_port", "to_port", "cidr_ipv4", "cidr_ipv6", "prefix_list_id", "referenced_security_group_id"]
+error = "InvalidPermission.Duplicate"

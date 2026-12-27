@@ -1,0 +1,953 @@
+{
+  "applyable": true,
+  "complete": true,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "expressions": {
+          "access_key": {
+            "constant_value": "testing"
+          },
+          "default_tags": [
+            {
+              "tags": {
+                "references": [
+                  "var.cost_centre"
+                ]
+              }
+            }
+          ],
+          "region": {
+            "constant_value": "eu-west-2"
+          },
+          "s3_use_path_style": {
+            "constant_value": true
+          },
+          "secret_key": {
+            "constant_value": "testing"
+          },
+          "skip_credentials_validation": {
+            "constant_value": true
+          },
+          "skip_metadata_api_check": {
+            "constant_value": true
+          },
+          "skip_requesting_account_id": {
+            "constant_value": true
+          }
+        },
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "name": "aws",
+        "version_constraint": "~> 6.0"
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_ssm_parameter.bystander",
+          "expressions": {
+            "description": {
+              "constant_value": "v2"
+            },
+            "name": {
+              "constant_value": "/bystander"
+            },
+            "type": {
+              "constant_value": "String"
+            },
+            "value": {
+              "constant_value": "x"
+            }
+          },
+          "mode": "managed",
+          "name": "bystander",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_ssm_parameter"
+        }
+      ],
+      "variables": {
+        "cost_centre": {
+          "default": "platform"
+        }
+      }
+    }
+  },
+  "errored": false,
+  "format_version": "1.2",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_ssm_parameter.bystander",
+          "identity": {
+            "account_id": "",
+            "name": "/bystander",
+            "region": "eu-west-2"
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "bystander",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "tags": {},
+            "tags_all": {},
+            "value": true,
+            "value_wo": true
+          },
+          "type": "aws_ssm_parameter",
+          "values": {
+            "allowed_pattern": "",
+            "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+            "data_type": "text",
+            "description": "v2",
+            "has_value_wo": false,
+            "id": "/bystander",
+            "insecure_value": null,
+            "key_id": "",
+            "name": "/bystander",
+            "overwrite": null,
+            "region": "eu-west-2",
+            "tags": {},
+            "tags_all": {
+              "CostCentre": "platform",
+              "Project": "fixture"
+            },
+            "tier": "Standard",
+            "type": "String",
+            "value": "x",
+            "value_wo": null,
+            "value_wo_version": null
+          }
+        }
+      ]
+    }
+  },
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.13.3",
+    "values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "aws_instance.i",
+            "identity": {
+              "account_id": "",
+              "id": "i-9882d7189b7024692",
+              "region": "eu-west-2"
+            },
+            "identity_schema_version": 0,
+            "mode": "managed",
+            "name": "i",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 2,
+            "sensitive_values": {
+              "capacity_reservation_specification": [],
+              "cpu_options": [],
+              "credit_specification": [
+                {}
+              ],
+              "ebs_block_device": [],
+              "enclave_options": [],
+              "ephemeral_block_device": [],
+              "instance_market_options": [],
+              "ipv6_addresses": [],
+              "launch_template": [],
+              "maintenance_options": [],
+              "metadata_options": [
+                {}
+              ],
+              "network_interface": [],
+              "primary_network_interface": [
+                {}
+              ],
+              "private_dns_name_options": [],
+              "root_block_device": [
+                {
+                  "tags": {},
+                  "tags_all": {}
+                }
+              ],
+              "secondary_network_interface": [],
+              "secondary_private_ips": [],
+              "security_groups": [],
+              "tags": {},
+              "tags_all": {},
+              "vpc_security_group_ids": []
+            },
+            "type": "aws_instance",
+            "values": {
+              "ami": "ami-12c6146b",
+              "arn": "arn:aws:ec2:eu-west-2::instance/i-9882d7189b7024692",
+              "associate_public_ip_address": true,
+              "availability_zone": "eu-west-2a",
+              "capacity_reservation_specification": [],
+              "cpu_options": [],
+              "credit_specification": [
+                {
+                  "cpu_credits": "standard"
+                }
+              ],
+              "disable_api_stop": false,
+              "disable_api_termination": true,
+              "ebs_block_device": [],
+              "ebs_optimized": false,
+              "enable_primary_ipv6": null,
+              "enclave_options": [],
+              "ephemeral_block_device": [],
+              "force_destroy": false,
+              "get_password_data": false,
+              "hibernation": false,
+              "host_id": "",
+              "host_resource_group_arn": null,
+              "iam_instance_profile": "",
+              "id": "i-9882d7189b7024692",
+              "instance_initiated_shutdown_behavior": "stop",
+              "instance_lifecycle": "",
+              "instance_market_options": [],
+              "instance_state": "running",
+              "instance_type": "t3.micro",
+              "ipv6_address_count": 0,
+              "ipv6_addresses": [],
+              "key_name": "",
+              "launch_template": [],
+              "maintenance_options": [],
+              "metadata_options": [
+                {
+                  "http_endpoint": "enabled",
+                  "http_protocol_ipv6": "disabled",
+                  "http_put_response_hop_limit": 1,
+                  "http_tokens": "optional",
+                  "instance_metadata_tags": "disabled"
+                }
+              ],
+              "monitoring": false,
+              "network_interface": [],
+              "outpost_arn": "",
+              "password_data": "",
+              "placement_group": "",
+              "placement_group_id": "",
+              "placement_partition_number": 0,
+              "primary_network_interface": [
+                {
+                  "delete_on_termination": false,
+                  "network_interface_id": "eni-7ec2db0f90183658d"
+                }
+              ],
+              "primary_network_interface_id": "eni-7ec2db0f90183658d",
+              "private_dns": "ip-10-52-187-52.eu-west-2.compute.internal",
+              "private_dns_name_options": [],
+              "private_ip": "10.52.187.52",
+              "public_dns": "ec2-54-214-14-26.eu-west-2.compute.amazonaws.com",
+              "public_ip": "54.214.14.26",
+              "region": "eu-west-2",
+              "root_block_device": [
+                {
+                  "delete_on_termination": true,
+                  "device_name": "/dev/sda1",
+                  "encrypted": false,
+                  "iops": 0,
+                  "kms_key_id": "",
+                  "tags": {
+                    "CostCentre": "platform",
+                    "Project": "fixture"
+                  },
+                  "tags_all": {
+                    "CostCentre": "platform",
+                    "Project": "fixture"
+                  },
+                  "throughput": 0,
+                  "volume_id": "vol-c4003e995a5fac9b4",
+                  "volume_size": 8,
+                  "volume_type": "gp2"
+                }
+              ],
+              "secondary_network_interface": [],
+              "secondary_private_ips": [],
+              "security_groups": [],
+              "source_dest_check": true,
+              "spot_instance_request_id": "",
+              "subnet_id": "subnet-1527aba449c198a13",
+              "tags": {},
+              "tags_all": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "tenancy": "default",
+              "timeouts": null,
+              "user_data": null,
+              "user_data_base64": null,
+              "user_data_replace_on_change": false,
+              "volume_tags": null,
+              "vpc_security_group_ids": []
+            }
+          },
+          {
+            "address": "aws_ssm_parameter.bystander",
+            "identity": {
+              "account_id": "",
+              "name": "/bystander",
+              "region": "eu-west-2"
+            },
+            "identity_schema_version": 0,
+            "mode": "managed",
+            "name": "bystander",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "tags": {},
+              "tags_all": {},
+              "value": true,
+              "value_wo": true
+            },
+            "type": "aws_ssm_parameter",
+            "values": {
+              "allowed_pattern": "",
+              "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+              "data_type": "text",
+              "description": "v1",
+              "has_value_wo": false,
+              "id": "/bystander",
+              "insecure_value": null,
+              "key_id": "",
+              "name": "/bystander",
+              "overwrite": null,
+              "region": "eu-west-2",
+              "tags": {},
+              "tags_all": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "tier": "Standard",
+              "type": "String",
+              "value": "x",
+              "value_wo": null,
+              "value_wo_version": null,
+              "version": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "resource_changes": [
+    {
+      "action_reason": "delete_because_no_resource_config",
+      "address": "aws_instance.i",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "after": null,
+        "after_sensitive": false,
+        "after_unknown": {},
+        "before": {
+          "ami": "ami-12c6146b",
+          "arn": "arn:aws:ec2:eu-west-2::instance/i-9882d7189b7024692",
+          "associate_public_ip_address": true,
+          "availability_zone": "eu-west-2a",
+          "capacity_reservation_specification": [],
+          "cpu_options": [],
+          "credit_specification": [
+            {
+              "cpu_credits": "standard"
+            }
+          ],
+          "disable_api_stop": false,
+          "disable_api_termination": true,
+          "ebs_block_device": [],
+          "ebs_optimized": false,
+          "enable_primary_ipv6": null,
+          "enclave_options": [],
+          "ephemeral_block_device": [],
+          "force_destroy": false,
+          "get_password_data": false,
+          "hibernation": false,
+          "host_id": "",
+          "host_resource_group_arn": null,
+          "iam_instance_profile": "",
+          "id": "i-9882d7189b7024692",
+          "instance_initiated_shutdown_behavior": "stop",
+          "instance_lifecycle": "",
+          "instance_market_options": [],
+          "instance_state": "running",
+          "instance_type": "t3.micro",
+          "ipv6_address_count": 0,
+          "ipv6_addresses": [],
+          "key_name": "",
+          "launch_template": [],
+          "maintenance_options": [],
+          "metadata_options": [
+            {
+              "http_endpoint": "enabled",
+              "http_protocol_ipv6": "disabled",
+              "http_put_response_hop_limit": 1,
+              "http_tokens": "optional",
+              "instance_metadata_tags": "disabled"
+            }
+          ],
+          "monitoring": false,
+          "network_interface": [],
+          "outpost_arn": "",
+          "password_data": "",
+          "placement_group": "",
+          "placement_group_id": "",
+          "placement_partition_number": 0,
+          "primary_network_interface": [
+            {
+              "delete_on_termination": false,
+              "network_interface_id": "eni-7ec2db0f90183658d"
+            }
+          ],
+          "primary_network_interface_id": "eni-7ec2db0f90183658d",
+          "private_dns": "ip-10-52-187-52.eu-west-2.compute.internal",
+          "private_dns_name_options": [],
+          "private_ip": "10.52.187.52",
+          "public_dns": "ec2-54-214-14-26.eu-west-2.compute.amazonaws.com",
+          "public_ip": "54.214.14.26",
+          "region": "eu-west-2",
+          "root_block_device": [
+            {
+              "delete_on_termination": true,
+              "device_name": "/dev/sda1",
+              "encrypted": false,
+              "iops": 0,
+              "kms_key_id": "",
+              "tags": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "tags_all": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "throughput": 0,
+              "volume_id": "vol-c4003e995a5fac9b4",
+              "volume_size": 8,
+              "volume_type": "gp2"
+            }
+          ],
+          "secondary_network_interface": [],
+          "secondary_private_ips": [],
+          "security_groups": [],
+          "source_dest_check": true,
+          "spot_instance_request_id": "",
+          "subnet_id": "subnet-1527aba449c198a13",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tenancy": "default",
+          "timeouts": null,
+          "user_data": null,
+          "user_data_base64": null,
+          "user_data_replace_on_change": false,
+          "volume_tags": null,
+          "vpc_security_group_ids": []
+        },
+        "before_identity": {
+          "account_id": "",
+          "id": "i-9882d7189b7024692",
+          "region": "eu-west-2"
+        },
+        "before_sensitive": {
+          "capacity_reservation_specification": [],
+          "cpu_options": [],
+          "credit_specification": [
+            {}
+          ],
+          "ebs_block_device": [],
+          "enclave_options": [],
+          "ephemeral_block_device": [],
+          "instance_market_options": [],
+          "ipv6_addresses": [],
+          "launch_template": [],
+          "maintenance_options": [],
+          "metadata_options": [
+            {}
+          ],
+          "network_interface": [],
+          "primary_network_interface": [
+            {}
+          ],
+          "private_dns_name_options": [],
+          "root_block_device": [
+            {
+              "tags": {},
+              "tags_all": {}
+            }
+          ],
+          "secondary_network_interface": [],
+          "secondary_private_ips": [],
+          "security_groups": [],
+          "tags": {},
+          "tags_all": {},
+          "vpc_security_group_ids": []
+        }
+      },
+      "mode": "managed",
+      "name": "i",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_instance"
+    },
+    {
+      "address": "aws_ssm_parameter.bystander",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v2",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null
+        },
+        "after_identity": {
+          "account_id": "",
+          "name": "/bystander",
+          "region": "eu-west-2"
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        },
+        "after_unknown": {
+          "tags": {},
+          "tags_all": {},
+          "version": true
+        },
+        "before": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "before_identity": {
+          "account_id": "",
+          "name": "/bystander",
+          "region": "eu-west-2"
+        },
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        }
+      },
+      "mode": "managed",
+      "name": "bystander",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_ssm_parameter"
+    }
+  ],
+  "resource_drift": [
+    {
+      "address": "aws_instance.i",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "ami": "ami-12c6146b",
+          "arn": "arn:aws:ec2:eu-west-2::instance/i-9882d7189b7024692",
+          "associate_public_ip_address": true,
+          "availability_zone": "eu-west-2a",
+          "capacity_reservation_specification": [],
+          "cpu_options": [],
+          "credit_specification": [
+            {
+              "cpu_credits": "standard"
+            }
+          ],
+          "disable_api_stop": false,
+          "disable_api_termination": true,
+          "ebs_block_device": [],
+          "ebs_optimized": false,
+          "enable_primary_ipv6": null,
+          "enclave_options": [],
+          "ephemeral_block_device": [],
+          "force_destroy": false,
+          "get_password_data": false,
+          "hibernation": false,
+          "host_id": "",
+          "host_resource_group_arn": null,
+          "iam_instance_profile": "",
+          "id": "i-9882d7189b7024692",
+          "instance_initiated_shutdown_behavior": "stop",
+          "instance_lifecycle": "",
+          "instance_market_options": [],
+          "instance_state": "running",
+          "instance_type": "t3.micro",
+          "ipv6_address_count": 0,
+          "ipv6_addresses": [],
+          "key_name": "",
+          "launch_template": [],
+          "maintenance_options": [],
+          "metadata_options": [
+            {
+              "http_endpoint": "enabled",
+              "http_protocol_ipv6": "disabled",
+              "http_put_response_hop_limit": 1,
+              "http_tokens": "optional",
+              "instance_metadata_tags": "disabled"
+            }
+          ],
+          "monitoring": false,
+          "network_interface": [],
+          "outpost_arn": "",
+          "password_data": "",
+          "placement_group": "",
+          "placement_group_id": "",
+          "placement_partition_number": 0,
+          "primary_network_interface": [
+            {
+              "delete_on_termination": false,
+              "network_interface_id": "eni-7ec2db0f90183658d"
+            }
+          ],
+          "primary_network_interface_id": "eni-7ec2db0f90183658d",
+          "private_dns": "ip-10-52-187-52.eu-west-2.compute.internal",
+          "private_dns_name_options": [],
+          "private_ip": "10.52.187.52",
+          "public_dns": "ec2-54-214-14-26.eu-west-2.compute.amazonaws.com",
+          "public_ip": "54.214.14.26",
+          "region": "eu-west-2",
+          "root_block_device": [
+            {
+              "delete_on_termination": true,
+              "device_name": "/dev/sda1",
+              "encrypted": false,
+              "iops": 0,
+              "kms_key_id": "",
+              "tags": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "tags_all": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "throughput": 0,
+              "volume_id": "vol-c4003e995a5fac9b4",
+              "volume_size": 8,
+              "volume_type": "gp2"
+            }
+          ],
+          "secondary_network_interface": [],
+          "secondary_private_ips": [],
+          "security_groups": [],
+          "source_dest_check": true,
+          "spot_instance_request_id": "",
+          "subnet_id": "subnet-1527aba449c198a13",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tenancy": "default",
+          "timeouts": null,
+          "user_data": null,
+          "user_data_base64": null,
+          "user_data_replace_on_change": false,
+          "volume_tags": null,
+          "vpc_security_group_ids": []
+        },
+        "after_sensitive": {
+          "capacity_reservation_specification": [],
+          "cpu_options": [],
+          "credit_specification": [
+            {}
+          ],
+          "ebs_block_device": [],
+          "enclave_options": [],
+          "ephemeral_block_device": [],
+          "instance_market_options": [],
+          "ipv6_addresses": [],
+          "launch_template": [],
+          "maintenance_options": [],
+          "metadata_options": [
+            {}
+          ],
+          "network_interface": [],
+          "primary_network_interface": [
+            {}
+          ],
+          "private_dns_name_options": [],
+          "root_block_device": [
+            {
+              "tags": {},
+              "tags_all": {}
+            }
+          ],
+          "secondary_network_interface": [],
+          "secondary_private_ips": [],
+          "security_groups": [],
+          "tags": {},
+          "tags_all": {},
+          "vpc_security_group_ids": []
+        },
+        "after_unknown": {},
+        "before": {
+          "ami": "ami-12c6146b",
+          "arn": "arn:aws:ec2:eu-west-2::instance/i-9882d7189b7024692",
+          "associate_public_ip_address": true,
+          "availability_zone": "eu-west-2a",
+          "capacity_reservation_specification": [],
+          "cpu_options": [],
+          "credit_specification": [
+            {
+              "cpu_credits": "standard"
+            }
+          ],
+          "disable_api_stop": false,
+          "disable_api_termination": false,
+          "ebs_block_device": [],
+          "ebs_optimized": false,
+          "enable_primary_ipv6": null,
+          "enclave_options": [],
+          "ephemeral_block_device": [],
+          "force_destroy": false,
+          "get_password_data": false,
+          "hibernation": false,
+          "host_id": "",
+          "host_resource_group_arn": null,
+          "iam_instance_profile": "",
+          "id": "i-9882d7189b7024692",
+          "instance_initiated_shutdown_behavior": "stop",
+          "instance_lifecycle": "",
+          "instance_market_options": [],
+          "instance_state": "running",
+          "instance_type": "t3.micro",
+          "ipv6_address_count": 0,
+          "ipv6_addresses": [],
+          "key_name": "",
+          "launch_template": [],
+          "maintenance_options": [],
+          "metadata_options": [
+            {
+              "http_endpoint": "enabled",
+              "http_protocol_ipv6": "disabled",
+              "http_put_response_hop_limit": 1,
+              "http_tokens": "optional",
+              "instance_metadata_tags": "disabled"
+            }
+          ],
+          "monitoring": false,
+          "network_interface": [],
+          "outpost_arn": "",
+          "password_data": "",
+          "placement_group": "",
+          "placement_group_id": "",
+          "placement_partition_number": 0,
+          "primary_network_interface": [
+            {
+              "delete_on_termination": false,
+              "network_interface_id": "eni-7ec2db0f90183658d"
+            }
+          ],
+          "primary_network_interface_id": "eni-7ec2db0f90183658d",
+          "private_dns": "ip-10-52-187-52.eu-west-2.compute.internal",
+          "private_dns_name_options": [],
+          "private_ip": "10.52.187.52",
+          "public_dns": "ec2-54-214-14-26.eu-west-2.compute.amazonaws.com",
+          "public_ip": "54.214.14.26",
+          "region": "eu-west-2",
+          "root_block_device": [
+            {
+              "delete_on_termination": true,
+              "device_name": "/dev/sda1",
+              "encrypted": false,
+              "iops": 0,
+              "kms_key_id": "",
+              "tags": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "tags_all": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "throughput": 0,
+              "volume_id": "vol-c4003e995a5fac9b4",
+              "volume_size": 8,
+              "volume_type": "gp2"
+            }
+          ],
+          "secondary_network_interface": [],
+          "secondary_private_ips": [],
+          "security_groups": [],
+          "source_dest_check": true,
+          "spot_instance_request_id": "",
+          "subnet_id": "subnet-1527aba449c198a13",
+          "tags": null,
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tenancy": "default",
+          "timeouts": null,
+          "user_data": null,
+          "user_data_base64": null,
+          "user_data_replace_on_change": false,
+          "volume_tags": null,
+          "vpc_security_group_ids": []
+        },
+        "before_sensitive": {
+          "capacity_reservation_specification": [],
+          "cpu_options": [],
+          "credit_specification": [
+            {}
+          ],
+          "ebs_block_device": [],
+          "enclave_options": [],
+          "ephemeral_block_device": [],
+          "instance_market_options": [],
+          "ipv6_addresses": [],
+          "launch_template": [],
+          "maintenance_options": [],
+          "metadata_options": [
+            {}
+          ],
+          "network_interface": [],
+          "primary_network_interface": [
+            {}
+          ],
+          "private_dns_name_options": [],
+          "root_block_device": [
+            {
+              "tags": {},
+              "tags_all": {}
+            }
+          ],
+          "secondary_network_interface": [],
+          "secondary_private_ips": [],
+          "security_groups": [],
+          "tags_all": {},
+          "vpc_security_group_ids": []
+        }
+      },
+      "mode": "managed",
+      "name": "i",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_instance"
+    },
+    {
+      "address": "aws_ssm_parameter.bystander",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        },
+        "after_unknown": {},
+        "before": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": null,
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "before_sensitive": {
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        }
+      },
+      "mode": "managed",
+      "name": "bystander",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_ssm_parameter"
+    }
+  ],
+  "terraform_version": "1.13.3",
+  "timestamp": "2026-12-27T21:24:53Z",
+  "variables": {
+    "cost_centre": {
+      "value": "platform"
+    }
+  }
+}

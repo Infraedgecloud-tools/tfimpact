@@ -1,4 +1,12 @@
 {
+  "apply": {
+    "failing": [],
+    "left_destroyed": [],
+    "not_applied": [],
+    "still_applied": [],
+    "unclear": [],
+    "verdict": "no-known-blocker"
+  },
   "drift": [],
   "findings": [
     {
@@ -97,7 +105,7 @@
     "uploaded": false
   },
   "routine": [],
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "source": {
     "format_version": "1.2",
     "kind": "terraform-plan",

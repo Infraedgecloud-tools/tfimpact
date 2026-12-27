@@ -77,6 +77,48 @@ type Resource struct {
 	// Delete, when set, raises the severity of destroying this resource and
 	// says what stops working (for protective resources such as trails).
 	Delete *DeleteNote `toml:"delete"`
+
+	// Blockers are reasons AWS or the provider refuses to delete the resource,
+	// read from the state side of the change.
+	Blockers []Blocker `toml:"blocker"`
+
+	// Unique lists attribute sets no two objects can share, so creating a
+	// second one is refused while the first exists.
+	Unique []Unique `toml:"unique"`
+
+	// InUse lists resources that stop this one being deleted while they
+	// still refer to it.
+	InUse []InUse `toml:"in_use"`
+}
+
+// Blocker says when a delete is refused.
+type Blocker struct {
+	// When lists conditions that must all hold.
+	When []Condition `toml:"when"`
+	// Certain is true when the plan alone settles it. Otherwise the refusal
+	// depends on something the plan cannot show, such as a bucket's contents,
+	// and Message must say what.
+	Certain bool   `toml:"certain"`
+	Error   string `toml:"error"` // what the failed apply prints
+	Message string `toml:"message"`
+	Fix     string `toml:"fix"`
+}
+
+// Unique is a set of attributes AWS keeps unique in one account and region.
+type Unique struct {
+	Attrs []string `toml:"attrs"` // the first must have a value; the rest may be null
+	Error string   `toml:"error"`
+	// HeldWhen lists conditions under which a deleted object keeps its name.
+	HeldWhen    []Condition `toml:"held_when"`
+	HeldMessage string      `toml:"held_message"`
+}
+
+// InUse names a resource type and the attributes through which it holds on.
+type InUse struct {
+	By    string   `toml:"by"`
+	Attrs []string `toml:"attrs"` // paths; lists are searched
+	Key   string   `toml:"key"`   // the attribute of this resource they hold
+	Error string   `toml:"error"`
 }
 
 // DeleteNote explains why destroying a non-data resource matters.
@@ -87,12 +129,14 @@ type DeleteNote struct {
 
 // Condition matches an attribute value on the before side of a destroy.
 type Condition struct {
-	Attr    string `toml:"attr"`
-	Equals  any    `toml:"equals"`   // match when the value equals this
-	Absent  bool   `toml:"absent"`   // match when the value is null or missing
-	Present bool   `toml:"present"`  // match when the value is non-null
-	AtLeast *int64 `toml:"at_least"` // match when the numeric value is >= this
-	AtMost  *int64 `toml:"at_most"`  // match when the numeric value is <= this
+	Attr   string `toml:"attr"`
+	Equals any    `toml:"equals"` // match when the value equals this
+	// NotEquals matches when the value differs from this or is missing.
+	NotEquals any    `toml:"not_equals"`
+	Absent    bool   `toml:"absent"`   // match when the value is null or missing
+	Present   bool   `toml:"present"`  // match when the value is non-null
+	AtLeast   *int64 `toml:"at_least"` // match when the numeric value is >= this
+	AtMost    *int64 `toml:"at_most"`  // match when the numeric value is <= this
 	// StartsWith matches a string value by prefix.
 	StartsWith string `toml:"starts_with"`
 	Message    string `toml:"message"`
@@ -196,12 +240,20 @@ func (r *Resource) validate(file string) error {
 		return fmt.Errorf("knowledge %s: data_severity must be medium, high or critical", file)
 	}
 	conds := append(append([]Condition{}, r.Mitigations...), r.Safeguards...)
+	for _, c := range r.failureConditions() {
+		// The blocker carries the message for all its conditions.
+		c.Message = "-"
+		conds = append(conds, c)
+	}
 	for _, c := range append(conds, r.ReplaceRoutine...) {
 		n := 0
 		if c.StartsWith != "" {
 			n++
 		}
 		if c.Equals != nil {
+			n++
+		}
+		if c.NotEquals != nil {
 			n++
 		}
 		if c.Absent {
@@ -217,7 +269,22 @@ func (r *Resource) validate(file string) error {
 			n++
 		}
 		if c.Attr == "" || c.Message == "" || n != 1 {
-			return fmt.Errorf("knowledge %s: condition on %q needs attr, message and exactly one of equals/absent/present/at_least/at_most/starts_with", file, c.Attr)
+			return fmt.Errorf("knowledge %s: condition on %q needs attr, message and exactly one of equals/not_equals/absent/present/at_least/at_most/starts_with", file, c.Attr)
+		}
+	}
+	for _, bl := range r.Blockers {
+		if len(bl.When) == 0 || bl.Error == "" || bl.Message == "" || bl.Fix == "" {
+			return fmt.Errorf("knowledge %s: blocker entries need when, error, message and fix", file)
+		}
+	}
+	for _, u := range r.Unique {
+		if len(u.Attrs) == 0 || u.Error == "" || (len(u.HeldWhen) > 0) != (u.HeldMessage != "") {
+			return fmt.Errorf("knowledge %s: unique entries need attrs and error, and held_when with held_message", file)
+		}
+	}
+	for _, i := range r.InUse {
+		if i.By == "" || len(i.Attrs) == 0 || i.Key == "" || i.Error == "" {
+			return fmt.Errorf("knowledge %s: in_use entries need by, attrs, key and error", file)
 		}
 	}
 	for _, d := range r.Disruptive {
@@ -247,6 +314,17 @@ func (r *Resource) validate(file string) error {
 		}
 	}
 	return nil
+}
+
+func (r *Resource) failureConditions() []Condition {
+	var out []Condition
+	for _, b := range r.Blockers {
+		out = append(out, b.When...)
+	}
+	for _, u := range r.Unique {
+		out = append(out, u.HeldWhen...)
+	}
+	return out
 }
 
 // Get returns the knowledge for a resource type, or nil.
@@ -324,6 +402,8 @@ func splitPath(path string) []string {
 func (c Condition) Matches(attrs map[string]any) bool {
 	v, ok := LookupPath(attrs, c.Attr)
 	switch {
+	case c.NotEquals != nil:
+		return !ok || !equalValue(v, c.NotEquals)
 	case c.Absent:
 		return !ok || v == nil
 	case c.Present:

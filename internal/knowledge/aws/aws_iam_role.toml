@@ -6,3 +6,7 @@ identity = ["name"]
 [[policy]]
 attr = "assume_role_policy"
 kind = "trust"
+
+[[unique]]
+attrs = ["name"]
+error = "EntityAlreadyExists"

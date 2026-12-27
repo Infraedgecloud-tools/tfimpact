@@ -1,0 +1,14 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "aws_vpc_security_group_ingress_rule.b"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

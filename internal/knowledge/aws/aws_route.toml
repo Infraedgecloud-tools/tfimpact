@@ -1,0 +1,7 @@
+type = "aws_route"
+display = "route"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/route"
+
+[[unique]]
+attrs = ["destination_cidr_block", "route_table_id", "destination_ipv6_cidr_block", "destination_prefix_list_id"]
+error = "RouteAlreadyExists"

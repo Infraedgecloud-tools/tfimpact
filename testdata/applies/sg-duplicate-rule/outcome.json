@@ -1,0 +1,17 @@
+{
+  "completed": [
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "operation error EC2: AuthorizeSecurityGroupIngress, https response error StatusCode: 400, api error InvalidPermission.Duplicate: The specified rule already exists creating VPC Security Group Rule"
+  ],
+  "failed": [
+    {
+      "action": "create",
+      "address": "aws_vpc_security_group_ingress_rule.b"
+    }
+  ]
+}
