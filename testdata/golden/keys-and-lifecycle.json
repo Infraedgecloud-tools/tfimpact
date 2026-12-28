@@ -8,6 +8,22 @@
     "unclear": [],
     "verdict": "no-known-blocker"
   },
+  "coverage": {
+    "assessed": 3,
+    "changes": 4,
+    "complete": false,
+    "unassessed": [
+      {
+        "address": "aws_sqs_queue.work[\"order_events\"]",
+        "type": "aws_sqs_queue",
+        "actions": [
+          "create"
+        ],
+        "reason": "known-after-apply",
+        "attribute": "policy"
+      }
+    ]
+  },
   "drift": [],
   "findings": [
     {
@@ -110,7 +126,7 @@
       "summary": "removed from state but not destroyed"
     }
   ],
-  "schema_version": "1.2",
+  "schema_version": "1.3",
   "source": {
     "format_version": "1.2",
     "kind": "terraform-plan",
@@ -129,7 +145,8 @@
       "move": 0,
       "import": 0,
       "drift": 0,
-      "tag_only": 0
+      "tag_only": 0,
+      "unrecognised": 0
     },
     "excluded_files": 0,
     "findings": 3,

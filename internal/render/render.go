@@ -37,7 +37,7 @@ func Headline(r *findings.Result) string {
 		}
 		return s
 	}
-	var data, security, availability, replaced, other, minor, fails, mayFail, lost int
+	var data, security, availability, replaced, other, minor, unassessed, fails, mayFail, lost int
 	for _, f := range active {
 		switch f.RuleID {
 		case "PLAN-FAIL-001":
@@ -48,6 +48,9 @@ func Headline(r *findings.Result) string {
 			continue
 		case "PLAN-LOST-001":
 			lost++
+			continue
+		case "PLAN-COVERAGE-001":
+			unassessed++
 			continue
 		}
 		if f.Severity == findings.Low {
@@ -107,6 +110,9 @@ func Headline(r *findings.Result) string {
 	}
 	if minor > 0 {
 		parts = append(parts, fmt.Sprintf("%d minor", minor))
+	}
+	if unassessed > 0 {
+		parts = append(parts, fmt.Sprintf("%d not assessed", unassessed))
 	}
 	routine := 0
 	for _, g := range r.Routine {
@@ -230,7 +236,7 @@ func Markdown(w io.Writer, r *findings.Result) error {
 			fmt.Fprintf(&b, "- **%s:** %s%s\n", l.label, joinCodes(addrs), more)
 		}
 	}
-	active := r.Active()
+	active, gaps := notAssessed(r.Active())
 	for _, sev := range severityOrder {
 		group := bySeverity(active, sev)
 		if len(group) == 0 {
@@ -239,6 +245,12 @@ func Markdown(w io.Writer, r *findings.Result) error {
 		fmt.Fprintf(&b, "\n### %s %s (%d)\n\n", severityIcon[sev], title(sev), len(group))
 		for _, f := range group {
 			fmt.Fprintf(&b, "- **%s.** %s _%s_ `%s`\n", markdownText(f.Title), markdownText(f.Observed), markdownText(f.Recommendation), f.RuleID)
+		}
+	}
+	if len(gaps) > 0 {
+		fmt.Fprintf(&b, "\n### Not assessed (%d)\n\ntfimpact has no rules for these, so its silence says nothing about them. `PLAN-COVERAGE-001`\n\n", gapCount(gaps))
+		for _, g := range gaps {
+			writeRoutineMarkdown(&b, g)
 		}
 	}
 	if len(r.Routine) > 0 {
@@ -297,7 +309,51 @@ func writeRoutineMarkdown(b *strings.Builder, g findings.Routine) {
 	}
 }
 
-// Text writes the terminal form.
+func writeRoutineText(b *strings.Builder, g findings.Routine) {
+	if len(g.Addresses) <= 3 {
+		fmt.Fprintf(b, "  * %s: %s\n", singleLine(strings.Join(g.Addresses, ", ")), strip(g.Summary))
+		return
+	}
+	fmt.Fprintf(b, "  * %d x %s: %s\n", len(g.Addresses), singleLine(g.Type), strip(g.Summary))
+}
+
+// notAssessed takes the coverage findings out of the list and groups them by
+// type: one line for each says as much as three for every resource.
+func notAssessed(fs []findings.Finding) (rest []findings.Finding, gaps []findings.Routine) {
+	at := map[string]int{}
+	for _, f := range fs {
+		if f.RuleID != "PLAN-COVERAGE-001" {
+			rest = append(rest, f)
+			continue
+		}
+		typ, _ := f.Metadata["resource_type"].(string)
+		reason, _ := f.Metadata["reason"].(string)
+		key := typ + "|" + reason
+		i, ok := at[key]
+		if !ok {
+			i = len(gaps)
+			at[key] = i
+			gaps = append(gaps, findings.Routine{Type: typ, Summary: map[string]string{
+				findings.OtherProvider: "`" + typ + "`, not an AWS resource",
+				findings.UnknownAction: "`" + typ + "`, an action tfimpact does not recognise",
+			}[reason]})
+			if gaps[i].Summary == "" {
+				gaps[i].Summary = "`" + typ + "`, a type tfimpact does not know"
+			}
+		}
+		gaps[i].Addresses = append(gaps[i].Addresses, f.Address())
+	}
+	return rest, gaps
+}
+
+func gapCount(gaps []findings.Routine) int {
+	n := 0
+	for _, g := range gaps {
+		n += len(g.Addresses)
+	}
+	return n
+}
+
 // Text writes the plain report; TextColor adds ANSI colour for a terminal.
 func Text(w io.Writer, r *findings.Result) error { return TextColor(w, r, false) }
 
@@ -333,7 +389,7 @@ func TextColor(w io.Writer, r *findings.Result, color bool) error {
 			fmt.Fprintf(&b, "  * %s: %s%s\n", l.label, singleLine(strings.Join(addrs, ", ")), more)
 		}
 	}
-	active := r.Active()
+	active, gaps := notAssessed(r.Active())
 	for _, sev := range severityOrder {
 		group := bySeverity(active, sev)
 		if len(group) == 0 {
@@ -346,6 +402,12 @@ func TextColor(w io.Writer, r *findings.Result, color bool) error {
 			fmt.Fprintf(&b, "    -> %s\n", strip(f.Recommendation))
 		}
 	}
+	if len(gaps) > 0 {
+		fmt.Fprintf(&b, "\n%s\n  No rules for these, so silence says nothing about them. [PLAN-COVERAGE-001]\n", paint(ansiSev[findings.Low], fmt.Sprintf("NOT ASSESSED (%d)", gapCount(gaps))))
+		for _, g := range gaps {
+			writeRoutineText(&b, g)
+		}
+	}
 	if len(r.Routine) > 0 {
 		total := 0
 		for _, g := range r.Routine {
@@ -353,11 +415,7 @@ func TextColor(w io.Writer, r *findings.Result, color bool) error {
 		}
 		fmt.Fprintf(&b, "\n%s\n", paint(ansiDim, fmt.Sprintf("ROUTINE (%d)", total)))
 		for _, g := range r.Routine {
-			if len(g.Addresses) <= 3 {
-				fmt.Fprintf(&b, "  * %s: %s\n", singleLine(strings.Join(g.Addresses, ", ")), strip(g.Summary))
-			} else {
-				fmt.Fprintf(&b, "  * %d x %s: %s\n", len(g.Addresses), singleLine(g.Type), strip(g.Summary))
-			}
+			writeRoutineText(&b, g)
 		}
 	}
 	if len(r.Moves) > 0 {
@@ -387,7 +445,7 @@ func TextColor(w io.Writer, r *findings.Result, color bool) error {
 	return err
 }
 
-// JSON writes the schema 1.2 envelope.
+// JSON writes the schema 1.3 envelope.
 func JSON(w io.Writer, r *findings.Result) error {
 	enc := json.NewEncoder(w)
 	enc.SetIndent("", "  ")

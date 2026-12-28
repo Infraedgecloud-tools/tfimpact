@@ -1,0 +1,18 @@
+{
+  "completed": [
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "deleting S3 Bucket (fixture-logs): operation error S3: DeleteBucket, https response error StatusCode: 409, api error BucketNotEmpty: The bucket you tried to delete is not empty"
+  ],
+  "failed": [
+    {
+      "action": "delete",
+      "address": "aws_s3_bucket.logs"
+    }
+  ],
+  "vanished": []
+}
