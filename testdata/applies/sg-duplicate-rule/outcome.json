@@ -13,5 +13,6 @@
       "action": "create",
       "address": "aws_vpc_security_group_ingress_rule.b"
     }
-  ]
+  ],
+  "vanished": []
 }

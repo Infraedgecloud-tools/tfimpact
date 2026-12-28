@@ -99,7 +99,7 @@
           "address": "aws_iam_role.app",
           "identity": {
             "account_id": "",
-            "name": "app-9e7ccd4f818f5d3e302efa32aa"
+            "name": "app-f048824726708e26dd04118452"
           },
           "identity_schema_version": 0,
           "mode": "managed",
@@ -183,7 +183,7 @@
             "address": "aws_iam_role.app",
             "identity": {
               "account_id": "",
-              "name": "app-9e7ccd4f818f5d3e302efa32aa"
+              "name": "app-f048824726708e26dd04118452"
             },
             "identity_schema_version": 0,
             "mode": "managed",
@@ -198,16 +198,16 @@
             },
             "type": "aws_iam_role",
             "values": {
-              "arn": "arn:aws:iam::123456789012:role/app-9e7ccd4f818f5d3e302efa32aa",
+              "arn": "arn:aws:iam::123456789012:role/app-f048824726708e26dd04118452",
               "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
-              "create_date": "2026-12-27T21:16:16Z",
+              "create_date": "2026-12-28T02:36:04Z",
               "description": "",
               "force_detach_policies": false,
-              "id": "app-9e7ccd4f818f5d3e302efa32aa",
+              "id": "app-f048824726708e26dd04118452",
               "inline_policy": [],
               "managed_policy_arns": [],
               "max_session_duration": 3600,
-              "name": "app-9e7ccd4f818f5d3e302efa32aa",
+              "name": "app-f048824726708e26dd04118452",
               "name_prefix": "app-",
               "path": "/",
               "permissions_boundary": "",
@@ -216,7 +216,7 @@
                 "CostCentre": "platform",
                 "Project": "fixture"
               },
-              "unique_id": "AROARZPUZDIKB7SAQLL2P"
+              "unique_id": "AROARZPUZDIKGRCXKKHSA"
             }
           },
           {
@@ -292,7 +292,7 @@
         },
         "after_identity": {
           "account_id": "",
-          "name": "app-9e7ccd4f818f5d3e302efa32aa"
+          "name": "app-f048824726708e26dd04118452"
         },
         "after_sensitive": {
           "inline_policy": [],
@@ -310,16 +310,16 @@
           "unique_id": true
         },
         "before": {
-          "arn": "arn:aws:iam::123456789012:role/app-9e7ccd4f818f5d3e302efa32aa",
+          "arn": "arn:aws:iam::123456789012:role/app-f048824726708e26dd04118452",
           "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
-          "create_date": "2026-12-27T21:16:16Z",
+          "create_date": "2026-12-28T02:36:04Z",
           "description": "",
           "force_detach_policies": false,
-          "id": "app-9e7ccd4f818f5d3e302efa32aa",
+          "id": "app-f048824726708e26dd04118452",
           "inline_policy": [],
           "managed_policy_arns": [],
           "max_session_duration": 3600,
-          "name": "app-9e7ccd4f818f5d3e302efa32aa",
+          "name": "app-f048824726708e26dd04118452",
           "name_prefix": "app-",
           "path": "/",
           "permissions_boundary": "",
@@ -328,11 +328,11 @@
             "CostCentre": "platform",
             "Project": "fixture"
           },
-          "unique_id": "AROARZPUZDIKB7SAQLL2P"
+          "unique_id": "AROARZPUZDIKGRCXKKHSA"
         },
         "before_identity": {
           "account_id": "",
-          "name": "app-9e7ccd4f818f5d3e302efa32aa"
+          "name": "app-f048824726708e26dd04118452"
         },
         "before_sensitive": {
           "inline_policy": [],
@@ -446,16 +446,16 @@
           "update"
         ],
         "after": {
-          "arn": "arn:aws:iam::123456789012:role/app-9e7ccd4f818f5d3e302efa32aa",
+          "arn": "arn:aws:iam::123456789012:role/app-f048824726708e26dd04118452",
           "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
-          "create_date": "2026-12-27T21:16:16Z",
+          "create_date": "2026-12-28T02:36:04Z",
           "description": "",
           "force_detach_policies": false,
-          "id": "app-9e7ccd4f818f5d3e302efa32aa",
+          "id": "app-f048824726708e26dd04118452",
           "inline_policy": [],
           "managed_policy_arns": [],
           "max_session_duration": 3600,
-          "name": "app-9e7ccd4f818f5d3e302efa32aa",
+          "name": "app-f048824726708e26dd04118452",
           "name_prefix": "app-",
           "path": "/",
           "permissions_boundary": "",
@@ -464,7 +464,7 @@
             "CostCentre": "platform",
             "Project": "fixture"
           },
-          "unique_id": "AROARZPUZDIKB7SAQLL2P"
+          "unique_id": "AROARZPUZDIKGRCXKKHSA"
         },
         "after_sensitive": {
           "inline_policy": [],
@@ -474,16 +474,16 @@
         },
         "after_unknown": {},
         "before": {
-          "arn": "arn:aws:iam::123456789012:role/app-9e7ccd4f818f5d3e302efa32aa",
+          "arn": "arn:aws:iam::123456789012:role/app-f048824726708e26dd04118452",
           "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
-          "create_date": "2026-12-27T21:16:16Z",
+          "create_date": "2026-12-28T02:36:04Z",
           "description": "",
           "force_detach_policies": false,
-          "id": "app-9e7ccd4f818f5d3e302efa32aa",
+          "id": "app-f048824726708e26dd04118452",
           "inline_policy": [],
           "managed_policy_arns": [],
           "max_session_duration": 3600,
-          "name": "app-9e7ccd4f818f5d3e302efa32aa",
+          "name": "app-f048824726708e26dd04118452",
           "name_prefix": "app-",
           "path": "/",
           "permissions_boundary": "",
@@ -492,7 +492,7 @@
             "CostCentre": "platform",
             "Project": "fixture"
           },
-          "unique_id": "AROARZPUZDIKB7SAQLL2P"
+          "unique_id": "AROARZPUZDIKGRCXKKHSA"
         },
         "before_sensitive": {
           "inline_policy": [],
@@ -579,7 +579,7 @@
     }
   ],
   "terraform_version": "1.13.3",
-  "timestamp": "2026-12-27T21:16:20Z",
+  "timestamp": "2026-12-28T02:36:09Z",
   "variables": {
     "cost_centre": {
       "value": "platform"

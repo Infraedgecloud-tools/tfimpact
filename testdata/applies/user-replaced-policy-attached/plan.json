@@ -1,0 +1,713 @@
+{
+  "applyable": true,
+  "complete": true,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "expressions": {
+          "access_key": {
+            "constant_value": "testing"
+          },
+          "default_tags": [
+            {
+              "tags": {
+                "references": [
+                  "var.cost_centre"
+                ]
+              }
+            }
+          ],
+          "region": {
+            "constant_value": "eu-west-2"
+          },
+          "s3_use_path_style": {
+            "constant_value": true
+          },
+          "secret_key": {
+            "constant_value": "testing"
+          },
+          "skip_credentials_validation": {
+            "constant_value": true
+          },
+          "skip_metadata_api_check": {
+            "constant_value": true
+          },
+          "skip_requesting_account_id": {
+            "constant_value": true
+          }
+        },
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "name": "aws",
+        "version_constraint": "~> 6.0"
+      },
+      "terraform": {
+        "full_name": "terraform.io/builtin/terraform",
+        "name": "terraform"
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_iam_user.ci",
+          "expressions": {
+            "name": {
+              "constant_value": "ci"
+            }
+          },
+          "mode": "managed",
+          "name": "ci",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_iam_user"
+        },
+        {
+          "address": "aws_iam_user_policy.ci",
+          "expressions": {
+            "name": {
+              "constant_value": "deploy"
+            },
+            "policy": {},
+            "user": {
+              "references": [
+                "aws_iam_user.ci.name",
+                "aws_iam_user.ci"
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "ci",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_iam_user_policy"
+        },
+        {
+          "address": "aws_ssm_parameter.bystander",
+          "expressions": {
+            "description": {
+              "constant_value": "v2"
+            },
+            "name": {
+              "constant_value": "/bystander"
+            },
+            "type": {
+              "constant_value": "String"
+            },
+            "value": {
+              "constant_value": "x"
+            }
+          },
+          "mode": "managed",
+          "name": "bystander",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_ssm_parameter"
+        },
+        {
+          "address": "terraform_data.version",
+          "expressions": {
+            "input": {
+              "constant_value": "2"
+            }
+          },
+          "mode": "managed",
+          "name": "version",
+          "provider_config_key": "terraform",
+          "schema_version": 0,
+          "type": "terraform_data"
+        }
+      ],
+      "variables": {
+        "cost_centre": {
+          "default": "platform"
+        }
+      }
+    }
+  },
+  "errored": false,
+  "format_version": "1.2",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_iam_user.ci",
+          "identity": {
+            "account_id": "",
+            "name": "ci"
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "ci",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "tags_all": {}
+          },
+          "type": "aws_iam_user",
+          "values": {
+            "force_destroy": false,
+            "name": "ci",
+            "path": "/",
+            "permissions_boundary": null,
+            "tags": null,
+            "tags_all": {
+              "CostCentre": "platform",
+              "Project": "fixture"
+            }
+          }
+        },
+        {
+          "address": "aws_iam_user_policy.ci",
+          "identity": {
+            "account_id": "",
+            "name": "deploy",
+            "user": "ci"
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "ci",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {},
+          "type": "aws_iam_user_policy",
+          "values": {
+            "id": "ci:deploy",
+            "name": "deploy",
+            "name_prefix": "",
+            "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"s3:GetObject\",\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::app/*\"}]}",
+            "user": "ci"
+          }
+        },
+        {
+          "address": "aws_ssm_parameter.bystander",
+          "identity": {
+            "account_id": "",
+            "name": "/bystander",
+            "region": "eu-west-2"
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "bystander",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "tags": {},
+            "tags_all": {},
+            "value": true,
+            "value_wo": true
+          },
+          "type": "aws_ssm_parameter",
+          "values": {
+            "allowed_pattern": "",
+            "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+            "data_type": "text",
+            "description": "v2",
+            "has_value_wo": false,
+            "id": "/bystander",
+            "insecure_value": null,
+            "key_id": "",
+            "name": "/bystander",
+            "overwrite": null,
+            "region": "eu-west-2",
+            "tags": {},
+            "tags_all": {
+              "CostCentre": "platform",
+              "Project": "fixture"
+            },
+            "tier": "Standard",
+            "type": "String",
+            "value": "x",
+            "value_wo": null,
+            "value_wo_version": null
+          }
+        },
+        {
+          "address": "terraform_data.version",
+          "mode": "managed",
+          "name": "version",
+          "provider_name": "terraform.io/builtin/terraform",
+          "schema_version": 0,
+          "sensitive_values": {},
+          "type": "terraform_data",
+          "values": {
+            "id": "9c99f7d6-b071-17c1-5f91-3b9bc9d1d290",
+            "input": "2",
+            "triggers_replace": null
+          }
+        }
+      ]
+    }
+  },
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.13.3",
+    "values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "aws_iam_user.ci",
+            "depends_on": [
+              "terraform_data.version"
+            ],
+            "identity": {
+              "account_id": "",
+              "name": "ci"
+            },
+            "identity_schema_version": 0,
+            "mode": "managed",
+            "name": "ci",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "tags": {},
+              "tags_all": {}
+            },
+            "type": "aws_iam_user",
+            "values": {
+              "arn": "arn:aws:iam::123456789012:user/ci",
+              "force_destroy": false,
+              "id": "ci",
+              "name": "ci",
+              "path": "/",
+              "permissions_boundary": "",
+              "tags": {},
+              "tags_all": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "unique_id": "4bdq7u0ca67u33kdljvf"
+            }
+          },
+          {
+            "address": "aws_iam_user_policy.ci",
+            "depends_on": [
+              "aws_iam_user.ci",
+              "terraform_data.version"
+            ],
+            "identity": {
+              "account_id": "",
+              "name": "deploy",
+              "user": "ci"
+            },
+            "identity_schema_version": 0,
+            "mode": "managed",
+            "name": "ci",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {},
+            "type": "aws_iam_user_policy",
+            "values": {
+              "id": "ci:deploy",
+              "name": "deploy",
+              "name_prefix": "",
+              "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"s3:GetObject\",\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::app/*\"}]}",
+              "user": "ci"
+            }
+          },
+          {
+            "address": "aws_ssm_parameter.bystander",
+            "identity": {
+              "account_id": "",
+              "name": "/bystander",
+              "region": "eu-west-2"
+            },
+            "identity_schema_version": 0,
+            "mode": "managed",
+            "name": "bystander",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "tags": {},
+              "tags_all": {},
+              "value": true,
+              "value_wo": true
+            },
+            "type": "aws_ssm_parameter",
+            "values": {
+              "allowed_pattern": "",
+              "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+              "data_type": "text",
+              "description": "v1",
+              "has_value_wo": false,
+              "id": "/bystander",
+              "insecure_value": null,
+              "key_id": "",
+              "name": "/bystander",
+              "overwrite": null,
+              "region": "eu-west-2",
+              "tags": {},
+              "tags_all": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "tier": "Standard",
+              "type": "String",
+              "value": "x",
+              "value_wo": null,
+              "value_wo_version": null,
+              "version": 1
+            }
+          },
+          {
+            "address": "terraform_data.version",
+            "mode": "managed",
+            "name": "version",
+            "provider_name": "terraform.io/builtin/terraform",
+            "schema_version": 0,
+            "sensitive_values": {},
+            "type": "terraform_data",
+            "values": {
+              "id": "9c99f7d6-b071-17c1-5f91-3b9bc9d1d290",
+              "input": "1",
+              "output": "1",
+              "triggers_replace": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  "resource_changes": [
+    {
+      "action_reason": "replace_by_triggers",
+      "address": "aws_iam_user.ci",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "after": {
+          "force_destroy": false,
+          "name": "ci",
+          "path": "/",
+          "permissions_boundary": null,
+          "tags": null,
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          }
+        },
+        "after_identity": {
+          "account_id": "",
+          "name": "ci"
+        },
+        "after_sensitive": {
+          "tags_all": {}
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "tags_all": {},
+          "unique_id": true
+        },
+        "before": {
+          "arn": "arn:aws:iam::123456789012:user/ci",
+          "force_destroy": false,
+          "id": "ci",
+          "name": "ci",
+          "path": "/",
+          "permissions_boundary": "",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "unique_id": "4bdq7u0ca67u33kdljvf"
+        },
+        "before_identity": {
+          "account_id": "",
+          "name": "ci"
+        },
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "mode": "managed",
+      "name": "ci",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_iam_user"
+    },
+    {
+      "address": "aws_iam_user_policy.ci",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "after": {
+          "id": "ci:deploy",
+          "name": "deploy",
+          "name_prefix": "",
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"s3:GetObject\",\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::app/*\"}]}",
+          "user": "ci"
+        },
+        "after_identity": {
+          "account_id": "",
+          "name": "deploy",
+          "user": "ci"
+        },
+        "after_sensitive": {},
+        "after_unknown": {},
+        "before": {
+          "id": "ci:deploy",
+          "name": "deploy",
+          "name_prefix": "",
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"s3:GetObject\",\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::app/*\"}]}",
+          "user": "ci"
+        },
+        "before_identity": {
+          "account_id": "",
+          "name": "deploy",
+          "user": "ci"
+        },
+        "before_sensitive": {}
+      },
+      "mode": "managed",
+      "name": "ci",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_iam_user_policy"
+    },
+    {
+      "address": "aws_ssm_parameter.bystander",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v2",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null
+        },
+        "after_identity": {
+          "account_id": "",
+          "name": "/bystander",
+          "region": "eu-west-2"
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        },
+        "after_unknown": {
+          "tags": {},
+          "tags_all": {},
+          "version": true
+        },
+        "before": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "before_identity": {
+          "account_id": "",
+          "name": "/bystander",
+          "region": "eu-west-2"
+        },
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        }
+      },
+      "mode": "managed",
+      "name": "bystander",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_ssm_parameter"
+    },
+    {
+      "address": "terraform_data.version",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "id": "9c99f7d6-b071-17c1-5f91-3b9bc9d1d290",
+          "input": "2",
+          "triggers_replace": null
+        },
+        "after_sensitive": {},
+        "after_unknown": {
+          "output": true
+        },
+        "before": {
+          "id": "9c99f7d6-b071-17c1-5f91-3b9bc9d1d290",
+          "input": "1",
+          "output": "1",
+          "triggers_replace": null
+        },
+        "before_sensitive": {}
+      },
+      "mode": "managed",
+      "name": "version",
+      "provider_name": "terraform.io/builtin/terraform",
+      "type": "terraform_data"
+    }
+  ],
+  "resource_drift": [
+    {
+      "address": "aws_iam_user.ci",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "arn": "arn:aws:iam::123456789012:user/ci",
+          "force_destroy": false,
+          "id": "ci",
+          "name": "ci",
+          "path": "/",
+          "permissions_boundary": "",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "unique_id": "4bdq7u0ca67u33kdljvf"
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before": {
+          "arn": "arn:aws:iam::123456789012:user/ci",
+          "force_destroy": false,
+          "id": "ci",
+          "name": "ci",
+          "path": "/",
+          "permissions_boundary": "",
+          "tags": null,
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "unique_id": "4bdq7u0ca67u33kdljvf"
+        },
+        "before_sensitive": {
+          "tags_all": {}
+        }
+      },
+      "mode": "managed",
+      "name": "ci",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_iam_user"
+    },
+    {
+      "address": "aws_ssm_parameter.bystander",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        },
+        "after_unknown": {},
+        "before": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": null,
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "before_sensitive": {
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        }
+      },
+      "mode": "managed",
+      "name": "bystander",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_ssm_parameter"
+    }
+  ],
+  "terraform_version": "1.13.3",
+  "timestamp": "2026-12-28T02:42:27Z",
+  "variables": {
+    "cost_centre": {
+      "value": "platform"
+    }
+  }
+}

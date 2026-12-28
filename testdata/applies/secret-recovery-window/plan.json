@@ -111,7 +111,7 @@
         {
           "address": "aws_secretsmanager_secret.s",
           "identity": {
-            "arn": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-VRbhuz"
+            "arn": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-CkSsaI"
           },
           "identity_schema_version": 0,
           "mode": "managed",
@@ -191,7 +191,7 @@
           "sensitive_values": {},
           "type": "terraform_data",
           "values": {
-            "id": "a591a315-3f88-6077-7f1f-91e873a56410",
+            "id": "6504d678-eb22-22e4-9168-f30c2bfc4c75",
             "input": 2,
             "triggers_replace": null
           }
@@ -211,7 +211,7 @@
               "terraform_data.v"
             ],
             "identity": {
-              "arn": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-VRbhuz"
+              "arn": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-CkSsaI"
             },
             "identity_schema_version": 0,
             "mode": "managed",
@@ -225,10 +225,10 @@
             },
             "type": "aws_secretsmanager_secret",
             "values": {
-              "arn": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-VRbhuz",
+              "arn": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-CkSsaI",
               "description": "",
               "force_overwrite_replica_secret": false,
-              "id": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-VRbhuz",
+              "id": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-CkSsaI",
               "kms_key_id": "",
               "name": "app/db",
               "name_prefix": "",
@@ -297,7 +297,7 @@
             "sensitive_values": {},
             "type": "terraform_data",
             "values": {
-              "id": "a591a315-3f88-6077-7f1f-91e873a56410",
+              "id": "6504d678-eb22-22e4-9168-f30c2bfc4c75",
               "input": 1,
               "output": 1,
               "triggers_replace": null
@@ -332,7 +332,7 @@
           "type": null
         },
         "after_identity": {
-          "arn": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-VRbhuz"
+          "arn": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-CkSsaI"
         },
         "after_sensitive": {
           "replica": [],
@@ -347,10 +347,10 @@
           "tags_all": {}
         },
         "before": {
-          "arn": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-VRbhuz",
+          "arn": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-CkSsaI",
           "description": "",
           "force_overwrite_replica_secret": false,
-          "id": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-VRbhuz",
+          "id": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-CkSsaI",
           "kms_key_id": "",
           "name": "app/db",
           "name_prefix": "",
@@ -366,7 +366,7 @@
           "type": ""
         },
         "before_identity": {
-          "arn": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-VRbhuz"
+          "arn": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-CkSsaI"
         },
         "before_sensitive": {
           "replica": [],
@@ -472,7 +472,7 @@
           "update"
         ],
         "after": {
-          "id": "a591a315-3f88-6077-7f1f-91e873a56410",
+          "id": "6504d678-eb22-22e4-9168-f30c2bfc4c75",
           "input": 2,
           "triggers_replace": null
         },
@@ -481,7 +481,7 @@
           "output": true
         },
         "before": {
-          "id": "a591a315-3f88-6077-7f1f-91e873a56410",
+          "id": "6504d678-eb22-22e4-9168-f30c2bfc4c75",
           "input": 1,
           "output": 1,
           "triggers_replace": null
@@ -502,10 +502,10 @@
           "update"
         ],
         "after": {
-          "arn": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-VRbhuz",
+          "arn": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-CkSsaI",
           "description": "",
           "force_overwrite_replica_secret": false,
-          "id": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-VRbhuz",
+          "id": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-CkSsaI",
           "kms_key_id": "",
           "name": "app/db",
           "name_prefix": "",
@@ -527,10 +527,10 @@
         },
         "after_unknown": {},
         "before": {
-          "arn": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-VRbhuz",
+          "arn": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-CkSsaI",
           "description": "",
           "force_overwrite_replica_secret": false,
-          "id": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-VRbhuz",
+          "id": "arn:aws:secretsmanager:eu-west-2:123456789012:secret:app/db-CkSsaI",
           "kms_key_id": "",
           "name": "app/db",
           "name_prefix": "",
@@ -629,7 +629,7 @@
     }
   ],
   "terraform_version": "1.13.3",
-  "timestamp": "2026-12-27T21:18:02Z",
+  "timestamp": "2026-12-28T02:39:07Z",
   "variables": {
     "cost_centre": {
       "value": "platform"

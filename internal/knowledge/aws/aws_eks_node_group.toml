@@ -14,3 +14,7 @@ severity = "medium"
 attr = "release_version"
 effect = "a rolling node replacement onto the new AMI; pods are drained and rescheduled"
 severity = "medium"
+
+[[unique]]
+attrs = ["node_group_name", "cluster_name"]
+error = "ResourceInUseException: NodeGroup already exists"

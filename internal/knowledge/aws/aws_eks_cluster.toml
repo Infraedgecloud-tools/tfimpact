@@ -15,3 +15,21 @@ attr = "vpc_config[0].endpoint_public_access"
 unsafe = true
 message = "the Kubernetes API endpoint becomes reachable from the internet; check public_access_cidrs"
 severity = "high"
+
+[[unique]]
+attrs = ["name"]
+error = "ResourceInUseException: Cluster already exists"
+
+[[in_use]]
+by = "aws_eks_node_group"
+attrs = ["cluster_name"]
+key = "name"
+error = "ResourceInUseException: Cluster has nodegroups or Fargate profiles attached"
+fix = "Refer to the cluster by `.id` where it is attached, so both are replaced together."
+
+[[in_use]]
+by = "aws_eks_fargate_profile"
+attrs = ["cluster_name"]
+key = "name"
+error = "ResourceInUseException: Cluster has nodegroups or Fargate profiles attached"
+fix = "Refer to the cluster by `.id` where it is attached, so both are replaced together."

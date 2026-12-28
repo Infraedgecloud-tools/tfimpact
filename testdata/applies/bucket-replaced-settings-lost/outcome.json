@@ -1,0 +1,28 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "aws_s3_bucket.logs"
+    },
+    {
+      "action": "delete",
+      "address": "aws_s3_bucket.logs"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    },
+    {
+      "action": "update",
+      "address": "terraform_data.version"
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "vanished": [
+    "aws_s3_bucket_lifecycle_configuration.logs",
+    "aws_s3_bucket_policy.logs",
+    "aws_s3_bucket_public_access_block.logs",
+    "aws_s3_bucket_versioning.logs"
+  ]
+}

@@ -4,6 +4,7 @@
       "aws_db_instance.app"
     ],
     "left_destroyed": [],
+    "lost": [],
     "not_applied": [
       "aws_db_subnet_group.app",
       "aws_subnet.a",

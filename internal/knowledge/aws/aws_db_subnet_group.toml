@@ -2,3 +2,19 @@ type = "aws_db_subnet_group"
 display = "RDS subnet group"
 doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_subnet_group"
 identity = ["name"]
+
+[[unique]]
+attrs = ["name"]
+error = "DBSubnetGroupAlreadyExists"
+
+[[in_use]]
+by = "aws_db_instance"
+attrs = ["db_subnet_group_name"]
+key = "name"
+error = "InvalidDBSubnetGroupStateFault"
+
+[[in_use]]
+by = "aws_rds_cluster"
+attrs = ["db_subnet_group_name"]
+key = "name"
+error = "InvalidDBSubnetGroupStateFault"

@@ -1,0 +1,18 @@
+{
+  "completed": [
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "deleting IAM User (ci): operation error IAM: DeleteUser, https response error StatusCode: 409, DeleteConflict: Cannot delete entity, must delete policies first."
+  ],
+  "failed": [
+    {
+      "action": "delete",
+      "address": "aws_iam_user.ci"
+    }
+  ],
+  "vanished": []
+}

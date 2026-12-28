@@ -17,7 +17,8 @@ here="$(cd "$(dirname "$0")" && pwd)"
 export PYTHON="${PYTHON:-python3}" TF_IN_AUTOMATION=1 here
 export AWS_ACCESS_KEY_ID=testing AWS_SECRET_ACCESS_KEY=testing AWS_DEFAULT_REGION=eu-west-2
 export work="${TMPDIR:-/tmp}/tfimpact-applies"
-mkdir -p "$work/root"
+mkdir -p "$work/root" "$work/plugins"
+export TF_PLUGIN_CACHE_DIR="$work/plugins" # links the provider instead of copying it for every scenario
 
 # One init, shared by every scenario.
 cp "$here/provider.tf" "$work/root/"
@@ -41,7 +42,11 @@ scenario() {
   (cd "$d" && terraform plan -input=false -no-color -out=tfplan >plan.log 2>&1) || { echo "$f: plan failed" >&2; tail -20 "$d/plan.log" >&2; return 1; }
   (cd "$d" && terraform show -json tfplan) | jq -S . >"$here/$f/plan.json"
   (cd "$d" && timeout "${APPLY_TIMEOUT:-240}" terraform apply -input=false -json tfplan >apply.jsonl 2>/dev/null) || true
-  jq -S -s '{
+  # What the state still lists and AWS no longer has. Versioning cannot be deleted; it goes back to never enabled.
+  (cd "$d" && terraform plan -refresh-only -input=false -no-color -out=after.tfplan >after.log 2>&1) || { echo "$f: second plan failed" >&2; return 1; }
+  (cd "$d" && terraform show -json after.tfplan) | jq '[.resource_drift[]? | select(.change.actions == ["delete"] or .change.after.versioning_configuration[0].status? == "Disabled") | .address] | sort' >"$d/vanished.json"
+  jq -S -s --slurpfile vanished "$d/vanished.json" '{
+    vanished: $vanished[0],
     failed: ([.[] | select(.type=="apply_errored") | .hook | {address: .resource.addr, action}] | unique),
     completed: ([.[] | select(.type=="apply_complete") | .hook | select(.action != "read") | {address: .resource.addr, action}] | unique),
     errors: ([.[] | select(.["@level"]=="error" and .diagnostic) | .diagnostic | (.detail + " " + .summary) | gsub("RequestID: [^,]*, ";"") | gsub("HostID: [^,]*, ";"") | gsub("^ +| +$";"")] | unique)

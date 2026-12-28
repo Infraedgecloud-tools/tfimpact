@@ -48,6 +48,39 @@ func TestDocumentedRefusals(t *testing.T) {
 	}
 }
 
+// AWS documents an "already exists" error for each of these. The mock enforces few.
+func TestNamesHeldByTheOldObject(t *testing.T) {
+	for typ, attr := range map[string]string{
+		"aws_backup_vault":                  "name",
+		"aws_db_subnet_group":               "name",
+		"aws_eks_cluster":                   "name",
+		"aws_eks_node_group":                "node_group_name",
+		"aws_elasticache_cluster":           "cluster_id",
+		"aws_elasticache_replication_group": "replication_group_id",
+		"aws_kinesis_stream":                "name",
+		"aws_msk_cluster":                   "cluster_name",
+		"aws_nat_gateway":                   "allocation_id",
+		"aws_opensearch_domain":             "domain_name",
+		"aws_rds_cluster_instance":          "identifier",
+		"aws_redshift_cluster":              "cluster_identifier",
+	} {
+		same := m{attr: "x", "skip_final_snapshot": true}
+		for _, c := range []struct {
+			actions []string
+			after   m
+			want    int
+		}{
+			{[]string{"create", "delete"}, same, 1},
+			{[]string{"create", "delete"}, m{attr: "y", "skip_final_snapshot": true}, 0},
+			{replace, same, 0},
+		} {
+			if r := analyze(t, wrap(rc(typ+".a", typ, c.actions, "", same, c.after))); count(r, "PLAN-FAIL-001") != c.want {
+				t.Errorf("%s %v to %v: want %d certain failures, got\n%s", typ, c.actions, c.after[attr], c.want, titles(r))
+			}
+		}
+	}
+}
+
 // Where the plan does not settle the question, tfimpact says nothing.
 func TestNoClaimWithoutEvidence(t *testing.T) {
 	masked := func(s string) string {
@@ -80,5 +113,77 @@ func TestRefusedDeleteDoesNotClaimTheDataIsLost(t *testing.T) {
 	got := titles(analyze(t, wrap(rc("aws_db_instance.db", "aws_db_instance", replace, "", before, before))))
 	if strings.Contains(got, "will be destroyed") || !strings.Contains(got, "planned for replacement, which would lose") {
 		t.Errorf("got\n%s", got)
+	}
+}
+
+// These go with their parent on AWS, but the mock keeps them.
+func TestLostWithTheOldObject(t *testing.T) {
+	group := m{"name": "/app", "region": "eu-west-2"}
+	filter := func(name string) m { return m{"log_group_name": name, "region": "eu-west-2"} }
+	child := func(actions []string, v m) string {
+		return rc("aws_cloudwatch_log_metric_filter.f", "aws_cloudwatch_log_metric_filter", actions, "", v, v)
+	}
+	parent := func(actions []string, after m) string {
+		return rc("aws_cloudwatch_log_group.g", "aws_cloudwatch_log_group", actions, "", group, after)
+	}
+	for name, c := range map[string]struct {
+		doc  string
+		want int
+	}{
+		"same name":         {wrap(parent(replace, group), child(noop, filter("/app"))), 1},
+		"attached replaced": {wrap(parent(replace, group), child(replace, filter("/app"))), 0},
+		"other group":       {wrap(parent(replace, group), child(noop, filter("/other"))), 0},
+		"parent unchanged":  {wrap(parent(noop, group), child(noop, filter("/app"))), 0},
+		"new name":          {wrap(parent(replace, m{"name": "/new", "region": "eu-west-2"}), child(noop, filter("/app"))), 0},
+		"other region":      {wrap(parent(replace, group), child(noop, m{"log_group_name": "/app", "region": "us-east-1"})), 0},
+	} {
+		r := analyze(t, c.doc)
+		if count(r, "PLAN-LOST-001") != c.want || len(r.Apply.Lost) != c.want {
+			t.Errorf("%s: want %d, got %v\n%s", name, c.want, r.Apply.Lost, titles(r))
+		}
+	}
+}
+
+// Attached by name, so the delete is refused. Documented by AWS, not enforced by the mock.
+func TestReplacementRefusedByWhatIsAttached(t *testing.T) {
+	for _, c := range [][4]string{
+		{"aws_rds_cluster", "cluster_identifier", "aws_rds_cluster_instance", "cluster_identifier"},
+		{"aws_docdb_cluster", "cluster_identifier", "aws_docdb_cluster_instance", "cluster_identifier"},
+		{"aws_neptune_cluster", "cluster_identifier", "aws_neptune_cluster_instance", "cluster_identifier"},
+		{"aws_eks_cluster", "name", "aws_eks_node_group", "cluster_name"},
+		{"aws_db_subnet_group", "name", "aws_db_instance", "db_subnet_group_name"},
+		{"aws_cloudwatch_event_rule", "name", "aws_cloudwatch_event_target", "rule"},
+	} {
+		p, k := m{c[1]: "x", "skip_final_snapshot": true}, m{c[3]: "x"}
+		for _, w := range []struct {
+			child []string
+			want  int
+		}{{noop, 1}, {replace, 0}} {
+			r := analyze(t, wrap(rc(c[0]+".p", c[0], replace, "", p, p), rc(c[2]+".k", c[2], w.child, "", k, k)))
+			got := 0
+			for _, f := range r.Findings {
+				if f.RuleID == "PLAN-FAIL-001" && f.Address() == c[0]+".p" {
+					got++
+				}
+			}
+			if got != w.want {
+				t.Errorf("%s with %s %v: want %d certain failures, got\n%s", c[0], c[2], w.child, w.want, titles(r))
+			}
+		}
+	}
+}
+
+// With force_destroy the user goes, and its policy with it. The mock lacks an
+// API the provider calls on that path.
+func TestForcedUserTakesItsPolicies(t *testing.T) {
+	user := func(force bool) m { return m{"name": "ci", "force_destroy": force} }
+	policy := m{"user": "ci", "name": "deploy"}
+	for force, want := range map[bool][2]int{true: {0, 1}, false: {1, 0}} {
+		r := analyze(t, wrap(
+			rc("aws_iam_user.ci", "aws_iam_user", replace, "", user(force), user(force)),
+			rc("aws_iam_user_policy.ci", "aws_iam_user_policy", noop, "", policy, policy)))
+		if got := [2]int{count(r, "PLAN-FAIL-001"), count(r, "PLAN-LOST-001")}; got != want {
+			t.Errorf("force_destroy %v: want %v refused and lost, got %v\n%s", force, want, got, titles(r))
+		}
 	}
 }

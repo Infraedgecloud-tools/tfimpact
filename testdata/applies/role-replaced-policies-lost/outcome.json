@@ -1,0 +1,22 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "aws_iam_role.deploy"
+    },
+    {
+      "action": "delete",
+      "address": "aws_iam_role.deploy"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "vanished": [
+    "aws_iam_role_policy.inline",
+    "aws_iam_role_policy_attachment.read"
+  ]
+}

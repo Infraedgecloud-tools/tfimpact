@@ -231,7 +231,8 @@
         "left_destroyed",
         "not_applied",
         "still_applied",
-        "unclear"
+        "unclear",
+        "lost"
       ],
       "description": "Whether the apply will finish and what it leaves behind if not. Added in 1.2.",
       "properties": {
@@ -277,6 +278,13 @@
             "type": "string"
           },
           "description": "Could go either way: waits for the loser of a race, or refers to a local value, whose dependencies the plan omits."
+        },
+        "lost": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Called unchanged by the plan, but deleted along with a resource that is replaced under the same name. Applies when the apply finishes."
         }
       }
     },

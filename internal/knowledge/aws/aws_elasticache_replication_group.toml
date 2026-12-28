@@ -42,3 +42,7 @@ attr = "transit_encryption_enabled"
 unsafe = false
 message = "encryption in transit is off"
 severity = "high"
+
+[[unique]]
+attrs = ["replication_group_id"]
+error = "ReplicationGroupAlreadyExists"

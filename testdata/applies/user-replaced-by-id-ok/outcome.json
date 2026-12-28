@@ -1,0 +1,31 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "aws_iam_user.ci"
+    },
+    {
+      "action": "create",
+      "address": "aws_iam_user_policy.ci"
+    },
+    {
+      "action": "delete",
+      "address": "aws_iam_user.ci"
+    },
+    {
+      "action": "delete",
+      "address": "aws_iam_user_policy.ci"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    },
+    {
+      "action": "update",
+      "address": "terraform_data.version"
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "vanished": []
+}

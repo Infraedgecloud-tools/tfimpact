@@ -1,0 +1,25 @@
+type = "aws_cloudwatch_event_rule"
+display = "EventBridge rule"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_rule"
+identity = ["name"]
+
+[[in_use]]
+by = "aws_cloudwatch_event_target"
+attrs = ["rule"]
+key = "name"
+error = "ValidationException: Rule can't be deleted since it has targets"
+fix = "Name the rule in the target's `replace_triggered_by`, so both are replaced together."
+
+[[in_use.when]]
+attr = "force_destroy"
+not_equals = true
+
+[[takes]]
+type = "aws_cloudwatch_event_target"
+attr = "rule"
+key = "name"
+severity = "high"
+
+[[takes.when]]
+attr = "force_destroy"
+equals = true

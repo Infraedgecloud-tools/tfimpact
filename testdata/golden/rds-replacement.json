@@ -2,6 +2,7 @@
   "apply": {
     "failing": [],
     "left_destroyed": [],
+    "lost": [],
     "not_applied": [],
     "still_applied": [],
     "unclear": [],

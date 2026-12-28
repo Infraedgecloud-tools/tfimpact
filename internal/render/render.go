@@ -37,7 +37,7 @@ func Headline(r *findings.Result) string {
 		}
 		return s
 	}
-	var data, security, availability, replaced, other, minor, fails, mayFail int
+	var data, security, availability, replaced, other, minor, fails, mayFail, lost int
 	for _, f := range active {
 		switch f.RuleID {
 		case "PLAN-FAIL-001":
@@ -45,6 +45,9 @@ func Headline(r *findings.Result) string {
 			continue
 		case "PLAN-FAIL-002":
 			mayFail++
+			continue
+		case "PLAN-LOST-001":
+			lost++
 			continue
 		}
 		if f.Severity == findings.Low {
@@ -83,6 +86,9 @@ func Headline(r *findings.Result) string {
 			s = fmt.Sprintf("and may in %d more", mayFail)
 		}
 		parts = append(parts, s)
+	}
+	if lost > 0 {
+		parts = append(parts, fmt.Sprintf("%s what is attached", pluralVerb(lost, "replacement", "silently loses", "silently lose")))
 	}
 	if data > 0 {
 		parts = append(parts, fmt.Sprintf("%s data", pluralVerb(data, "change", "destroys", "destroy")))

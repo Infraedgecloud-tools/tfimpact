@@ -45,7 +45,8 @@ what the provider does, not what tfimpact says about it.
 
 ## Adding a reason an apply fails
 
-`[[blocker]]`, `[[unique]]` and `[[in_use]]` in a knowledge file say why AWS refuses a delete or a create. Add a
+`[[blocker]]`, `[[unique]]` and `[[in_use]]` in a knowledge file say why AWS refuses a delete or a create.
+`[[takes]]` lists what is deleted along with a resource, for `PLAN-LOST-001`. Add a
 scenario under [`testdata/applies/`](testdata/applies/), and its fixed version ending in `-ok`, and record both with
 `testdata/applies/generate.sh`. Set `certain = true` only when the plan alone settles it. If moto does not enforce
 the refusal, link the AWS documentation in the pull request and add a unit test instead.

@@ -52,3 +52,10 @@ equals = true
 [[unique]]
 attrs = ["cluster_identifier"]
 error = "DBClusterAlreadyExistsFault"
+
+[[in_use]]
+by = "aws_docdb_cluster_instance"
+attrs = ["cluster_identifier"]
+key = "cluster_identifier"
+error = "InvalidDBClusterStateFault: Cluster cannot be deleted, it still contains DB instances"
+fix = "Refer to the cluster by `.id` where it is attached, so both are replaced together."

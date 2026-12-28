@@ -14,3 +14,7 @@ message = "`force_destroy` = true, so all recovery points are deleted first"
 attr = "force_destroy"
 absent = true
 message = "`force_destroy` is not set, so the delete fails while recovery points remain"
+
+[[unique]]
+attrs = ["name"]
+error = "AlreadyExistsException"

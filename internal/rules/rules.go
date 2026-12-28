@@ -28,6 +28,7 @@ const (
 	RuleIngressOpened = "PLAN-NET-001"     // ingress opened to the world
 	RuleExposure      = "PLAN-EXPOSE-001"  // protection removed or exposure flag set
 	RuleApplyFails    = "PLAN-FAIL-001"    // the apply cannot finish
+	RuleLost          = "PLAN-LOST-001"    // the apply finishes, but something the plan calls unchanged is gone
 	RuleApplyMayFail  = "PLAN-FAIL-002"    // the apply may stop, depending on what the plan cannot show
 )
 

@@ -89,6 +89,11 @@ type Resource struct {
 	// InUse lists resources that stop this one being deleted while they
 	// still refer to it.
 	InUse []InUse `toml:"in_use"`
+
+	// Takes lists resources that AWS or the provider removes along with this
+	// one. When this is replaced under the same name, a plan that calls them
+	// unchanged is wrong: they are gone afterwards and nothing makes them again.
+	Takes []Takes `toml:"takes"`
 }
 
 // Blocker says when a delete is refused.
@@ -108,6 +113,7 @@ type Blocker struct {
 type Unique struct {
 	Attrs []string `toml:"attrs"` // the first must have a value; the rest may be null
 	Error string   `toml:"error"`
+	Fix   string   `toml:"fix"` // replaces the general advice to use another name
 	// HeldWhen lists conditions under which a deleted object keeps its name.
 	HeldWhen    []Condition `toml:"held_when"`
 	HeldMessage string      `toml:"held_message"`
@@ -119,6 +125,19 @@ type InUse struct {
 	Attrs []string `toml:"attrs"` // paths; lists are searched
 	Key   string   `toml:"key"`   // the attribute of this resource they hold
 	Error string   `toml:"error"`
+	Fix   string   `toml:"fix"` // replaces the general advice
+	// When lists conditions on this resource that must all hold.
+	When []Condition `toml:"when"`
+}
+
+// Takes names a resource type that is attached by name and goes with this one.
+type Takes struct {
+	Type string `toml:"type"`
+	Attr string `toml:"attr"` // the attribute of the attached resource
+	Key  string `toml:"key"`  // the attribute of this resource it holds
+	// Severity is medium, or high when access or protection is lost.
+	Severity string      `toml:"severity"`
+	When     []Condition `toml:"when"`
 }
 
 // DeleteNote explains why destroying a non-data resource matters.
@@ -287,6 +306,11 @@ func (r *Resource) validate(file string) error {
 			return fmt.Errorf("knowledge %s: in_use entries need by, attrs, key and error", file)
 		}
 	}
+	for _, t := range r.Takes {
+		if t.Type == "" || t.Attr == "" || t.Key == "" || (t.Severity != "medium" && t.Severity != "high") {
+			return fmt.Errorf("knowledge %s: takes entries need type, attr, key and severity medium|high", file)
+		}
+	}
 	for _, d := range r.Disruptive {
 		if d.Attr == "" || d.Effect == "" {
 			return fmt.Errorf("knowledge %s: disruptive entries need attr and effect", file)
@@ -323,6 +347,12 @@ func (r *Resource) failureConditions() []Condition {
 	}
 	for _, u := range r.Unique {
 		out = append(out, u.HeldWhen...)
+	}
+	for _, u := range r.InUse {
+		out = append(out, u.When...)
+	}
+	for _, t := range r.Takes {
+		out = append(out, t.When...)
 	}
 	return out
 }

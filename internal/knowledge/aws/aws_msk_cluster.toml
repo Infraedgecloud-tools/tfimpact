@@ -15,3 +15,7 @@ severity = "medium"
 attr = "number_of_broker_nodes"
 effect = "brokers are added; partitions must be reassigned to use them"
 severity = "low"
+
+[[unique]]
+attrs = ["cluster_name"]
+error = "ConflictException"
