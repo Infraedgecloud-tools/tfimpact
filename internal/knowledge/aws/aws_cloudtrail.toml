@@ -24,3 +24,9 @@ attr = "enable_log_file_validation"
 unsafe = false
 message = "log file integrity validation is being turned off"
 severity = "medium"
+
+[[flag]]
+attr = "include_global_service_events"
+unsafe = false
+message = "the trail stops recording global services such as IAM and STS"
+severity = "medium"

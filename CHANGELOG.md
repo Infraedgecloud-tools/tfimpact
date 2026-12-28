@@ -19,10 +19,22 @@ meaning; a rule that needs different semantics gets a new ID.
   control that goes, and `create_severity` in `[[flag]]`.
 - `PLAN-IAM-003`: a role, user, group or permission set is given a broad policy by
   attachment. Attaching `AdministratorAccess` used to say only "not assessed".
+- `PLAN-NET-002`: traffic allowed today stops. A security group source or rule goes, or a
+  route table loses its default route. It names rule resources that a new inline block
+  silently undoes.
+- `PLAN-DATA-003`: data is kept for less time (S3 expiry, log, backup, stream and queue
+  retention), and what is older is deleted.
+- Knowledge files: `[[retention]]`, and policy kind `endpoint` for a policy that only limits.
+- CloudTrail event selectors that record less than before.
+- Six more types, 137 in all: RDS and EBS snapshots, endpoint policies and endpoint routes.
 - `PLAN-IAM-004`: a principal can do less than before. Removing a permission used to say
   "no consequences found".
 
 ### Changed
+- `PLAN-NET-001` treats a range wider than a `/8` as the internet. SSH opened to `0.0.0.0/1`
+  and `128.0.0.0/1` used to be routine.
+- Deleting a resource policy that only allows says who loses access. It used to say that
+  exposure widens. It is routine when the bucket goes too.
 - A new ECS task definition or Lambda layer version is routine. It used to be reported as a
   resource that is destroyed and recreated.
 - `authorization_type` is shown. It was hidden because its name contains "auth".

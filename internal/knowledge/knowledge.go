@@ -74,6 +74,9 @@ type Resource struct {
 	// exposure or removes protection.
 	Flags []Flag `toml:"flag"`
 
+	// Retention lists attributes that say how long data is kept.
+	Retention []Retention `toml:"retention"`
+
 	// Delete, when set, raises the severity of destroying this resource and
 	// says what stops working (for protective resources such as trails).
 	Delete *DeleteNote `toml:"delete"`
@@ -94,6 +97,15 @@ type Resource struct {
 	// one. When this is replaced under the same name, a plan that calls them
 	// unchanged is wrong: they are gone afterwards and nothing makes them again.
 	Takes []Takes `toml:"takes"`
+}
+
+// Retention is an attribute that says how long data is kept.
+type Retention struct {
+	Attr string `toml:"attr"`
+	Unit string `toml:"unit"` // days, hours or seconds
+	Data string `toml:"data"` // what is deleted when it is older
+	// ZeroIsForever marks an attribute where 0 keeps everything.
+	ZeroIsForever bool `toml:"zero_is_forever"`
 }
 
 // Blocker says when a delete is refused.
@@ -178,7 +190,7 @@ type Disruptive struct {
 // PolicyAttr names an attribute carrying an IAM policy document.
 type PolicyAttr struct {
 	Attr string `toml:"attr"`
-	Kind string `toml:"kind"` // identity, resource or trust
+	Kind string `toml:"kind"` // identity, resource, trust or endpoint
 }
 
 // Flag is an attribute whose transition to Unsafe is reported.
@@ -325,9 +337,14 @@ func (r *Resource) validate(file string) error {
 			return fmt.Errorf("knowledge %s: disruptive %s has invalid severity %q", file, d.Attr, d.Severity)
 		}
 	}
+	for _, k := range r.Retention {
+		if k.Attr == "" || k.Data == "" || (k.Unit != "days" && k.Unit != "hours" && k.Unit != "seconds") {
+			return fmt.Errorf("knowledge %s: retention entries need attr, data and unit days|hours|seconds", file)
+		}
+	}
 	for _, p := range r.Policies {
-		if p.Attr == "" || (p.Kind != "identity" && p.Kind != "resource" && p.Kind != "trust") {
-			return fmt.Errorf("knowledge %s: policy entries need attr and kind identity|resource|trust", file)
+		if p.Attr == "" || (p.Kind != "endpoint" && p.Kind != "identity" && p.Kind != "resource" && p.Kind != "trust") {
+			return fmt.Errorf("knowledge %s: policy entries need attr and kind identity|resource|trust|endpoint", file)
 		}
 	}
 	if r.Delete != nil {

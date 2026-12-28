@@ -111,3 +111,8 @@ equals = true
 [[unique]]
 attrs = ["identifier"]
 error = "DBInstanceAlreadyExists"
+
+[[retention]]
+attr = "backup_retention_period"
+unit = "days"
+data = "automated backups"

@@ -1,0 +1,7 @@
+type = "aws_vpc_endpoint_policy"
+display = "VPC endpoint policy"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_endpoint_policy"
+
+[[policy]]
+attr = "policy"
+kind = "endpoint"

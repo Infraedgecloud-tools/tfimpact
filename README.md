@@ -221,7 +221,9 @@ they have not been run on those providers in this change.
 | `PLAN-IAM-002` | A policy document that is not known until apply, so it was not assessed. |
 | `PLAN-IAM-003` | A role, user, group or permission set is given a broad policy by attachment: `AdministratorAccess`, `IAMFullAccess`, `PowerUserAccess`, another full-access policy, or one of your own with a wildcard. |
 | `PLAN-IAM-004` | A principal can do less than before: a policy detached or narrowed, a condition or `Deny` added, a principal dropped. Moving a statement between policies is not reported. |
-| `PLAN-NET-001` | Ingress opened to `0.0.0.0/0` or `::/0`, with the port and service named. |
+| `PLAN-NET-001` | Ingress opened to the internet, with the port and service named. Ranges wider than a `/8` count, so `0.0.0.0/1` and `128.0.0.0/1` do. |
+| `PLAN-NET-002` | Traffic allowed today stops: a security group source or rule goes, or a route table loses its default route. Moving a rule is not reported. |
+| `PLAN-DATA-003` | Data kept for less time: an S3 expiry, log retention, backup retention. What is older is deleted. |
 | `PLAN-EXPOSE-001` | A protection turned off or an exposure flag turned on: public access block, encryption, deletion protection, logging, `publicly_accessible`. |
 | `PLAN-DELETE-001` | Other deletions, raised when the resource is protective (a trail, a flow log, a public access block). |
 

@@ -8,3 +8,7 @@ downtime = "private connections to the service fail until the new endpoint is av
 attr = "private_dns_enabled"
 effect = "the service's public DNS name starts or stops resolving to the endpoint inside the VPC, so where existing clients connect changes"
 severity = "medium"
+
+[[policy]]
+attr = "policy"
+kind = "endpoint"

@@ -45,3 +45,8 @@ severity = "high"
 [[unique]]
 attrs = ["cluster_identifier"]
 error = "ClusterAlreadyExists"
+
+[[retention]]
+attr = "automated_snapshot_retention_period"
+unit = "days"
+data = "automated snapshots"

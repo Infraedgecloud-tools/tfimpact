@@ -30,3 +30,9 @@ type = "aws_cloudwatch_log_subscription_filter"
 attr = "log_group_name"
 key = "name"
 severity = "medium"
+
+[[retention]]
+attr = "retention_in_days"
+unit = "days"
+data = "log events"
+zero_is_forever = true

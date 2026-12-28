@@ -1,0 +1,6 @@
+type = "aws_db_snapshot_copy"
+display = "RDS snapshot copy"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_snapshot_copy"
+holds_data = true
+data = "the snapshot, which may be the only copy of that moment"
+data_severity = "high"

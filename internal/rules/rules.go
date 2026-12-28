@@ -30,6 +30,8 @@ const (
 	RuleIngressOpened = "PLAN-NET-001"      // ingress opened to the world
 	RuleExposure      = "PLAN-EXPOSE-001"   // protection removed or exposure flag set
 	RuleCoverage      = "PLAN-COVERAGE-001" // no rules for this change
+	RuleAccessClosed  = "PLAN-NET-002"      // network access or a default route is taken away
+	RuleKeptLess      = "PLAN-DATA-003"     // data is kept for a shorter time
 	RuleApplyFails    = "PLAN-FAIL-001"     // the apply cannot finish
 	RuleLost          = "PLAN-LOST-001"     // the apply finishes, but something the plan calls unchanged is gone
 	RuleApplyMayFail  = "PLAN-FAIL-002"     // the apply may stop, depending on what the plan cannot show
@@ -61,6 +63,8 @@ type analysis struct {
 	graph     *plan.Graph
 	single    map[string]bool    // blocks with exactly one instance, without count or for_each
 	refused   map[string]failure // deletes that are certain to be refused
+	// bucketsGone names the S3 buckets this plan deletes for good.
+	bucketsGone map[string]bool
 }
 
 type change struct {
@@ -109,6 +113,16 @@ func (a *analysis) run() {
 	}
 	a.failures(changes)
 	a.renames(changes)
+	a.connectivity(changes)
+	a.bucketsGone = map[string]bool{}
+	for _, c := range changes {
+		if c.rc.Type == "aws_s3_bucket" && c.kind == plan.Delete {
+			if n, _ := c.rc.Change.BeforeMap()["bucket"].(string); n != "" {
+				a.bucketsGone[n] = true
+			}
+		}
+	}
+	a.keptLess(changes)
 	for _, c := range changes {
 		switch c.kind {
 		case plan.Delete:
@@ -327,7 +341,7 @@ func displayName(c change) string {
 }
 
 func (a *analysis) deleted(c change) {
-	if a.explained[c.rc.Address] {
+	if a.explained[c.rc.Address] || a.policyRemoved(c) {
 		return
 	}
 	before := c.rc.Change.BeforeMap()
@@ -683,6 +697,7 @@ func (a *analysis) transitions(c change, before, after map[string]any) {
 			}
 		}
 	}
+	a.trail(c)
 	a.ingress(c)
 }
 
@@ -786,6 +801,14 @@ func (a *analysis) topChange(c change, top string) string {
 }
 
 func (a *analysis) policy(c change, pa knowledge.PolicyAttr, beforeV, afterV any) {
+	if pa.Kind == iampolicy.Endpoint {
+		// It only limits what passes the endpoint, so a wider one grants
+		// nothing. What a narrower one stops is reported by narrowedDocuments.
+		if _, ok := a.document(c, false, pa.Attr); !ok && c.kind == plan.Update {
+			a.unassessed(c, findings.KnownAtApply, pa.Attr)
+		}
+		return
+	}
 	if sensitive.IsSensitive(c.rc.Change.BeforeSensitive, []any{pa.Attr}) || sensitive.IsSensitive(c.rc.Change.AfterSensitive, []any{pa.Attr}) || sensitive.AlwaysRedacted(pa.Attr) {
 		a.unassessed(c, findings.SensitiveText, pa.Attr)
 		a.add(findings.Finding{RuleID: RulePolicyUnknown, Severity: findings.Low,
@@ -944,13 +967,13 @@ func (a *analysis) ingress(c change) {
 	if len(after) == 0 {
 		return
 	}
-	bset := map[string]bool{}
-	for _, r := range before {
-		bset[r.String()] = true
-	}
 	var opened []ingressRule
 	for _, r := range after {
-		if !bset[r.String()] {
+		was := false
+		for _, b := range before {
+			was = was || b.covers(r)
+		}
+		if !was {
 			opened = append(opened, r)
 		}
 	}
@@ -967,9 +990,12 @@ func (a *analysis) ingress(c change) {
 		sev = findings.Medium
 	}
 	var descs []string
-	var services []string
+	var services, shares []string
 	for _, r := range opened {
 		descs = append(descs, r.String())
+		if s := share(r.cidr); s != "" {
+			shares = append(shares, s)
+		}
 		if s := r.sensitiveServices(); len(s) > 0 {
 			sev = findings.Critical
 			services = append(services, s...)
@@ -988,19 +1014,26 @@ func (a *analysis) ingress(c change) {
 	// titles, observations or machine-readable metadata.
 	if a.opts.NoValues || hasSensitive(c.rc.Change.BeforeSensitive) || hasSensitive(c.rc.Change.AfterSensitive) {
 		title = fmt.Sprintf("`%s` opens ingress to the internet (details hidden)", c.rc.Address)
-		descs = []string{"ingress details hidden"}
+		descs, shares = []string{"ingress details hidden"}, nil
 	}
 	a.add(findings.Finding{
 		RuleID:         RuleIngressOpened,
 		Severity:       sev,
 		Title:          title,
-		Observed:       fmt.Sprintf("The %s %s ingress for %s.", displayName(c), verb, strings.Join(descs, "; ")),
+		Observed:       fmt.Sprintf("The %s %s ingress for %s.", displayName(c), verb, strings.Join(descs, "; ")) + sharesNote(shares),
 		Recommendation: "Restrict the source to known CIDR ranges or a security group. If public access is intended, limit it to the listening port and say so in the change.",
 		Domain:         "security",
 		Path:           ptr(c.rc.Address),
 		Tags:           []string{c.rc.Type, "network", "public-ingress"},
 		Metadata:       map[string]any{"resource_type": c.rc.Type, "opened": descs},
 	})
+}
+
+func sharesNote(shares []string) string {
+	if len(shares) == 0 {
+		return ""
+	}
+	return " " + strings.Join(uniq(shares), ", ") + ", so it counts as the internet."
 }
 
 func hasSensitive(mask any) bool {
@@ -1057,47 +1090,12 @@ func uniq(xs []string) []string {
 	return out
 }
 
-func isWorld(cidr string) bool { return cidr == "0.0.0.0/0" || cidr == "::/0" }
-
-// openIngress extracts world-open ingress rules from the three security group
-// resource shapes. Unknown types return nil.
+// openIngress lists what a resource lets in from the internet.
 func openIngress(typ string, attrs map[string]any) []ingressRule {
-	if attrs == nil {
-		return nil
-	}
 	var out []ingressRule
-	switch typ {
-	case "aws_security_group":
-		rules, _ := attrs["ingress"].([]any)
-		for _, r := range rules {
-			m, _ := r.(map[string]any)
-			if m == nil {
-				continue
-			}
-			for _, key := range []string{"cidr_blocks", "ipv6_cidr_blocks"} {
-				for _, cidr := range strs(m[key]) {
-					if isWorld(cidr) {
-						out = append(out, ingressRule{proto: proto(m["protocol"]), from: num(m["from_port"]), to: num(m["to_port"]), cidr: cidr})
-					}
-				}
-			}
-		}
-	case "aws_security_group_rule":
-		if attrs["type"] != "ingress" {
-			return nil
-		}
-		for _, key := range []string{"cidr_blocks", "ipv6_cidr_blocks"} {
-			for _, cidr := range strs(attrs[key]) {
-				if isWorld(cidr) {
-					out = append(out, ingressRule{proto: proto(attrs["protocol"]), from: num(attrs["from_port"]), to: num(attrs["to_port"]), cidr: cidr})
-				}
-			}
-		}
-	case "aws_vpc_security_group_ingress_rule":
-		for _, key := range []string{"cidr_ipv4", "cidr_ipv6"} {
-			if cidr, ok := attrs[key].(string); ok && isWorld(cidr) {
-				out = append(out, ingressRule{proto: proto(attrs["ip_protocol"]), from: num(attrs["from_port"]), to: num(attrs["to_port"]), cidr: cidr})
-			}
+	for _, p := range permissions(typ, attrs) {
+		if !p.egress && isWorld(p.cidr) {
+			out = append(out, p.ingressRule)
 		}
 	}
 	return out
@@ -1176,6 +1174,11 @@ func (a *analysis) routine(changes []change) {
 			key = c.rc.Type + "|replace"
 		case plan.Forget:
 			key = c.rc.Type + "|forget"
+		case plan.Delete:
+			if c.rc.Type != "aws_s3_bucket_policy" {
+				continue
+			}
+			key = c.rc.Type + "|delete" // its bucket goes too, see policyRemoved
 		default:
 			continue
 		}
@@ -1206,6 +1209,8 @@ func (a *analysis) routine(changes []change) {
 			summary = "created"
 		case plan.Replace:
 			summary = "replaced; no additional consequence identified by supported rules"
+		case plan.Delete:
+			summary = "destroyed along with its bucket"
 		case plan.Forget:
 			summary = "removed from state but not destroyed"
 		default:

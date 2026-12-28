@@ -25,5 +25,7 @@ var Catalogue = []RuleInfo{
 	{RuleAccessGained, "security", "medium–critical", "A role, user, group or permission set is given a broad policy by attachment: AdministratorAccess (critical), IAMFullAccess or PowerUserAccess (high), another full-access policy (medium), or one of your own policies with a wildcard. Other AWS managed policies are listed as not assessed."},
 	{RuleAccessLost, "availability", "low–medium", "A principal can do less than before: a policy is detached, a statement removed or narrowed, a condition or Deny added, a principal dropped from a trust or resource policy. Compares everything the principal holds, so moving a statement between policies is not reported."},
 	{RuleIngressOpened, "security", "high–critical", "A security group or rule opens ingress to 0.0.0.0/0 or ::/0; critical when the range covers an administrative or database port, or all ports."},
+	{RuleAccessClosed, "availability", "low–medium", "Traffic that is allowed now stops: a security group source or rule goes, or a route table loses its default route. Nets everything the plan does to the group, and names rule resources that a new inline block silently undoes."},
+	{RuleKeptLess, "data", "medium–high", "Data is kept for a shorter time, and AWS deletes what is already older: an S3 expiry, log retention, backup retention."},
 	{RuleExposure, "security", "low–critical", "A protection is turned off or an exposure flag is turned on: public access block, encryption, deletion protection, logging, publicly_accessible, IMDSv1."},
 }
