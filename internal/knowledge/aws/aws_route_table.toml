@@ -1,0 +1,5 @@
+type = "aws_route_table"
+display = "route table"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/route_table"
+downtime_on_replace = true
+downtime = "every subnet associated with it falls back to the main route table until the new one is associated"

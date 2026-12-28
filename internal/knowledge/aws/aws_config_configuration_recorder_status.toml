@@ -1,0 +1,13 @@
+type = "aws_config_configuration_recorder_status"
+display = "AWS Config recorder status"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/config_configuration_recorder_status"
+
+[[flag]]
+attr = "is_enabled"
+unsafe = false
+message = "AWS Config stops recording changes"
+severity = "high"
+
+[delete]
+severity = "high"
+message = "AWS Config stops recording changes"

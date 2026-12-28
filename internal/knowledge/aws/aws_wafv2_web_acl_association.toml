@@ -1,0 +1,7 @@
+type = "aws_wafv2_web_acl_association"
+display = "WAF association"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/wafv2_web_acl_association"
+
+[delete]
+severity = "high"
+message = "the web firewall no longer protects this resource"

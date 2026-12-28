@@ -1,0 +1,7 @@
+type = "aws_apigatewayv2_stage"
+display = "API stage"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/apigatewayv2_stage"
+# Two of these can share any one attribute, so none of them shows a rename.
+identity = ["id"]
+downtime_on_replace = true
+downtime = "calls to the stage fail until it exists again"

@@ -1,0 +1,125 @@
+data.aws_iam_policy_document.trust: Reading...
+data.aws_iam_policy_document.trust: Read complete after 0s [id=2690255455]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+  - destroy
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # aws_apigatewayv2_route.admin will be updated in-place
+  ~ resource "aws_apigatewayv2_route" "admin" {
+      ~ authorization_type                  = "AWS_IAM" -> "NONE"
+        id                                  = "owkyfcov"
+        # (9 unchanged attributes hidden)
+    }
+
+  # aws_apigatewayv2_route.health will be created
+  + resource "aws_apigatewayv2_route" "health" {
+      + api_id             = "apmqpbll"
+      + api_key_required   = false
+      + authorization_type = "NONE"
+      + id                 = (known after apply)
+      + region             = "eu-west-2"
+      + route_key          = "GET /health"
+    }
+
+  # aws_cloudwatch_metric_alarm.errors will be updated in-place
+  ~ resource "aws_cloudwatch_metric_alarm" "errors" {
+      ~ actions_enabled                       = true -> false
+        id                                    = "fixture-errors"
+        # (19 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_metric_alarm.slow will be destroyed
+  # (because aws_cloudwatch_metric_alarm.slow is not in configuration)
+  - resource "aws_cloudwatch_metric_alarm" "slow" {
+      - actions_enabled                       = true -> null
+      - alarm_name                            = "fixture-slow" -> null
+      - arn                                   = "arn:aws:cloudwatch:eu-west-2:123456789012:alarm:fixture-slow" -> null
+      - comparison_operator                   = "GreaterThanOrEqualToThreshold" -> null
+      - datapoints_to_alarm                   = 0 -> null
+      - evaluation_interval                   = 0 -> null
+      - evaluation_periods                    = 1 -> null
+      - id                                    = "fixture-slow" -> null
+      - metric_name                           = "Duration" -> null
+      - namespace                             = "AWS/Lambda" -> null
+      - period                                = 60 -> null
+      - region                                = "eu-west-2" -> null
+      - statistic                             = "Average" -> null
+      - tags_all                              = {
+          - "CostCentre" = "platform"
+          - "Project"    = "fixture"
+        } -> null
+      - threshold                             = 1000 -> null
+      - treat_missing_data                    = "missing" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_ecs_task_definition.web must be replaced
+-/+ resource "aws_ecs_task_definition" "web" {
+      ~ arn                    = "arn:aws:ecs:eu-west-2:123456789012:task-definition/fixture-web:1" -> (known after apply)
+      ~ arn_without_revision   = "arn:aws:ecs:eu-west-2:123456789012:task-definition/fixture-web" -> (known after apply)
+      ~ container_definitions  = jsonencode(
+          ~ [
+              ~ {
+                  - environment  = []
+                  ~ image        = "web:1" -> "web:2"
+                  - mountPoints  = []
+                    name         = "web"
+                  - portMappings = []
+                  - volumesFrom  = []
+                    # (2 unchanged attributes hidden)
+                },
+            ] # forces replacement
+        )
+      ~ enable_fault_injection = false -> (known after apply)
+      ~ id                     = "fixture-web" -> (known after apply)
+      ~ network_mode           = "bridge" -> (known after apply)
+      ~ revision               = 1 -> (known after apply)
+        # (11 unchanged attributes hidden)
+    }
+
+  # aws_lambda_function.fn will be updated in-place
+  ~ resource "aws_lambda_function" "fn" {
+        id                             = "fixture-fn"
+        # (30 unchanged attributes hidden)
+
+      - image_config {
+          - command           = [] -> null
+          - entry_point       = [] -> null
+            # (1 unchanged attribute hidden)
+        }
+
+        # (2 unchanged blocks hidden)
+    }
+
+  # aws_lambda_function_url.fn will be updated in-place
+  ~ resource "aws_lambda_function_url" "fn" {
+      ~ authorization_type = "AWS_IAM" -> "NONE"
+        id                 = "fixture-fn"
+        # (7 unchanged attributes hidden)
+    }
+
+  # aws_sns_topic_subscription.alerts will be destroyed
+  # (because aws_sns_topic_subscription.alerts is not in configuration)
+  - resource "aws_sns_topic_subscription" "alerts" {
+      - arn                             = "arn:aws:sns:eu-west-2:123456789012:fixture-alerts:0a03dcf0-5d1c-4e73-884e-1eeb1911778f" -> null
+      - confirmation_timeout_in_minutes = 1 -> null
+      - confirmation_was_authenticated  = true -> null
+      - endpoint                        = "arn:aws:sqs:eu-west-2:123456789012:fixture-alerts" -> null
+      - endpoint_auto_confirms          = false -> null
+      - id                              = "arn:aws:sns:eu-west-2:123456789012:fixture-alerts:0a03dcf0-5d1c-4e73-884e-1eeb1911778f" -> null
+      - owner_id                        = "123456789012" -> null
+      - pending_confirmation            = false -> null
+      - protocol                        = "sqs" -> null
+      - raw_message_delivery            = false -> null
+      - region                          = "eu-west-2" -> null
+      - topic_arn                       = "arn:aws:sns:eu-west-2:123456789012:fixture-alerts" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+Plan: 2 to add, 4 to change, 3 to destroy.

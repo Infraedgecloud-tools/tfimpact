@@ -1,0 +1,6 @@
+type = "aws_cognito_user_pool_client"
+display = "Cognito app client"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_user_pool_client"
+identity = ["name"]
+downtime_on_replace = true
+downtime = "the client ID changes, so every app that signs in with the old one fails"

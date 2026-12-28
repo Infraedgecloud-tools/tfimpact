@@ -1,0 +1,7 @@
+type = "aws_ecr_repository_policy"
+display = "ECR repository policy"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ecr_repository_policy"
+
+[[policy]]
+attr = "policy"
+kind = "resource"

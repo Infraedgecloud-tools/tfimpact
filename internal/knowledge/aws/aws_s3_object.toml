@@ -1,0 +1,9 @@
+type = "aws_s3_object"
+display = "S3 object"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_object"
+# Two of these can share any one attribute, so none of them shows a rename.
+identity = ["id"]
+holds_data = true
+data = "the object"
+data_severity = "medium"
+loss_note = "In a bucket with versioning, earlier versions are kept unless `force_destroy` removes them."

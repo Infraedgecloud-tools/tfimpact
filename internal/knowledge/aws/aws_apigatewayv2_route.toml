@@ -1,0 +1,12 @@
+type = "aws_apigatewayv2_route"
+display = "API route"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/apigatewayv2_route"
+# Two of these can share any one attribute, so none of them shows a rename.
+identity = ["id"]
+
+[[flag]]
+attr = "authorization_type"
+unsafe = "NONE"
+message = "API Gateway no longer checks who calls this route"
+severity = "high"
+create_severity = "low"

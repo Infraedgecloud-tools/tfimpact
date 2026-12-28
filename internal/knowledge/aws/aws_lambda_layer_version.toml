@@ -1,0 +1,10 @@
+type = "aws_lambda_layer_version"
+display = "Lambda layer version"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_layer_version"
+identity = ["layer_name"]
+
+# Every change publishes a new version. Functions that use the old one keep it.
+[[replace_routine]]
+attr = "layer_name"
+present = true
+message = "each change is a new version"

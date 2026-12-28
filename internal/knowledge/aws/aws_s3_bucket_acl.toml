@@ -1,0 +1,21 @@
+type = "aws_s3_bucket_acl"
+display = "S3 bucket ACL"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_acl"
+
+[[flag]]
+attr = "acl"
+unsafe = "public-read"
+message = "anyone on the internet can list the bucket, unless a public access block stops it"
+severity = "critical"
+
+[[flag]]
+attr = "acl"
+unsafe = "public-read-write"
+message = "anyone on the internet can list, write and delete objects, unless a public access block stops it"
+severity = "critical"
+
+[[flag]]
+attr = "acl"
+unsafe = "authenticated-read"
+message = "anyone with an AWS account can list the bucket, unless a public access block stops it"
+severity = "high"

@@ -1,0 +1,5 @@
+type = "aws_internet_gateway"
+display = "internet gateway"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/internet_gateway"
+downtime_on_replace = true
+downtime = "everything in the VPC with a public address loses its internet access"

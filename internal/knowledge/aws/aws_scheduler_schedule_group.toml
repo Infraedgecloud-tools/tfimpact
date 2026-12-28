@@ -1,0 +1,10 @@
+type = "aws_scheduler_schedule_group"
+display = "EventBridge schedule group"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/scheduler_schedule_group"
+identity = ["name"]
+downtime_on_replace = true
+downtime = "every schedule in the group is deleted with it"
+
+[[unique]]
+attrs = ["name"]
+error = "ConflictException"

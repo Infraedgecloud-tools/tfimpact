@@ -1,0 +1,14 @@
+type = "aws_db_parameter_group"
+display = "RDS parameter group"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_parameter_group"
+identity = ["name"]
+
+[[unique]]
+attrs = ["name"]
+error = "DBParameterGroupAlreadyExists"
+
+[[in_use]]
+by = "aws_db_instance"
+attrs = ["parameter_group_name"]
+key = "name"
+error = "InvalidDBParameterGroupState"

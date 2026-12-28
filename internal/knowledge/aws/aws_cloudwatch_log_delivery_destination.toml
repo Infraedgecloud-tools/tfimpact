@@ -1,0 +1,4 @@
+type = "aws_cloudwatch_log_delivery_destination"
+display = "log delivery destination"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_delivery_destination"
+identity = ["name"]

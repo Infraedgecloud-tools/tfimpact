@@ -1,0 +1,15 @@
+type = "aws_s3_bucket_ownership_controls"
+display = "S3 object ownership setting"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_ownership_controls"
+
+[[flag]]
+attr = "rule[0].object_ownership"
+unsafe = "ObjectWriter"
+message = "ACLs can grant access to the bucket and its objects, and whoever uploads an object owns it"
+severity = "medium"
+
+[[flag]]
+attr = "rule[0].object_ownership"
+unsafe = "BucketOwnerPreferred"
+message = "ACLs can grant access to the bucket and its objects"
+severity = "low"

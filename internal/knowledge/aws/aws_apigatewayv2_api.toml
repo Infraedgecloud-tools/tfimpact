@@ -1,0 +1,6 @@
+type = "aws_apigatewayv2_api"
+display = "HTTP or WebSocket API"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/apigatewayv2_api"
+identity = ["name"]
+downtime_on_replace = true
+downtime = "the API gets a new ID and endpoint, so clients that call the old one fail"

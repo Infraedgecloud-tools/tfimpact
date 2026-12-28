@@ -1,0 +1,8 @@
+type = "aws_backup_selection"
+display = "backup selection"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/backup_selection"
+identity = ["name"]
+
+[delete]
+severity = "high"
+message = "the resources it names are no longer backed up by this plan"

@@ -1,0 +1,8 @@
+type = "aws_ses_active_receipt_rule_set"
+display = "active SES receipt rule set"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ses_active_receipt_rule_set"
+
+[delete]
+severity = "medium"
+domain = "availability"
+message = "no receipt rule set is active, so SES stops receiving mail"

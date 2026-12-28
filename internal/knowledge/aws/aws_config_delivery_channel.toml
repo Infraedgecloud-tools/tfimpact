@@ -1,0 +1,7 @@
+type = "aws_config_delivery_channel"
+display = "AWS Config delivery channel"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/config_delivery_channel"
+
+[delete]
+severity = "medium"
+message = "AWS Config has nowhere to deliver its history and snapshots"

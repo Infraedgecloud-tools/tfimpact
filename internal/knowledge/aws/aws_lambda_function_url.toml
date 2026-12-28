@@ -1,0 +1,11 @@
+type = "aws_lambda_function_url"
+display = "Lambda function URL"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_function_url"
+downtime_on_replace = true
+downtime = "the function gets a new URL, and calls to the old one fail"
+
+[[flag]]
+attr = "authorization_type"
+unsafe = "NONE"
+message = "Lambda no longer checks who calls the URL; if the function policy allows public access, anyone on the internet can invoke it"
+severity = "high"

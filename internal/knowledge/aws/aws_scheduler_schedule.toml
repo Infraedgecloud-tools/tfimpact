@@ -1,0 +1,14 @@
+type = "aws_scheduler_schedule"
+display = "EventBridge schedule"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/scheduler_schedule"
+identity = ["name"]
+
+[[flag]]
+attr = "state"
+unsafe = "DISABLED"
+message = "the schedule stops running"
+severity = "medium"
+
+[[unique]]
+attrs = ["name", "group_name"]
+error = "ConflictException"

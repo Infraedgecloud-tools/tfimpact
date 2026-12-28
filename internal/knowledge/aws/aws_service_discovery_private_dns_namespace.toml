@@ -1,0 +1,6 @@
+type = "aws_service_discovery_private_dns_namespace"
+display = "private DNS namespace"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/service_discovery_private_dns_namespace"
+identity = ["name"]
+downtime_on_replace = true
+downtime = "names in it stop resolving until it exists again"

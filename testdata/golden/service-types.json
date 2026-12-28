@@ -1,0 +1,228 @@
+{
+  "apply": {
+    "failing": [],
+    "left_destroyed": [],
+    "lost": [],
+    "not_applied": [],
+    "still_applied": [],
+    "unclear": [],
+    "verdict": "no-known-blocker"
+  },
+  "coverage": {
+    "assessed": 8,
+    "changes": 8,
+    "complete": true,
+    "unassessed": []
+  },
+  "drift": [],
+  "findings": [
+    {
+      "domain": "security",
+      "id": "fnd_2b6e051d461b2189",
+      "line": null,
+      "metadata": {
+        "attribute": "authorization_type",
+        "resource_type": "aws_apigatewayv2_route"
+      },
+      "observed": "`authorization_type` changes \"AWS_IAM\" → \"NONE\".",
+      "path": "aws_apigatewayv2_route.admin",
+      "product": "tfimpact",
+      "recommendation": "Confirm this is intended and recorded in the change; if not, revert it.",
+      "rule_id": "PLAN-EXPOSE-001",
+      "severity": "high",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_apigatewayv2_route",
+        "exposure",
+        "authorization_type"
+      ],
+      "title": "`aws_apigatewayv2_route.admin`: API Gateway no longer checks who calls this route"
+    },
+    {
+      "domain": "security",
+      "id": "fnd_7c5c59394c2acbf2",
+      "line": null,
+      "metadata": {
+        "attribute": "authorization_type",
+        "resource_type": "aws_lambda_function_url"
+      },
+      "observed": "`authorization_type` changes \"AWS_IAM\" → \"NONE\".",
+      "path": "aws_lambda_function_url.fn",
+      "product": "tfimpact",
+      "recommendation": "Confirm this is intended and recorded in the change; if not, revert it.",
+      "rule_id": "PLAN-EXPOSE-001",
+      "severity": "high",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_lambda_function_url",
+        "exposure",
+        "authorization_type"
+      ],
+      "title": "`aws_lambda_function_url.fn`: Lambda no longer checks who calls the URL; if the function policy allows public access, anyone on the internet can invoke it"
+    },
+    {
+      "domain": "security",
+      "id": "fnd_ea9b0c24df117e37",
+      "line": null,
+      "metadata": {
+        "attribute": "actions_enabled",
+        "resource_type": "aws_cloudwatch_metric_alarm"
+      },
+      "observed": "`actions_enabled` changes true → false.",
+      "path": "aws_cloudwatch_metric_alarm.errors",
+      "product": "tfimpact",
+      "recommendation": "Confirm this is intended and recorded in the change; if not, revert it.",
+      "rule_id": "PLAN-EXPOSE-001",
+      "severity": "medium",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_cloudwatch_metric_alarm",
+        "exposure",
+        "actions_enabled"
+      ],
+      "title": "`aws_cloudwatch_metric_alarm.errors`: the alarm still changes state but no longer notifies anyone"
+    },
+    {
+      "domain": "security",
+      "id": "fnd_9f5abcafeabeac89",
+      "line": null,
+      "metadata": {
+        "action_reason": "delete_because_no_resource_config",
+        "resource_type": "aws_cloudwatch_metric_alarm"
+      },
+      "observed": "The CloudWatch alarm is destroyed because it is no longer in the configuration. Nobody is told any more when this metric crosses its threshold.",
+      "path": "aws_cloudwatch_metric_alarm.slow",
+      "product": "tfimpact",
+      "recommendation": "This removes a control. If that is intended, say who approved it in the change; otherwise keep the resource or move it with a moved block.",
+      "rule_id": "PLAN-DELETE-001",
+      "severity": "medium",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_cloudwatch_metric_alarm",
+        "destroy"
+      ],
+      "title": "`aws_cloudwatch_metric_alarm.slow` will be destroyed"
+    },
+    {
+      "domain": "availability",
+      "id": "fnd_4a27fdf833af292b",
+      "line": null,
+      "metadata": {
+        "action_reason": "delete_because_no_resource_config",
+        "resource_type": "aws_sns_topic_subscription"
+      },
+      "observed": "The SNS subscription is destroyed because it is no longer in the configuration. Messages are no longer delivered to this endpoint.",
+      "path": "aws_sns_topic_subscription.alerts",
+      "product": "tfimpact",
+      "recommendation": "Confirm nothing outside this configuration still depends on it.",
+      "rule_id": "PLAN-DELETE-001",
+      "severity": "medium",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_sns_topic_subscription",
+        "destroy"
+      ],
+      "title": "`aws_sns_topic_subscription.alerts` will be destroyed"
+    },
+    {
+      "domain": "security",
+      "id": "fnd_4360e017e23c23f5",
+      "line": null,
+      "metadata": {
+        "attribute": "authorization_type",
+        "resource_type": "aws_apigatewayv2_route"
+      },
+      "observed": "`authorization_type` is set to \"NONE\" on creation; on an existing API route this is what the flag means: API Gateway no longer checks who calls this route.",
+      "path": "aws_apigatewayv2_route.health",
+      "product": "tfimpact",
+      "recommendation": "Confirm this is intended and recorded in the change; if not, revert it.",
+      "rule_id": "PLAN-EXPOSE-001",
+      "severity": "low",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_apigatewayv2_route",
+        "exposure",
+        "authorization_type"
+      ],
+      "title": "`aws_apigatewayv2_route.health` is created with `authorization_type` = \"NONE\""
+    }
+  ],
+  "generated_at": "2026-10-10T12:00:00Z",
+  "moves": [],
+  "policy": {
+    "configured": false,
+    "exclusions": [],
+    "path": null
+  },
+  "privacy": {
+    "note": "tfimpact runs locally. Nothing is sent anywhere; sensitive values are masked.",
+    "telemetry": false,
+    "uploaded": false
+  },
+  "routine": [
+    {
+      "type": "aws_ecs_task_definition",
+      "addresses": [
+        "aws_ecs_task_definition.web"
+      ],
+      "summary": "replaced; no additional consequence identified by supported rules"
+    },
+    {
+      "type": "aws_lambda_function",
+      "addresses": [
+        "aws_lambda_function.fn"
+      ],
+      "summary": "`image_config`"
+    }
+  ],
+  "schema_version": "1.3",
+  "source": {
+    "format_version": "1.2",
+    "kind": "terraform-plan",
+    "root": "../../testdata/plans/service-types/plan.json",
+    "terraform_version": "1.13.3"
+  },
+  "summary": {
+    "changes": {
+      "create": 1,
+      "update": 4,
+      "delete": 2,
+      "replace": 1,
+      "no_op": 4,
+      "read": 0,
+      "forget": 0,
+      "move": 0,
+      "import": 0,
+      "drift": 0,
+      "tag_only": 0,
+      "unrecognised": 0
+    },
+    "excluded_files": 0,
+    "findings": 6,
+    "resources": 12,
+    "scanned_files": 1,
+    "severity": {
+      "critical": 0,
+      "high": 2,
+      "low": 1,
+      "medium": 3
+    },
+    "skipped_files": 0,
+    "suppressed_findings": 0,
+    "total_findings": 6
+  },
+  "tool": "tfimpact",
+  "tool_version": "test"
+}

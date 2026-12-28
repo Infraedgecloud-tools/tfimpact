@@ -390,8 +390,12 @@ func (a *analysis) deleted(c change) {
 			sev = s
 		}
 		effect = " " + capitalise(c.know.Delete.Message) + "."
-		domain = "security"
-		recommendation = "This removes a control. If that is intended, say who approved it in the change; otherwise keep the resource or move it with a moved block."
+		if c.know.Delete.Domain == "availability" {
+			domain = "availability"
+		} else {
+			domain = "security"
+			recommendation = "This removes a control. If that is intended, say who approved it in the change; otherwise keep the resource or move it with a moved block."
+		}
 	}
 	a.add(findings.Finding{
 		RuleID:         RuleDeleted,
@@ -703,6 +707,9 @@ func (a *analysis) created(c change) {
 func (a *analysis) exposure(c change, f knowledge.Flag, prefix string) {
 	sev := findings.High
 	if s, ok := findings.Parse(f.Severity); ok {
+		sev = s
+	}
+	if s, ok := findings.Parse(f.CreateSeverity); ok && c.kind == plan.Create {
 		sev = s
 	}
 	observed := fmt.Sprintf("`%s` changes %s.", f.Attr, a.pathChange(c, f.Attr))

@@ -1,0 +1,4 @@
+type = "aws_cloudfront_function"
+display = "CloudFront function"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudfront_function"
+identity = ["name"]

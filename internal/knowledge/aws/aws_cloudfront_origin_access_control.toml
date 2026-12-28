@@ -1,0 +1,4 @@
+type = "aws_cloudfront_origin_access_control"
+display = "CloudFront origin access control"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudfront_origin_access_control"
+identity = ["name"]

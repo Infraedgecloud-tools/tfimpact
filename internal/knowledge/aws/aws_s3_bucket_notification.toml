@@ -1,0 +1,8 @@
+type = "aws_s3_bucket_notification"
+display = "S3 event notification"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_notification"
+
+[delete]
+severity = "medium"
+domain = "availability"
+message = "events from the bucket no longer reach the functions, queues and topics listed here"

@@ -1,0 +1,8 @@
+type = "aws_key_pair"
+display = "EC2 key pair"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/key_pair"
+identity = ["key_name"]
+
+[[unique]]
+attrs = ["key_name"]
+error = "InvalidKeyPair.Duplicate"

@@ -1,0 +1,11 @@
+type = "aws_ecs_service"
+display = "ECS service"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ecs_service"
+identity = ["name"]
+downtime_on_replace = true
+downtime = "all its tasks are stopped before the new service starts any"
+
+[[disruptive]]
+attr = "task_definition"
+effect = "a deployment replaces the running tasks"
+severity = "low"

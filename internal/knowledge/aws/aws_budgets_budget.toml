@@ -1,0 +1,8 @@
+type = "aws_budgets_budget"
+display = "AWS budget"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/budgets_budget"
+identity = ["name"]
+
+[delete]
+severity = "medium"
+message = "nobody is told any more when spending passes this limit"

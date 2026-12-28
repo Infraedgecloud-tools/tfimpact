@@ -1,0 +1,10 @@
+type = "aws_vpc_endpoint"
+display = "VPC endpoint"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_endpoint"
+downtime_on_replace = true
+downtime = "private connections to the service fail until the new endpoint is available, and an interface endpoint gets new addresses and DNS names"
+
+[[disruptive]]
+attr = "private_dns_enabled"
+effect = "the service's public DNS name starts or stops resolving to the endpoint inside the VPC, so where existing clients connect changes"
+severity = "medium"

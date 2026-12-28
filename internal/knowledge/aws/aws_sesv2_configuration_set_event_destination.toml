@@ -1,0 +1,8 @@
+type = "aws_sesv2_configuration_set_event_destination"
+display = "SES event destination"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sesv2_configuration_set_event_destination"
+
+[delete]
+severity = "medium"
+domain = "availability"
+message = "bounce, complaint and delivery events are no longer sent to it"

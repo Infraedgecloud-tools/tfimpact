@@ -9,7 +9,7 @@ func TestEmbeddedKnowledgeLoads(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if n := len(b.Types()); n < 50 {
+	if n := len(b.Types()); n < 130 {
 		t.Fatalf("expected at least 50 resource types, got %d", n)
 	}
 	for _, typ := range []string{"aws_db_instance", "aws_dynamodb_table", "aws_s3_bucket", "aws_iam_role", "aws_security_group"} {

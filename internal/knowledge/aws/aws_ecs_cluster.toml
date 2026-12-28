@@ -1,0 +1,6 @@
+type = "aws_ecs_cluster"
+display = "ECS cluster"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ecs_cluster"
+identity = ["name"]
+downtime_on_replace = true
+downtime = "every service and task in it has to be stopped and started again in the new cluster"

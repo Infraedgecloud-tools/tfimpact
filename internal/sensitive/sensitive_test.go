@@ -56,7 +56,7 @@ func TestAlwaysRedacted(t *testing.T) {
 		}
 	}
 	for _, name := range []string{"name", "bucket", "retention_in_days", "authorization_type"} {
-		if AlwaysRedacted(name) && name != "authorization_type" {
+		if AlwaysRedacted(name) {
 			t.Errorf("%s should not be redacted", name)
 		}
 	}

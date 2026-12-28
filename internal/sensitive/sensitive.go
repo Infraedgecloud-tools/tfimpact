@@ -27,6 +27,9 @@ var alwaysRedact = []string{"password", "secret", "token", "private_key", "user_
 // AlwaysRedacted reports whether an attribute name is on the never-print list.
 func AlwaysRedacted(attr string) bool {
 	l := strings.ToLower(attr)
+	if l == "authorization_type" {
+		return false // which kind of sign-in is used, such as NONE or AWS_IAM
+	}
 	for _, needle := range alwaysRedact {
 		if strings.Contains(l, needle) {
 			return true

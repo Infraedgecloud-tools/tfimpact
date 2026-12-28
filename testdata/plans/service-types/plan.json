@@ -1,0 +1,2488 @@
+{
+    "format_version": "1.2",
+    "terraform_version": "1.13.3",
+    "variables": {
+        "cost_centre": {
+            "value": "platform"
+        }
+    },
+    "planned_values": {
+        "root_module": {
+            "resources": [
+                {
+                    "address": "aws_apigatewayv2_api.api",
+                    "mode": "managed",
+                    "type": "aws_apigatewayv2_api",
+                    "name": "api",
+                    "provider_name": "registry.terraform.io/hashicorp/aws",
+                    "schema_version": 0,
+                    "values": {
+                        "api_endpoint": "https://apmqpbll.execute-api.eu-west-2.amazonaws.com",
+                        "api_key_selection_expression": "$request.header.x-api-key",
+                        "arn": "arn:aws:apigateway:eu-west-2::/apis/apmqpbll",
+                        "body": null,
+                        "cors_configuration": [],
+                        "credentials_arn": null,
+                        "description": "",
+                        "disable_execute_api_endpoint": false,
+                        "execution_arn": "arn:aws:execute-api:eu-west-2::apmqpbll",
+                        "fail_on_warnings": null,
+                        "id": "apmqpbll",
+                        "ip_address_type": "",
+                        "name": "fixture-api",
+                        "protocol_type": "HTTP",
+                        "region": "eu-west-2",
+                        "route_key": null,
+                        "route_selection_expression": "$request.method $request.path",
+                        "tags": null,
+                        "tags_all": {
+                            "CostCentre": "platform",
+                            "Project": "fixture"
+                        },
+                        "target": null,
+                        "version": ""
+                    },
+                    "sensitive_values": {
+                        "cors_configuration": [],
+                        "tags_all": {}
+                    },
+                    "identity_schema_version": 0,
+                    "identity": {
+                        "account_id": "",
+                        "id": "apmqpbll",
+                        "region": "eu-west-2"
+                    }
+                },
+                {
+                    "address": "aws_apigatewayv2_route.admin",
+                    "mode": "managed",
+                    "type": "aws_apigatewayv2_route",
+                    "name": "admin",
+                    "provider_name": "registry.terraform.io/hashicorp/aws",
+                    "schema_version": 0,
+                    "values": {
+                        "api_id": "apmqpbll",
+                        "api_key_required": false,
+                        "authorization_scopes": null,
+                        "authorization_type": "NONE",
+                        "authorizer_id": "",
+                        "id": "owkyfcov",
+                        "model_selection_expression": "",
+                        "operation_name": "",
+                        "region": "eu-west-2",
+                        "request_models": null,
+                        "request_parameter": [],
+                        "route_key": "GET /admin",
+                        "route_response_selection_expression": "",
+                        "target": ""
+                    },
+                    "sensitive_values": {
+                        "request_parameter": []
+                    },
+                    "identity_schema_version": 0,
+                    "identity": {
+                        "account_id": "",
+                        "api_id": "apmqpbll",
+                        "id": "owkyfcov",
+                        "region": "eu-west-2"
+                    }
+                },
+                {
+                    "address": "aws_apigatewayv2_route.health",
+                    "mode": "managed",
+                    "type": "aws_apigatewayv2_route",
+                    "name": "health",
+                    "provider_name": "registry.terraform.io/hashicorp/aws",
+                    "schema_version": 0,
+                    "values": {
+                        "api_id": "apmqpbll",
+                        "api_key_required": false,
+                        "authorization_scopes": null,
+                        "authorization_type": "NONE",
+                        "authorizer_id": null,
+                        "model_selection_expression": null,
+                        "operation_name": null,
+                        "region": "eu-west-2",
+                        "request_models": null,
+                        "request_parameter": [],
+                        "route_key": "GET /health",
+                        "route_response_selection_expression": null,
+                        "target": null
+                    },
+                    "sensitive_values": {
+                        "request_parameter": []
+                    },
+                    "identity_schema_version": 0,
+                    "identity": {
+                        "account_id": null,
+                        "api_id": null,
+                        "id": null,
+                        "region": null
+                    }
+                },
+                {
+                    "address": "aws_cloudwatch_metric_alarm.errors",
+                    "mode": "managed",
+                    "type": "aws_cloudwatch_metric_alarm",
+                    "name": "errors",
+                    "provider_name": "registry.terraform.io/hashicorp/aws",
+                    "schema_version": 1,
+                    "values": {
+                        "actions_enabled": false,
+                        "alarm_actions": null,
+                        "alarm_description": "",
+                        "alarm_name": "fixture-errors",
+                        "arn": "arn:aws:cloudwatch:eu-west-2:123456789012:alarm:fixture-errors",
+                        "comparison_operator": "GreaterThanOrEqualToThreshold",
+                        "datapoints_to_alarm": 0,
+                        "dimensions": null,
+                        "evaluate_low_sample_count_percentiles": "",
+                        "evaluation_criteria": [],
+                        "evaluation_interval": 0,
+                        "evaluation_periods": 1,
+                        "evaluation_window": [],
+                        "extended_statistic": "",
+                        "id": "fixture-errors",
+                        "insufficient_data_actions": null,
+                        "metric_name": "Errors",
+                        "metric_query": [],
+                        "namespace": "AWS/Lambda",
+                        "ok_actions": null,
+                        "period": 60,
+                        "region": "eu-west-2",
+                        "statistic": "Sum",
+                        "tags": null,
+                        "tags_all": {
+                            "CostCentre": "platform",
+                            "Project": "fixture"
+                        },
+                        "threshold": 1,
+                        "threshold_metric_id": "",
+                        "treat_missing_data": "missing",
+                        "unit": "",
+                        "warm_up_configuration": []
+                    },
+                    "sensitive_values": {
+                        "evaluation_criteria": [],
+                        "evaluation_window": [],
+                        "metric_query": [],
+                        "tags_all": {},
+                        "warm_up_configuration": []
+                    },
+                    "identity_schema_version": 0,
+                    "identity": {
+                        "account_id": "",
+                        "alarm_name": "fixture-errors",
+                        "region": "eu-west-2"
+                    }
+                },
+                {
+                    "address": "aws_ecs_task_definition.web",
+                    "mode": "managed",
+                    "type": "aws_ecs_task_definition",
+                    "name": "web",
+                    "provider_name": "registry.terraform.io/hashicorp/aws",
+                    "schema_version": 1,
+                    "values": {
+                        "container_definitions": "[{\"essential\":true,\"image\":\"web:2\",\"memory\":128,\"name\":\"web\"}]",
+                        "cpu": null,
+                        "ephemeral_storage": [],
+                        "execution_role_arn": null,
+                        "family": "fixture-web",
+                        "ipc_mode": null,
+                        "memory": null,
+                        "pid_mode": null,
+                        "placement_constraints": [],
+                        "proxy_configuration": [],
+                        "region": "eu-west-2",
+                        "requires_compatibilities": null,
+                        "runtime_platform": [],
+                        "skip_destroy": false,
+                        "tags": null,
+                        "tags_all": {
+                            "CostCentre": "platform",
+                            "Project": "fixture"
+                        },
+                        "task_role_arn": null,
+                        "track_latest": false,
+                        "volume": []
+                    },
+                    "sensitive_values": {
+                        "ephemeral_storage": [],
+                        "placement_constraints": [],
+                        "proxy_configuration": [],
+                        "runtime_platform": [],
+                        "tags_all": {},
+                        "volume": []
+                    },
+                    "identity_schema_version": 0,
+                    "identity": {
+                        "account_id": "",
+                        "family": "fixture-web",
+                        "region": "eu-west-2",
+                        "revision": 1
+                    }
+                },
+                {
+                    "address": "aws_iam_role.fn",
+                    "mode": "managed",
+                    "type": "aws_iam_role",
+                    "name": "fn",
+                    "provider_name": "registry.terraform.io/hashicorp/aws",
+                    "schema_version": 0,
+                    "values": {
+                        "arn": "arn:aws:iam::123456789012:role/fixture-fn",
+                        "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+                        "create_date": "2026-12-28T10:36:08Z",
+                        "description": "",
+                        "force_detach_policies": false,
+                        "id": "fixture-fn",
+                        "inline_policy": [],
+                        "managed_policy_arns": [],
+                        "max_session_duration": 3600,
+                        "name": "fixture-fn",
+                        "name_prefix": "",
+                        "path": "/",
+                        "permissions_boundary": "",
+                        "tags": null,
+                        "tags_all": {
+                            "CostCentre": "platform",
+                            "Project": "fixture"
+                        },
+                        "unique_id": "AROARZPUZDIKHYENX5NKS"
+                    },
+                    "sensitive_values": {
+                        "inline_policy": [],
+                        "managed_policy_arns": [],
+                        "tags_all": {}
+                    },
+                    "identity_schema_version": 0,
+                    "identity": {
+                        "account_id": "",
+                        "name": "fixture-fn"
+                    }
+                },
+                {
+                    "address": "aws_lambda_function.fn",
+                    "mode": "managed",
+                    "type": "aws_lambda_function",
+                    "name": "fn",
+                    "provider_name": "registry.terraform.io/hashicorp/aws",
+                    "schema_version": 0,
+                    "values": {
+                        "accelerator_config": [],
+                        "architectures": [
+                            "x86_64"
+                        ],
+                        "arn": "arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn",
+                        "capacity_provider_config": [],
+                        "code_sha256": "60630f05bcfa9eb3e9e3c0980f006287688e9958c6d4e849e9f8421cf7eb7bdb",
+                        "code_signing_config_arn": "",
+                        "dead_letter_config": [],
+                        "description": "",
+                        "durable_config": [],
+                        "environment": [],
+                        "ephemeral_storage": [
+                            {
+                                "size": 512
+                            }
+                        ],
+                        "file_system_config": [],
+                        "filename": null,
+                        "function_name": "fixture-fn",
+                        "handler": "",
+                        "id": "fixture-fn",
+                        "image_config": [],
+                        "image_uri": "123456789012.dkr.ecr.eu-west-2.amazonaws.com/fn:1",
+                        "invoke_arn": "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn/invocations",
+                        "kms_key_arn": "",
+                        "last_modified": "2026-12-28T10:36:08.243322000Z",
+                        "layers": null,
+                        "logging_config": [],
+                        "memory_size": 128,
+                        "package_type": "Image",
+                        "publish": false,
+                        "publish_to": null,
+                        "qualified_arn": "arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn:$LATEST",
+                        "qualified_invoke_arn": "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn:$LATEST/invocations",
+                        "region": "eu-west-2",
+                        "replace_security_groups_on_destroy": null,
+                        "replacement_security_group_ids": null,
+                        "reserved_concurrent_executions": -1,
+                        "response_streaming_invoke_arn": "arn:aws:apigateway:eu-west-2:lambda:path/2021-11-15/functions/arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn/response-streaming-invocations",
+                        "role": "arn:aws:iam::123456789012:role/fixture-fn",
+                        "runtime": "",
+                        "s3_bucket": null,
+                        "s3_key": null,
+                        "s3_object_version": null,
+                        "signing_job_arn": "",
+                        "signing_profile_version_arn": "",
+                        "skip_destroy": false,
+                        "snap_start": [],
+                        "source_code_hash": "",
+                        "source_code_size": 0,
+                        "source_kms_key_arn": "",
+                        "tags": null,
+                        "tags_all": {
+                            "CostCentre": "platform",
+                            "Project": "fixture"
+                        },
+                        "tenancy_config": [],
+                        "timeout": 3,
+                        "timeouts": null,
+                        "tracing_config": [
+                            {
+                                "mode": "PassThrough"
+                            }
+                        ],
+                        "use_resource_timeout_for_propagation": null,
+                        "version": "$LATEST",
+                        "vpc_config": []
+                    },
+                    "sensitive_values": {
+                        "accelerator_config": [],
+                        "architectures": [
+                            false
+                        ],
+                        "capacity_provider_config": [],
+                        "dead_letter_config": [],
+                        "durable_config": [],
+                        "environment": [],
+                        "ephemeral_storage": [
+                            {}
+                        ],
+                        "file_system_config": [],
+                        "image_config": [],
+                        "logging_config": [],
+                        "snap_start": [],
+                        "tags_all": {},
+                        "tenancy_config": [],
+                        "tracing_config": [
+                            {}
+                        ],
+                        "vpc_config": []
+                    },
+                    "identity_schema_version": 0,
+                    "identity": {
+                        "account_id": "",
+                        "function_name": "fixture-fn",
+                        "region": "eu-west-2"
+                    }
+                },
+                {
+                    "address": "aws_lambda_function_url.fn",
+                    "mode": "managed",
+                    "type": "aws_lambda_function_url",
+                    "name": "fn",
+                    "provider_name": "registry.terraform.io/hashicorp/aws",
+                    "schema_version": 0,
+                    "values": {
+                        "authorization_type": "NONE",
+                        "cors": [],
+                        "function_arn": "arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn",
+                        "function_name": "fixture-fn",
+                        "function_url": "https://ea067e90957f49c6893c78999b592cfc.lambda-url.eu-west-2.on.aws",
+                        "id": "fixture-fn",
+                        "invoke_mode": "BUFFERED",
+                        "qualifier": "",
+                        "region": "eu-west-2",
+                        "timeouts": null,
+                        "url_id": "ea067e90957f49c6893c78999b592cfc"
+                    },
+                    "sensitive_values": {
+                        "cors": []
+                    }
+                },
+                {
+                    "address": "aws_sns_topic.alerts",
+                    "mode": "managed",
+                    "type": "aws_sns_topic",
+                    "name": "alerts",
+                    "provider_name": "registry.terraform.io/hashicorp/aws",
+                    "schema_version": 0,
+                    "values": {
+                        "application_failure_feedback_role_arn": "",
+                        "application_success_feedback_role_arn": "",
+                        "application_success_feedback_sample_rate": 0,
+                        "archive_policy": "",
+                        "arn": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts",
+                        "beginning_archive_time": "",
+                        "content_based_deduplication": false,
+                        "delivery_policy": "",
+                        "display_name": "",
+                        "fifo_throughput_scope": "",
+                        "fifo_topic": false,
+                        "firehose_failure_feedback_role_arn": "",
+                        "firehose_success_feedback_role_arn": "",
+                        "firehose_success_feedback_sample_rate": 0,
+                        "http_failure_feedback_role_arn": "",
+                        "http_success_feedback_role_arn": "",
+                        "http_success_feedback_sample_rate": 0,
+                        "id": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts",
+                        "kms_master_key_id": "",
+                        "lambda_failure_feedback_role_arn": "",
+                        "lambda_success_feedback_role_arn": "",
+                        "lambda_success_feedback_sample_rate": 0,
+                        "maximum_message_size": 0,
+                        "name": "fixture-alerts",
+                        "name_prefix": "",
+                        "owner": "123456789012",
+                        "policy": "{\"Id\":\"__default_policy_ID\",\"Statement\":[{\"Action\":[\"SNS:GetTopicAttributes\",\"SNS:SetTopicAttributes\",\"SNS:AddPermission\",\"SNS:RemovePermission\",\"SNS:DeleteTopic\",\"SNS:Subscribe\",\"SNS:ListSubscriptionsByTopic\",\"SNS:Publish\"],\"Condition\":{\"StringEquals\":{\"AWS:SourceOwner\":\"123456789012\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Resource\":\"arn:aws:sns:eu-west-2:123456789012:fixture-alerts\",\"Sid\":\"__default_statement_ID\"}],\"Version\":\"2008-10-17\"}",
+                        "region": "eu-west-2",
+                        "signature_version": 0,
+                        "sqs_failure_feedback_role_arn": "",
+                        "sqs_success_feedback_role_arn": "",
+                        "sqs_success_feedback_sample_rate": 0,
+                        "tags": null,
+                        "tags_all": {
+                            "CostCentre": "platform",
+                            "Project": "fixture"
+                        },
+                        "tracing_config": ""
+                    },
+                    "sensitive_values": {
+                        "tags_all": {}
+                    },
+                    "identity_schema_version": 0,
+                    "identity": {
+                        "arn": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts"
+                    }
+                },
+                {
+                    "address": "aws_sqs_queue.alerts",
+                    "mode": "managed",
+                    "type": "aws_sqs_queue",
+                    "name": "alerts",
+                    "provider_name": "registry.terraform.io/hashicorp/aws",
+                    "schema_version": 0,
+                    "values": {
+                        "arn": "arn:aws:sqs:eu-west-2:123456789012:fixture-alerts",
+                        "content_based_deduplication": false,
+                        "deduplication_scope": "",
+                        "delay_seconds": 0,
+                        "fifo_queue": false,
+                        "fifo_throughput_limit": "",
+                        "id": "http://localhost:5000/123456789012/fixture-alerts",
+                        "kms_data_key_reuse_period_seconds": 300,
+                        "kms_master_key_id": "",
+                        "max_message_size": 262144,
+                        "message_retention_seconds": 345600,
+                        "name": "fixture-alerts",
+                        "name_prefix": "",
+                        "policy": "",
+                        "receive_wait_time_seconds": 0,
+                        "redrive_allow_policy": "",
+                        "redrive_policy": "",
+                        "region": "eu-west-2",
+                        "sqs_managed_sse_enabled": true,
+                        "tags": null,
+                        "tags_all": {
+                            "CostCentre": "platform",
+                            "Project": "fixture"
+                        },
+                        "timeouts": null,
+                        "url": "http://localhost:5000/123456789012/fixture-alerts",
+                        "visibility_timeout_seconds": 30
+                    },
+                    "sensitive_values": {
+                        "tags_all": {}
+                    },
+                    "identity_schema_version": 1,
+                    "identity": {
+                        "url": "http://localhost:5000/123456789012/fixture-alerts"
+                    }
+                }
+            ]
+        }
+    },
+    "resource_changes": [
+        {
+            "address": "aws_apigatewayv2_api.api",
+            "mode": "managed",
+            "type": "aws_apigatewayv2_api",
+            "name": "api",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "change": {
+                "actions": [
+                    "no-op"
+                ],
+                "before": {
+                    "api_endpoint": "https://apmqpbll.execute-api.eu-west-2.amazonaws.com",
+                    "api_key_selection_expression": "$request.header.x-api-key",
+                    "arn": "arn:aws:apigateway:eu-west-2::/apis/apmqpbll",
+                    "body": null,
+                    "cors_configuration": [],
+                    "credentials_arn": null,
+                    "description": "",
+                    "disable_execute_api_endpoint": false,
+                    "execution_arn": "arn:aws:execute-api:eu-west-2::apmqpbll",
+                    "fail_on_warnings": null,
+                    "id": "apmqpbll",
+                    "ip_address_type": "",
+                    "name": "fixture-api",
+                    "protocol_type": "HTTP",
+                    "region": "eu-west-2",
+                    "route_key": null,
+                    "route_selection_expression": "$request.method $request.path",
+                    "tags": null,
+                    "tags_all": {
+                        "CostCentre": "platform",
+                        "Project": "fixture"
+                    },
+                    "target": null,
+                    "version": ""
+                },
+                "after": {
+                    "api_endpoint": "https://apmqpbll.execute-api.eu-west-2.amazonaws.com",
+                    "api_key_selection_expression": "$request.header.x-api-key",
+                    "arn": "arn:aws:apigateway:eu-west-2::/apis/apmqpbll",
+                    "body": null,
+                    "cors_configuration": [],
+                    "credentials_arn": null,
+                    "description": "",
+                    "disable_execute_api_endpoint": false,
+                    "execution_arn": "arn:aws:execute-api:eu-west-2::apmqpbll",
+                    "fail_on_warnings": null,
+                    "id": "apmqpbll",
+                    "ip_address_type": "",
+                    "name": "fixture-api",
+                    "protocol_type": "HTTP",
+                    "region": "eu-west-2",
+                    "route_key": null,
+                    "route_selection_expression": "$request.method $request.path",
+                    "tags": null,
+                    "tags_all": {
+                        "CostCentre": "platform",
+                        "Project": "fixture"
+                    },
+                    "target": null,
+                    "version": ""
+                },
+                "after_unknown": {},
+                "before_sensitive": {
+                    "cors_configuration": [],
+                    "tags_all": {}
+                },
+                "after_sensitive": {
+                    "cors_configuration": [],
+                    "tags_all": {}
+                },
+                "before_identity": {
+                    "account_id": "",
+                    "id": "apmqpbll",
+                    "region": "eu-west-2"
+                },
+                "after_identity": {
+                    "account_id": "",
+                    "id": "apmqpbll",
+                    "region": "eu-west-2"
+                }
+            }
+        },
+        {
+            "address": "aws_apigatewayv2_route.admin",
+            "mode": "managed",
+            "type": "aws_apigatewayv2_route",
+            "name": "admin",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "change": {
+                "actions": [
+                    "update"
+                ],
+                "before": {
+                    "api_id": "apmqpbll",
+                    "api_key_required": false,
+                    "authorization_scopes": null,
+                    "authorization_type": "AWS_IAM",
+                    "authorizer_id": "",
+                    "id": "owkyfcov",
+                    "model_selection_expression": "",
+                    "operation_name": "",
+                    "region": "eu-west-2",
+                    "request_models": null,
+                    "request_parameter": [],
+                    "route_key": "GET /admin",
+                    "route_response_selection_expression": "",
+                    "target": ""
+                },
+                "after": {
+                    "api_id": "apmqpbll",
+                    "api_key_required": false,
+                    "authorization_scopes": null,
+                    "authorization_type": "NONE",
+                    "authorizer_id": "",
+                    "id": "owkyfcov",
+                    "model_selection_expression": "",
+                    "operation_name": "",
+                    "region": "eu-west-2",
+                    "request_models": null,
+                    "request_parameter": [],
+                    "route_key": "GET /admin",
+                    "route_response_selection_expression": "",
+                    "target": ""
+                },
+                "after_unknown": {},
+                "before_sensitive": {
+                    "request_parameter": []
+                },
+                "after_sensitive": {
+                    "request_parameter": []
+                },
+                "before_identity": {
+                    "account_id": "",
+                    "api_id": "apmqpbll",
+                    "id": "owkyfcov",
+                    "region": "eu-west-2"
+                },
+                "after_identity": {
+                    "account_id": "",
+                    "api_id": "apmqpbll",
+                    "id": "owkyfcov",
+                    "region": "eu-west-2"
+                }
+            }
+        },
+        {
+            "address": "aws_apigatewayv2_route.health",
+            "mode": "managed",
+            "type": "aws_apigatewayv2_route",
+            "name": "health",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "change": {
+                "actions": [
+                    "create"
+                ],
+                "before": null,
+                "after": {
+                    "api_id": "apmqpbll",
+                    "api_key_required": false,
+                    "authorization_scopes": null,
+                    "authorization_type": "NONE",
+                    "authorizer_id": null,
+                    "model_selection_expression": null,
+                    "operation_name": null,
+                    "region": "eu-west-2",
+                    "request_models": null,
+                    "request_parameter": [],
+                    "route_key": "GET /health",
+                    "route_response_selection_expression": null,
+                    "target": null
+                },
+                "after_unknown": {
+                    "id": true,
+                    "request_parameter": []
+                },
+                "before_sensitive": false,
+                "after_sensitive": {
+                    "request_parameter": []
+                },
+                "after_identity": {
+                    "account_id": null,
+                    "api_id": null,
+                    "id": null,
+                    "region": null
+                }
+            }
+        },
+        {
+            "address": "aws_cloudwatch_metric_alarm.errors",
+            "mode": "managed",
+            "type": "aws_cloudwatch_metric_alarm",
+            "name": "errors",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "change": {
+                "actions": [
+                    "update"
+                ],
+                "before": {
+                    "actions_enabled": true,
+                    "alarm_actions": null,
+                    "alarm_description": "",
+                    "alarm_name": "fixture-errors",
+                    "arn": "arn:aws:cloudwatch:eu-west-2:123456789012:alarm:fixture-errors",
+                    "comparison_operator": "GreaterThanOrEqualToThreshold",
+                    "datapoints_to_alarm": 0,
+                    "dimensions": null,
+                    "evaluate_low_sample_count_percentiles": "",
+                    "evaluation_criteria": [],
+                    "evaluation_interval": 0,
+                    "evaluation_periods": 1,
+                    "evaluation_window": [],
+                    "extended_statistic": "",
+                    "id": "fixture-errors",
+                    "insufficient_data_actions": null,
+                    "metric_name": "Errors",
+                    "metric_query": [],
+                    "namespace": "AWS/Lambda",
+                    "ok_actions": null,
+                    "period": 60,
+                    "region": "eu-west-2",
+                    "statistic": "Sum",
+                    "tags": null,
+                    "tags_all": {
+                        "CostCentre": "platform",
+                        "Project": "fixture"
+                    },
+                    "threshold": 1,
+                    "threshold_metric_id": "",
+                    "treat_missing_data": "missing",
+                    "unit": "",
+                    "warm_up_configuration": []
+                },
+                "after": {
+                    "actions_enabled": false,
+                    "alarm_actions": null,
+                    "alarm_description": "",
+                    "alarm_name": "fixture-errors",
+                    "arn": "arn:aws:cloudwatch:eu-west-2:123456789012:alarm:fixture-errors",
+                    "comparison_operator": "GreaterThanOrEqualToThreshold",
+                    "datapoints_to_alarm": 0,
+                    "dimensions": null,
+                    "evaluate_low_sample_count_percentiles": "",
+                    "evaluation_criteria": [],
+                    "evaluation_interval": 0,
+                    "evaluation_periods": 1,
+                    "evaluation_window": [],
+                    "extended_statistic": "",
+                    "id": "fixture-errors",
+                    "insufficient_data_actions": null,
+                    "metric_name": "Errors",
+                    "metric_query": [],
+                    "namespace": "AWS/Lambda",
+                    "ok_actions": null,
+                    "period": 60,
+                    "region": "eu-west-2",
+                    "statistic": "Sum",
+                    "tags": null,
+                    "tags_all": {
+                        "CostCentre": "platform",
+                        "Project": "fixture"
+                    },
+                    "threshold": 1,
+                    "threshold_metric_id": "",
+                    "treat_missing_data": "missing",
+                    "unit": "",
+                    "warm_up_configuration": []
+                },
+                "after_unknown": {},
+                "before_sensitive": {
+                    "evaluation_criteria": [],
+                    "evaluation_window": [],
+                    "metric_query": [],
+                    "tags_all": {},
+                    "warm_up_configuration": []
+                },
+                "after_sensitive": {
+                    "evaluation_criteria": [],
+                    "evaluation_window": [],
+                    "metric_query": [],
+                    "tags_all": {},
+                    "warm_up_configuration": []
+                },
+                "before_identity": {
+                    "account_id": "",
+                    "alarm_name": "fixture-errors",
+                    "region": "eu-west-2"
+                },
+                "after_identity": {
+                    "account_id": "",
+                    "alarm_name": "fixture-errors",
+                    "region": "eu-west-2"
+                }
+            }
+        },
+        {
+            "address": "aws_cloudwatch_metric_alarm.slow",
+            "mode": "managed",
+            "type": "aws_cloudwatch_metric_alarm",
+            "name": "slow",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "change": {
+                "actions": [
+                    "delete"
+                ],
+                "before": {
+                    "actions_enabled": true,
+                    "alarm_actions": null,
+                    "alarm_description": "",
+                    "alarm_name": "fixture-slow",
+                    "arn": "arn:aws:cloudwatch:eu-west-2:123456789012:alarm:fixture-slow",
+                    "comparison_operator": "GreaterThanOrEqualToThreshold",
+                    "datapoints_to_alarm": 0,
+                    "dimensions": null,
+                    "evaluate_low_sample_count_percentiles": "",
+                    "evaluation_criteria": [],
+                    "evaluation_interval": 0,
+                    "evaluation_periods": 1,
+                    "evaluation_window": [],
+                    "extended_statistic": "",
+                    "id": "fixture-slow",
+                    "insufficient_data_actions": null,
+                    "metric_name": "Duration",
+                    "metric_query": [],
+                    "namespace": "AWS/Lambda",
+                    "ok_actions": null,
+                    "period": 60,
+                    "region": "eu-west-2",
+                    "statistic": "Average",
+                    "tags": null,
+                    "tags_all": {
+                        "CostCentre": "platform",
+                        "Project": "fixture"
+                    },
+                    "threshold": 1000,
+                    "threshold_metric_id": "",
+                    "treat_missing_data": "missing",
+                    "unit": "",
+                    "warm_up_configuration": []
+                },
+                "after": null,
+                "after_unknown": {},
+                "before_sensitive": {
+                    "evaluation_criteria": [],
+                    "evaluation_window": [],
+                    "metric_query": [],
+                    "tags_all": {},
+                    "warm_up_configuration": []
+                },
+                "after_sensitive": false,
+                "before_identity": {
+                    "account_id": "",
+                    "alarm_name": "fixture-slow",
+                    "region": "eu-west-2"
+                }
+            },
+            "action_reason": "delete_because_no_resource_config"
+        },
+        {
+            "address": "aws_ecs_task_definition.web",
+            "mode": "managed",
+            "type": "aws_ecs_task_definition",
+            "name": "web",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "change": {
+                "actions": [
+                    "delete",
+                    "create"
+                ],
+                "before": {
+                    "arn": "arn:aws:ecs:eu-west-2:123456789012:task-definition/fixture-web:1",
+                    "arn_without_revision": "arn:aws:ecs:eu-west-2:123456789012:task-definition/fixture-web",
+                    "container_definitions": "[{\"environment\":[],\"essential\":true,\"image\":\"web:1\",\"memory\":128,\"mountPoints\":[],\"name\":\"web\",\"portMappings\":[],\"volumesFrom\":[]}]",
+                    "cpu": "",
+                    "enable_fault_injection": false,
+                    "ephemeral_storage": [],
+                    "execution_role_arn": "",
+                    "family": "fixture-web",
+                    "id": "fixture-web",
+                    "ipc_mode": "",
+                    "memory": "",
+                    "network_mode": "bridge",
+                    "pid_mode": "",
+                    "placement_constraints": [],
+                    "proxy_configuration": [],
+                    "region": "eu-west-2",
+                    "requires_compatibilities": null,
+                    "revision": 1,
+                    "runtime_platform": [],
+                    "skip_destroy": false,
+                    "tags": null,
+                    "tags_all": {
+                        "CostCentre": "platform",
+                        "Project": "fixture"
+                    },
+                    "task_role_arn": "",
+                    "track_latest": false,
+                    "volume": []
+                },
+                "after": {
+                    "container_definitions": "[{\"essential\":true,\"image\":\"web:2\",\"memory\":128,\"name\":\"web\"}]",
+                    "cpu": null,
+                    "ephemeral_storage": [],
+                    "execution_role_arn": null,
+                    "family": "fixture-web",
+                    "ipc_mode": null,
+                    "memory": null,
+                    "pid_mode": null,
+                    "placement_constraints": [],
+                    "proxy_configuration": [],
+                    "region": "eu-west-2",
+                    "requires_compatibilities": null,
+                    "runtime_platform": [],
+                    "skip_destroy": false,
+                    "tags": null,
+                    "tags_all": {
+                        "CostCentre": "platform",
+                        "Project": "fixture"
+                    },
+                    "task_role_arn": null,
+                    "track_latest": false,
+                    "volume": []
+                },
+                "after_unknown": {
+                    "arn": true,
+                    "arn_without_revision": true,
+                    "enable_fault_injection": true,
+                    "ephemeral_storage": [],
+                    "id": true,
+                    "network_mode": true,
+                    "placement_constraints": [],
+                    "proxy_configuration": [],
+                    "revision": true,
+                    "runtime_platform": [],
+                    "tags_all": {},
+                    "volume": []
+                },
+                "before_sensitive": {
+                    "ephemeral_storage": [],
+                    "placement_constraints": [],
+                    "proxy_configuration": [],
+                    "runtime_platform": [],
+                    "tags_all": {},
+                    "volume": []
+                },
+                "after_sensitive": {
+                    "ephemeral_storage": [],
+                    "placement_constraints": [],
+                    "proxy_configuration": [],
+                    "runtime_platform": [],
+                    "tags_all": {},
+                    "volume": []
+                },
+                "replace_paths": [
+                    [
+                        "container_definitions"
+                    ]
+                ],
+                "before_identity": {
+                    "account_id": "",
+                    "family": "fixture-web",
+                    "region": "eu-west-2",
+                    "revision": 1
+                },
+                "after_identity": {
+                    "account_id": "",
+                    "family": "fixture-web",
+                    "region": "eu-west-2",
+                    "revision": 1
+                }
+            },
+            "action_reason": "replace_because_cannot_update"
+        },
+        {
+            "address": "aws_iam_role.fn",
+            "mode": "managed",
+            "type": "aws_iam_role",
+            "name": "fn",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "change": {
+                "actions": [
+                    "no-op"
+                ],
+                "before": {
+                    "arn": "arn:aws:iam::123456789012:role/fixture-fn",
+                    "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+                    "create_date": "2026-12-28T10:36:08Z",
+                    "description": "",
+                    "force_detach_policies": false,
+                    "id": "fixture-fn",
+                    "inline_policy": [],
+                    "managed_policy_arns": [],
+                    "max_session_duration": 3600,
+                    "name": "fixture-fn",
+                    "name_prefix": "",
+                    "path": "/",
+                    "permissions_boundary": "",
+                    "tags": null,
+                    "tags_all": {
+                        "CostCentre": "platform",
+                        "Project": "fixture"
+                    },
+                    "unique_id": "AROARZPUZDIKHYENX5NKS"
+                },
+                "after": {
+                    "arn": "arn:aws:iam::123456789012:role/fixture-fn",
+                    "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+                    "create_date": "2026-12-28T10:36:08Z",
+                    "description": "",
+                    "force_detach_policies": false,
+                    "id": "fixture-fn",
+                    "inline_policy": [],
+                    "managed_policy_arns": [],
+                    "max_session_duration": 3600,
+                    "name": "fixture-fn",
+                    "name_prefix": "",
+                    "path": "/",
+                    "permissions_boundary": "",
+                    "tags": null,
+                    "tags_all": {
+                        "CostCentre": "platform",
+                        "Project": "fixture"
+                    },
+                    "unique_id": "AROARZPUZDIKHYENX5NKS"
+                },
+                "after_unknown": {},
+                "before_sensitive": {
+                    "inline_policy": [],
+                    "managed_policy_arns": [],
+                    "tags_all": {}
+                },
+                "after_sensitive": {
+                    "inline_policy": [],
+                    "managed_policy_arns": [],
+                    "tags_all": {}
+                },
+                "before_identity": {
+                    "account_id": "",
+                    "name": "fixture-fn"
+                },
+                "after_identity": {
+                    "account_id": "",
+                    "name": "fixture-fn"
+                }
+            }
+        },
+        {
+            "address": "aws_lambda_function.fn",
+            "mode": "managed",
+            "type": "aws_lambda_function",
+            "name": "fn",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "change": {
+                "actions": [
+                    "update"
+                ],
+                "before": {
+                    "accelerator_config": [],
+                    "architectures": [
+                        "x86_64"
+                    ],
+                    "arn": "arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn",
+                    "capacity_provider_config": [],
+                    "code_sha256": "60630f05bcfa9eb3e9e3c0980f006287688e9958c6d4e849e9f8421cf7eb7bdb",
+                    "code_signing_config_arn": "",
+                    "dead_letter_config": [],
+                    "description": "",
+                    "durable_config": [],
+                    "environment": [],
+                    "ephemeral_storage": [
+                        {
+                            "size": 512
+                        }
+                    ],
+                    "file_system_config": [],
+                    "filename": null,
+                    "function_name": "fixture-fn",
+                    "handler": "",
+                    "id": "fixture-fn",
+                    "image_config": [
+                        {
+                            "command": [],
+                            "entry_point": [],
+                            "working_directory": ""
+                        }
+                    ],
+                    "image_uri": "123456789012.dkr.ecr.eu-west-2.amazonaws.com/fn:1",
+                    "invoke_arn": "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn/invocations",
+                    "kms_key_arn": "",
+                    "last_modified": "2026-12-28T10:36:08.243322000Z",
+                    "layers": null,
+                    "logging_config": [],
+                    "memory_size": 128,
+                    "package_type": "Image",
+                    "publish": false,
+                    "publish_to": null,
+                    "qualified_arn": "arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn:$LATEST",
+                    "qualified_invoke_arn": "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn:$LATEST/invocations",
+                    "region": "eu-west-2",
+                    "replace_security_groups_on_destroy": null,
+                    "replacement_security_group_ids": null,
+                    "reserved_concurrent_executions": -1,
+                    "response_streaming_invoke_arn": "arn:aws:apigateway:eu-west-2:lambda:path/2021-11-15/functions/arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn/response-streaming-invocations",
+                    "role": "arn:aws:iam::123456789012:role/fixture-fn",
+                    "runtime": "",
+                    "s3_bucket": null,
+                    "s3_key": null,
+                    "s3_object_version": null,
+                    "signing_job_arn": "",
+                    "signing_profile_version_arn": "",
+                    "skip_destroy": false,
+                    "snap_start": [],
+                    "source_code_hash": "",
+                    "source_code_size": 0,
+                    "source_kms_key_arn": "",
+                    "tags": null,
+                    "tags_all": {
+                        "CostCentre": "platform",
+                        "Project": "fixture"
+                    },
+                    "tenancy_config": [],
+                    "timeout": 3,
+                    "timeouts": null,
+                    "tracing_config": [
+                        {
+                            "mode": "PassThrough"
+                        }
+                    ],
+                    "use_resource_timeout_for_propagation": null,
+                    "version": "$LATEST",
+                    "vpc_config": []
+                },
+                "after": {
+                    "accelerator_config": [],
+                    "architectures": [
+                        "x86_64"
+                    ],
+                    "arn": "arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn",
+                    "capacity_provider_config": [],
+                    "code_sha256": "60630f05bcfa9eb3e9e3c0980f006287688e9958c6d4e849e9f8421cf7eb7bdb",
+                    "code_signing_config_arn": "",
+                    "dead_letter_config": [],
+                    "description": "",
+                    "durable_config": [],
+                    "environment": [],
+                    "ephemeral_storage": [
+                        {
+                            "size": 512
+                        }
+                    ],
+                    "file_system_config": [],
+                    "filename": null,
+                    "function_name": "fixture-fn",
+                    "handler": "",
+                    "id": "fixture-fn",
+                    "image_config": [],
+                    "image_uri": "123456789012.dkr.ecr.eu-west-2.amazonaws.com/fn:1",
+                    "invoke_arn": "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn/invocations",
+                    "kms_key_arn": "",
+                    "last_modified": "2026-12-28T10:36:08.243322000Z",
+                    "layers": null,
+                    "logging_config": [],
+                    "memory_size": 128,
+                    "package_type": "Image",
+                    "publish": false,
+                    "publish_to": null,
+                    "qualified_arn": "arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn:$LATEST",
+                    "qualified_invoke_arn": "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn:$LATEST/invocations",
+                    "region": "eu-west-2",
+                    "replace_security_groups_on_destroy": null,
+                    "replacement_security_group_ids": null,
+                    "reserved_concurrent_executions": -1,
+                    "response_streaming_invoke_arn": "arn:aws:apigateway:eu-west-2:lambda:path/2021-11-15/functions/arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn/response-streaming-invocations",
+                    "role": "arn:aws:iam::123456789012:role/fixture-fn",
+                    "runtime": "",
+                    "s3_bucket": null,
+                    "s3_key": null,
+                    "s3_object_version": null,
+                    "signing_job_arn": "",
+                    "signing_profile_version_arn": "",
+                    "skip_destroy": false,
+                    "snap_start": [],
+                    "source_code_hash": "",
+                    "source_code_size": 0,
+                    "source_kms_key_arn": "",
+                    "tags": null,
+                    "tags_all": {
+                        "CostCentre": "platform",
+                        "Project": "fixture"
+                    },
+                    "tenancy_config": [],
+                    "timeout": 3,
+                    "timeouts": null,
+                    "tracing_config": [
+                        {
+                            "mode": "PassThrough"
+                        }
+                    ],
+                    "use_resource_timeout_for_propagation": null,
+                    "version": "$LATEST",
+                    "vpc_config": []
+                },
+                "after_unknown": {},
+                "before_sensitive": {
+                    "accelerator_config": [],
+                    "architectures": [
+                        false
+                    ],
+                    "capacity_provider_config": [],
+                    "dead_letter_config": [],
+                    "durable_config": [],
+                    "environment": [],
+                    "ephemeral_storage": [
+                        {}
+                    ],
+                    "file_system_config": [],
+                    "image_config": [
+                        {
+                            "command": [],
+                            "entry_point": []
+                        }
+                    ],
+                    "logging_config": [],
+                    "snap_start": [],
+                    "tags_all": {},
+                    "tenancy_config": [],
+                    "tracing_config": [
+                        {}
+                    ],
+                    "vpc_config": []
+                },
+                "after_sensitive": {
+                    "accelerator_config": [],
+                    "architectures": [
+                        false
+                    ],
+                    "capacity_provider_config": [],
+                    "dead_letter_config": [],
+                    "durable_config": [],
+                    "environment": [],
+                    "ephemeral_storage": [
+                        {}
+                    ],
+                    "file_system_config": [],
+                    "image_config": [],
+                    "logging_config": [],
+                    "snap_start": [],
+                    "tags_all": {},
+                    "tenancy_config": [],
+                    "tracing_config": [
+                        {}
+                    ],
+                    "vpc_config": []
+                },
+                "before_identity": {
+                    "account_id": "",
+                    "function_name": "fixture-fn",
+                    "region": "eu-west-2"
+                },
+                "after_identity": {
+                    "account_id": "",
+                    "function_name": "fixture-fn",
+                    "region": "eu-west-2"
+                }
+            }
+        },
+        {
+            "address": "aws_lambda_function_url.fn",
+            "mode": "managed",
+            "type": "aws_lambda_function_url",
+            "name": "fn",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "change": {
+                "actions": [
+                    "update"
+                ],
+                "before": {
+                    "authorization_type": "AWS_IAM",
+                    "cors": [],
+                    "function_arn": "arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn",
+                    "function_name": "fixture-fn",
+                    "function_url": "https://ea067e90957f49c6893c78999b592cfc.lambda-url.eu-west-2.on.aws",
+                    "id": "fixture-fn",
+                    "invoke_mode": "BUFFERED",
+                    "qualifier": "",
+                    "region": "eu-west-2",
+                    "timeouts": null,
+                    "url_id": "ea067e90957f49c6893c78999b592cfc"
+                },
+                "after": {
+                    "authorization_type": "NONE",
+                    "cors": [],
+                    "function_arn": "arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn",
+                    "function_name": "fixture-fn",
+                    "function_url": "https://ea067e90957f49c6893c78999b592cfc.lambda-url.eu-west-2.on.aws",
+                    "id": "fixture-fn",
+                    "invoke_mode": "BUFFERED",
+                    "qualifier": "",
+                    "region": "eu-west-2",
+                    "timeouts": null,
+                    "url_id": "ea067e90957f49c6893c78999b592cfc"
+                },
+                "after_unknown": {},
+                "before_sensitive": {
+                    "cors": []
+                },
+                "after_sensitive": {
+                    "cors": []
+                }
+            }
+        },
+        {
+            "address": "aws_sns_topic.alerts",
+            "mode": "managed",
+            "type": "aws_sns_topic",
+            "name": "alerts",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "change": {
+                "actions": [
+                    "no-op"
+                ],
+                "before": {
+                    "application_failure_feedback_role_arn": "",
+                    "application_success_feedback_role_arn": "",
+                    "application_success_feedback_sample_rate": 0,
+                    "archive_policy": "",
+                    "arn": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts",
+                    "beginning_archive_time": "",
+                    "content_based_deduplication": false,
+                    "delivery_policy": "",
+                    "display_name": "",
+                    "fifo_throughput_scope": "",
+                    "fifo_topic": false,
+                    "firehose_failure_feedback_role_arn": "",
+                    "firehose_success_feedback_role_arn": "",
+                    "firehose_success_feedback_sample_rate": 0,
+                    "http_failure_feedback_role_arn": "",
+                    "http_success_feedback_role_arn": "",
+                    "http_success_feedback_sample_rate": 0,
+                    "id": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts",
+                    "kms_master_key_id": "",
+                    "lambda_failure_feedback_role_arn": "",
+                    "lambda_success_feedback_role_arn": "",
+                    "lambda_success_feedback_sample_rate": 0,
+                    "maximum_message_size": 0,
+                    "name": "fixture-alerts",
+                    "name_prefix": "",
+                    "owner": "123456789012",
+                    "policy": "{\"Id\":\"__default_policy_ID\",\"Statement\":[{\"Action\":[\"SNS:GetTopicAttributes\",\"SNS:SetTopicAttributes\",\"SNS:AddPermission\",\"SNS:RemovePermission\",\"SNS:DeleteTopic\",\"SNS:Subscribe\",\"SNS:ListSubscriptionsByTopic\",\"SNS:Publish\"],\"Condition\":{\"StringEquals\":{\"AWS:SourceOwner\":\"123456789012\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Resource\":\"arn:aws:sns:eu-west-2:123456789012:fixture-alerts\",\"Sid\":\"__default_statement_ID\"}],\"Version\":\"2008-10-17\"}",
+                    "region": "eu-west-2",
+                    "signature_version": 0,
+                    "sqs_failure_feedback_role_arn": "",
+                    "sqs_success_feedback_role_arn": "",
+                    "sqs_success_feedback_sample_rate": 0,
+                    "tags": null,
+                    "tags_all": {
+                        "CostCentre": "platform",
+                        "Project": "fixture"
+                    },
+                    "tracing_config": ""
+                },
+                "after": {
+                    "application_failure_feedback_role_arn": "",
+                    "application_success_feedback_role_arn": "",
+                    "application_success_feedback_sample_rate": 0,
+                    "archive_policy": "",
+                    "arn": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts",
+                    "beginning_archive_time": "",
+                    "content_based_deduplication": false,
+                    "delivery_policy": "",
+                    "display_name": "",
+                    "fifo_throughput_scope": "",
+                    "fifo_topic": false,
+                    "firehose_failure_feedback_role_arn": "",
+                    "firehose_success_feedback_role_arn": "",
+                    "firehose_success_feedback_sample_rate": 0,
+                    "http_failure_feedback_role_arn": "",
+                    "http_success_feedback_role_arn": "",
+                    "http_success_feedback_sample_rate": 0,
+                    "id": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts",
+                    "kms_master_key_id": "",
+                    "lambda_failure_feedback_role_arn": "",
+                    "lambda_success_feedback_role_arn": "",
+                    "lambda_success_feedback_sample_rate": 0,
+                    "maximum_message_size": 0,
+                    "name": "fixture-alerts",
+                    "name_prefix": "",
+                    "owner": "123456789012",
+                    "policy": "{\"Id\":\"__default_policy_ID\",\"Statement\":[{\"Action\":[\"SNS:GetTopicAttributes\",\"SNS:SetTopicAttributes\",\"SNS:AddPermission\",\"SNS:RemovePermission\",\"SNS:DeleteTopic\",\"SNS:Subscribe\",\"SNS:ListSubscriptionsByTopic\",\"SNS:Publish\"],\"Condition\":{\"StringEquals\":{\"AWS:SourceOwner\":\"123456789012\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Resource\":\"arn:aws:sns:eu-west-2:123456789012:fixture-alerts\",\"Sid\":\"__default_statement_ID\"}],\"Version\":\"2008-10-17\"}",
+                    "region": "eu-west-2",
+                    "signature_version": 0,
+                    "sqs_failure_feedback_role_arn": "",
+                    "sqs_success_feedback_role_arn": "",
+                    "sqs_success_feedback_sample_rate": 0,
+                    "tags": null,
+                    "tags_all": {
+                        "CostCentre": "platform",
+                        "Project": "fixture"
+                    },
+                    "tracing_config": ""
+                },
+                "after_unknown": {},
+                "before_sensitive": {
+                    "tags_all": {}
+                },
+                "after_sensitive": {
+                    "tags_all": {}
+                },
+                "before_identity": {
+                    "arn": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts"
+                },
+                "after_identity": {
+                    "arn": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts"
+                }
+            }
+        },
+        {
+            "address": "aws_sns_topic_subscription.alerts",
+            "mode": "managed",
+            "type": "aws_sns_topic_subscription",
+            "name": "alerts",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "change": {
+                "actions": [
+                    "delete"
+                ],
+                "before": {
+                    "arn": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts:0a03dcf0-5d1c-4e73-884e-1eeb1911778f",
+                    "confirmation_timeout_in_minutes": 1,
+                    "confirmation_was_authenticated": true,
+                    "delivery_policy": "",
+                    "endpoint": "arn:aws:sqs:eu-west-2:123456789012:fixture-alerts",
+                    "endpoint_auto_confirms": false,
+                    "filter_policy": "",
+                    "filter_policy_scope": "",
+                    "id": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts:0a03dcf0-5d1c-4e73-884e-1eeb1911778f",
+                    "owner_id": "123456789012",
+                    "pending_confirmation": false,
+                    "protocol": "sqs",
+                    "raw_message_delivery": false,
+                    "redrive_policy": "",
+                    "region": "eu-west-2",
+                    "replay_policy": "",
+                    "subscription_role_arn": "",
+                    "topic_arn": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts"
+                },
+                "after": null,
+                "after_unknown": {},
+                "before_sensitive": {},
+                "after_sensitive": false,
+                "before_identity": {
+                    "arn": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts:0a03dcf0-5d1c-4e73-884e-1eeb1911778f"
+                }
+            },
+            "action_reason": "delete_because_no_resource_config"
+        },
+        {
+            "address": "aws_sqs_queue.alerts",
+            "mode": "managed",
+            "type": "aws_sqs_queue",
+            "name": "alerts",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "change": {
+                "actions": [
+                    "no-op"
+                ],
+                "before": {
+                    "arn": "arn:aws:sqs:eu-west-2:123456789012:fixture-alerts",
+                    "content_based_deduplication": false,
+                    "deduplication_scope": "",
+                    "delay_seconds": 0,
+                    "fifo_queue": false,
+                    "fifo_throughput_limit": "",
+                    "id": "http://localhost:5000/123456789012/fixture-alerts",
+                    "kms_data_key_reuse_period_seconds": 300,
+                    "kms_master_key_id": "",
+                    "max_message_size": 262144,
+                    "message_retention_seconds": 345600,
+                    "name": "fixture-alerts",
+                    "name_prefix": "",
+                    "policy": "",
+                    "receive_wait_time_seconds": 0,
+                    "redrive_allow_policy": "",
+                    "redrive_policy": "",
+                    "region": "eu-west-2",
+                    "sqs_managed_sse_enabled": true,
+                    "tags": null,
+                    "tags_all": {
+                        "CostCentre": "platform",
+                        "Project": "fixture"
+                    },
+                    "timeouts": null,
+                    "url": "http://localhost:5000/123456789012/fixture-alerts",
+                    "visibility_timeout_seconds": 30
+                },
+                "after": {
+                    "arn": "arn:aws:sqs:eu-west-2:123456789012:fixture-alerts",
+                    "content_based_deduplication": false,
+                    "deduplication_scope": "",
+                    "delay_seconds": 0,
+                    "fifo_queue": false,
+                    "fifo_throughput_limit": "",
+                    "id": "http://localhost:5000/123456789012/fixture-alerts",
+                    "kms_data_key_reuse_period_seconds": 300,
+                    "kms_master_key_id": "",
+                    "max_message_size": 262144,
+                    "message_retention_seconds": 345600,
+                    "name": "fixture-alerts",
+                    "name_prefix": "",
+                    "policy": "",
+                    "receive_wait_time_seconds": 0,
+                    "redrive_allow_policy": "",
+                    "redrive_policy": "",
+                    "region": "eu-west-2",
+                    "sqs_managed_sse_enabled": true,
+                    "tags": null,
+                    "tags_all": {
+                        "CostCentre": "platform",
+                        "Project": "fixture"
+                    },
+                    "timeouts": null,
+                    "url": "http://localhost:5000/123456789012/fixture-alerts",
+                    "visibility_timeout_seconds": 30
+                },
+                "after_unknown": {},
+                "before_sensitive": {
+                    "tags_all": {}
+                },
+                "after_sensitive": {
+                    "tags_all": {}
+                },
+                "before_identity": {
+                    "url": "http://localhost:5000/123456789012/fixture-alerts"
+                },
+                "after_identity": {
+                    "url": "http://localhost:5000/123456789012/fixture-alerts"
+                }
+            }
+        }
+    ],
+    "prior_state": {
+        "format_version": "1.0",
+        "terraform_version": "1.13.3",
+        "values": {
+            "root_module": {
+                "resources": [
+                    {
+                        "address": "data.aws_iam_policy_document.trust",
+                        "mode": "data",
+                        "type": "aws_iam_policy_document",
+                        "name": "trust",
+                        "provider_name": "registry.terraform.io/hashicorp/aws",
+                        "schema_version": 0,
+                        "values": {
+                            "id": "2690255455",
+                            "json": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"sts:AssumeRole\",\n      \"Principal\": {\n        \"Service\": \"lambda.amazonaws.com\"\n      }\n    }\n  ]\n}",
+                            "minified_json": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"sts:AssumeRole\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}]}",
+                            "override_json": null,
+                            "override_policy_documents": null,
+                            "policy_id": null,
+                            "source_json": null,
+                            "source_policy_documents": null,
+                            "statement": [
+                                {
+                                    "actions": [
+                                        "sts:AssumeRole"
+                                    ],
+                                    "condition": [],
+                                    "effect": "Allow",
+                                    "not_actions": [],
+                                    "not_principals": [],
+                                    "not_resources": [],
+                                    "principals": [
+                                        {
+                                            "identifiers": [
+                                                "lambda.amazonaws.com"
+                                            ],
+                                            "type": "Service"
+                                        }
+                                    ],
+                                    "resources": [],
+                                    "sid": ""
+                                }
+                            ],
+                            "version": "2012-10-17"
+                        },
+                        "sensitive_values": {
+                            "statement": [
+                                {
+                                    "actions": [
+                                        false
+                                    ],
+                                    "condition": [],
+                                    "not_actions": [],
+                                    "not_principals": [],
+                                    "not_resources": [],
+                                    "principals": [
+                                        {
+                                            "identifiers": [
+                                                false
+                                            ]
+                                        }
+                                    ],
+                                    "resources": []
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "address": "aws_apigatewayv2_api.api",
+                        "mode": "managed",
+                        "type": "aws_apigatewayv2_api",
+                        "name": "api",
+                        "provider_name": "registry.terraform.io/hashicorp/aws",
+                        "schema_version": 0,
+                        "values": {
+                            "api_endpoint": "https://apmqpbll.execute-api.eu-west-2.amazonaws.com",
+                            "api_key_selection_expression": "$request.header.x-api-key",
+                            "arn": "arn:aws:apigateway:eu-west-2::/apis/apmqpbll",
+                            "body": null,
+                            "cors_configuration": [],
+                            "credentials_arn": null,
+                            "description": "",
+                            "disable_execute_api_endpoint": false,
+                            "execution_arn": "arn:aws:execute-api:eu-west-2::apmqpbll",
+                            "fail_on_warnings": null,
+                            "id": "apmqpbll",
+                            "ip_address_type": "",
+                            "name": "fixture-api",
+                            "protocol_type": "HTTP",
+                            "region": "eu-west-2",
+                            "route_key": null,
+                            "route_selection_expression": "$request.method $request.path",
+                            "tags": null,
+                            "tags_all": {
+                                "CostCentre": "platform",
+                                "Project": "fixture"
+                            },
+                            "target": null,
+                            "version": ""
+                        },
+                        "sensitive_values": {
+                            "cors_configuration": [],
+                            "tags_all": {}
+                        },
+                        "identity_schema_version": 0,
+                        "identity": {
+                            "account_id": "",
+                            "id": "apmqpbll",
+                            "region": "eu-west-2"
+                        }
+                    },
+                    {
+                        "address": "aws_apigatewayv2_route.admin",
+                        "mode": "managed",
+                        "type": "aws_apigatewayv2_route",
+                        "name": "admin",
+                        "provider_name": "registry.terraform.io/hashicorp/aws",
+                        "schema_version": 0,
+                        "values": {
+                            "api_id": "apmqpbll",
+                            "api_key_required": false,
+                            "authorization_scopes": null,
+                            "authorization_type": "AWS_IAM",
+                            "authorizer_id": "",
+                            "id": "owkyfcov",
+                            "model_selection_expression": "",
+                            "operation_name": "",
+                            "region": "eu-west-2",
+                            "request_models": null,
+                            "request_parameter": [],
+                            "route_key": "GET /admin",
+                            "route_response_selection_expression": "",
+                            "target": ""
+                        },
+                        "sensitive_values": {
+                            "request_parameter": []
+                        },
+                        "depends_on": [
+                            "aws_apigatewayv2_api.api"
+                        ],
+                        "identity_schema_version": 0,
+                        "identity": {
+                            "account_id": "",
+                            "api_id": "apmqpbll",
+                            "id": "owkyfcov",
+                            "region": "eu-west-2"
+                        }
+                    },
+                    {
+                        "address": "aws_cloudwatch_metric_alarm.errors",
+                        "mode": "managed",
+                        "type": "aws_cloudwatch_metric_alarm",
+                        "name": "errors",
+                        "provider_name": "registry.terraform.io/hashicorp/aws",
+                        "schema_version": 1,
+                        "values": {
+                            "actions_enabled": true,
+                            "alarm_actions": null,
+                            "alarm_description": "",
+                            "alarm_name": "fixture-errors",
+                            "arn": "arn:aws:cloudwatch:eu-west-2:123456789012:alarm:fixture-errors",
+                            "comparison_operator": "GreaterThanOrEqualToThreshold",
+                            "datapoints_to_alarm": 0,
+                            "dimensions": null,
+                            "evaluate_low_sample_count_percentiles": "",
+                            "evaluation_criteria": [],
+                            "evaluation_interval": 0,
+                            "evaluation_periods": 1,
+                            "evaluation_window": [],
+                            "extended_statistic": "",
+                            "id": "fixture-errors",
+                            "insufficient_data_actions": null,
+                            "metric_name": "Errors",
+                            "metric_query": [],
+                            "namespace": "AWS/Lambda",
+                            "ok_actions": null,
+                            "period": 60,
+                            "region": "eu-west-2",
+                            "statistic": "Sum",
+                            "tags": null,
+                            "tags_all": {
+                                "CostCentre": "platform",
+                                "Project": "fixture"
+                            },
+                            "threshold": 1,
+                            "threshold_metric_id": "",
+                            "treat_missing_data": "missing",
+                            "unit": "",
+                            "warm_up_configuration": []
+                        },
+                        "sensitive_values": {
+                            "evaluation_criteria": [],
+                            "evaluation_window": [],
+                            "metric_query": [],
+                            "tags_all": {},
+                            "warm_up_configuration": []
+                        },
+                        "identity_schema_version": 0,
+                        "identity": {
+                            "account_id": "",
+                            "alarm_name": "fixture-errors",
+                            "region": "eu-west-2"
+                        }
+                    },
+                    {
+                        "address": "aws_cloudwatch_metric_alarm.slow",
+                        "mode": "managed",
+                        "type": "aws_cloudwatch_metric_alarm",
+                        "name": "slow",
+                        "provider_name": "registry.terraform.io/hashicorp/aws",
+                        "schema_version": 1,
+                        "values": {
+                            "actions_enabled": true,
+                            "alarm_actions": null,
+                            "alarm_description": "",
+                            "alarm_name": "fixture-slow",
+                            "arn": "arn:aws:cloudwatch:eu-west-2:123456789012:alarm:fixture-slow",
+                            "comparison_operator": "GreaterThanOrEqualToThreshold",
+                            "datapoints_to_alarm": 0,
+                            "dimensions": null,
+                            "evaluate_low_sample_count_percentiles": "",
+                            "evaluation_criteria": [],
+                            "evaluation_interval": 0,
+                            "evaluation_periods": 1,
+                            "evaluation_window": [],
+                            "extended_statistic": "",
+                            "id": "fixture-slow",
+                            "insufficient_data_actions": null,
+                            "metric_name": "Duration",
+                            "metric_query": [],
+                            "namespace": "AWS/Lambda",
+                            "ok_actions": null,
+                            "period": 60,
+                            "region": "eu-west-2",
+                            "statistic": "Average",
+                            "tags": null,
+                            "tags_all": {
+                                "CostCentre": "platform",
+                                "Project": "fixture"
+                            },
+                            "threshold": 1000,
+                            "threshold_metric_id": "",
+                            "treat_missing_data": "missing",
+                            "unit": "",
+                            "warm_up_configuration": []
+                        },
+                        "sensitive_values": {
+                            "evaluation_criteria": [],
+                            "evaluation_window": [],
+                            "metric_query": [],
+                            "tags_all": {},
+                            "warm_up_configuration": []
+                        },
+                        "identity_schema_version": 0,
+                        "identity": {
+                            "account_id": "",
+                            "alarm_name": "fixture-slow",
+                            "region": "eu-west-2"
+                        }
+                    },
+                    {
+                        "address": "aws_ecs_task_definition.web",
+                        "mode": "managed",
+                        "type": "aws_ecs_task_definition",
+                        "name": "web",
+                        "provider_name": "registry.terraform.io/hashicorp/aws",
+                        "schema_version": 1,
+                        "values": {
+                            "arn": "arn:aws:ecs:eu-west-2:123456789012:task-definition/fixture-web:1",
+                            "arn_without_revision": "arn:aws:ecs:eu-west-2:123456789012:task-definition/fixture-web",
+                            "container_definitions": "[{\"environment\":[],\"essential\":true,\"image\":\"web:1\",\"memory\":128,\"mountPoints\":[],\"name\":\"web\",\"portMappings\":[],\"volumesFrom\":[]}]",
+                            "cpu": "",
+                            "enable_fault_injection": false,
+                            "ephemeral_storage": [],
+                            "execution_role_arn": "",
+                            "family": "fixture-web",
+                            "id": "fixture-web",
+                            "ipc_mode": "",
+                            "memory": "",
+                            "network_mode": "bridge",
+                            "pid_mode": "",
+                            "placement_constraints": [],
+                            "proxy_configuration": [],
+                            "region": "eu-west-2",
+                            "requires_compatibilities": null,
+                            "revision": 1,
+                            "runtime_platform": [],
+                            "skip_destroy": false,
+                            "tags": null,
+                            "tags_all": {
+                                "CostCentre": "platform",
+                                "Project": "fixture"
+                            },
+                            "task_role_arn": "",
+                            "track_latest": false,
+                            "volume": []
+                        },
+                        "sensitive_values": {
+                            "ephemeral_storage": [],
+                            "placement_constraints": [],
+                            "proxy_configuration": [],
+                            "runtime_platform": [],
+                            "tags_all": {},
+                            "volume": []
+                        },
+                        "identity_schema_version": 0,
+                        "identity": {
+                            "account_id": "",
+                            "family": "fixture-web",
+                            "region": "eu-west-2",
+                            "revision": 1
+                        }
+                    },
+                    {
+                        "address": "aws_iam_role.fn",
+                        "mode": "managed",
+                        "type": "aws_iam_role",
+                        "name": "fn",
+                        "provider_name": "registry.terraform.io/hashicorp/aws",
+                        "schema_version": 0,
+                        "values": {
+                            "arn": "arn:aws:iam::123456789012:role/fixture-fn",
+                            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+                            "create_date": "2026-12-28T10:36:08Z",
+                            "description": "",
+                            "force_detach_policies": false,
+                            "id": "fixture-fn",
+                            "inline_policy": [],
+                            "managed_policy_arns": [],
+                            "max_session_duration": 3600,
+                            "name": "fixture-fn",
+                            "name_prefix": "",
+                            "path": "/",
+                            "permissions_boundary": "",
+                            "tags": null,
+                            "tags_all": {
+                                "CostCentre": "platform",
+                                "Project": "fixture"
+                            },
+                            "unique_id": "AROARZPUZDIKHYENX5NKS"
+                        },
+                        "sensitive_values": {
+                            "inline_policy": [],
+                            "managed_policy_arns": [],
+                            "tags_all": {}
+                        },
+                        "depends_on": [
+                            "data.aws_iam_policy_document.trust"
+                        ],
+                        "identity_schema_version": 0,
+                        "identity": {
+                            "account_id": "",
+                            "name": "fixture-fn"
+                        }
+                    },
+                    {
+                        "address": "aws_lambda_function.fn",
+                        "mode": "managed",
+                        "type": "aws_lambda_function",
+                        "name": "fn",
+                        "provider_name": "registry.terraform.io/hashicorp/aws",
+                        "schema_version": 0,
+                        "values": {
+                            "accelerator_config": [],
+                            "architectures": [
+                                "x86_64"
+                            ],
+                            "arn": "arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn",
+                            "capacity_provider_config": [],
+                            "code_sha256": "60630f05bcfa9eb3e9e3c0980f006287688e9958c6d4e849e9f8421cf7eb7bdb",
+                            "code_signing_config_arn": "",
+                            "dead_letter_config": [],
+                            "description": "",
+                            "durable_config": [],
+                            "environment": [],
+                            "ephemeral_storage": [
+                                {
+                                    "size": 512
+                                }
+                            ],
+                            "file_system_config": [],
+                            "filename": null,
+                            "function_name": "fixture-fn",
+                            "handler": "",
+                            "id": "fixture-fn",
+                            "image_config": [
+                                {
+                                    "command": [],
+                                    "entry_point": [],
+                                    "working_directory": ""
+                                }
+                            ],
+                            "image_uri": "123456789012.dkr.ecr.eu-west-2.amazonaws.com/fn:1",
+                            "invoke_arn": "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn/invocations",
+                            "kms_key_arn": "",
+                            "last_modified": "2026-12-28T10:36:08.243322000Z",
+                            "layers": null,
+                            "logging_config": [],
+                            "memory_size": 128,
+                            "package_type": "Image",
+                            "publish": false,
+                            "publish_to": null,
+                            "qualified_arn": "arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn:$LATEST",
+                            "qualified_invoke_arn": "arn:aws:apigateway:eu-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn:$LATEST/invocations",
+                            "region": "eu-west-2",
+                            "replace_security_groups_on_destroy": null,
+                            "replacement_security_group_ids": null,
+                            "reserved_concurrent_executions": -1,
+                            "response_streaming_invoke_arn": "arn:aws:apigateway:eu-west-2:lambda:path/2021-11-15/functions/arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn/response-streaming-invocations",
+                            "role": "arn:aws:iam::123456789012:role/fixture-fn",
+                            "runtime": "",
+                            "s3_bucket": null,
+                            "s3_key": null,
+                            "s3_object_version": null,
+                            "signing_job_arn": "",
+                            "signing_profile_version_arn": "",
+                            "skip_destroy": false,
+                            "snap_start": [],
+                            "source_code_hash": "",
+                            "source_code_size": 0,
+                            "source_kms_key_arn": "",
+                            "tags": null,
+                            "tags_all": {
+                                "CostCentre": "platform",
+                                "Project": "fixture"
+                            },
+                            "tenancy_config": [],
+                            "timeout": 3,
+                            "timeouts": null,
+                            "tracing_config": [
+                                {
+                                    "mode": "PassThrough"
+                                }
+                            ],
+                            "use_resource_timeout_for_propagation": null,
+                            "version": "$LATEST",
+                            "vpc_config": []
+                        },
+                        "sensitive_values": {
+                            "accelerator_config": [],
+                            "architectures": [
+                                false
+                            ],
+                            "capacity_provider_config": [],
+                            "dead_letter_config": [],
+                            "durable_config": [],
+                            "environment": [],
+                            "ephemeral_storage": [
+                                {}
+                            ],
+                            "file_system_config": [],
+                            "image_config": [
+                                {
+                                    "command": [],
+                                    "entry_point": []
+                                }
+                            ],
+                            "logging_config": [],
+                            "snap_start": [],
+                            "tags_all": {},
+                            "tenancy_config": [],
+                            "tracing_config": [
+                                {}
+                            ],
+                            "vpc_config": []
+                        },
+                        "depends_on": [
+                            "aws_iam_role.fn",
+                            "data.aws_iam_policy_document.trust"
+                        ],
+                        "identity_schema_version": 0,
+                        "identity": {
+                            "account_id": "",
+                            "function_name": "fixture-fn",
+                            "region": "eu-west-2"
+                        }
+                    },
+                    {
+                        "address": "aws_lambda_function_url.fn",
+                        "mode": "managed",
+                        "type": "aws_lambda_function_url",
+                        "name": "fn",
+                        "provider_name": "registry.terraform.io/hashicorp/aws",
+                        "schema_version": 0,
+                        "values": {
+                            "authorization_type": "AWS_IAM",
+                            "cors": [],
+                            "function_arn": "arn:aws:lambda:eu-west-2:123456789012:function:fixture-fn",
+                            "function_name": "fixture-fn",
+                            "function_url": "https://ea067e90957f49c6893c78999b592cfc.lambda-url.eu-west-2.on.aws",
+                            "id": "fixture-fn",
+                            "invoke_mode": "BUFFERED",
+                            "qualifier": "",
+                            "region": "eu-west-2",
+                            "timeouts": null,
+                            "url_id": "ea067e90957f49c6893c78999b592cfc"
+                        },
+                        "sensitive_values": {
+                            "cors": []
+                        },
+                        "depends_on": [
+                            "aws_iam_role.fn",
+                            "aws_lambda_function.fn",
+                            "data.aws_iam_policy_document.trust"
+                        ]
+                    },
+                    {
+                        "address": "aws_sns_topic.alerts",
+                        "mode": "managed",
+                        "type": "aws_sns_topic",
+                        "name": "alerts",
+                        "provider_name": "registry.terraform.io/hashicorp/aws",
+                        "schema_version": 0,
+                        "values": {
+                            "application_failure_feedback_role_arn": "",
+                            "application_success_feedback_role_arn": "",
+                            "application_success_feedback_sample_rate": 0,
+                            "archive_policy": "",
+                            "arn": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts",
+                            "beginning_archive_time": "",
+                            "content_based_deduplication": false,
+                            "delivery_policy": "",
+                            "display_name": "",
+                            "fifo_throughput_scope": "",
+                            "fifo_topic": false,
+                            "firehose_failure_feedback_role_arn": "",
+                            "firehose_success_feedback_role_arn": "",
+                            "firehose_success_feedback_sample_rate": 0,
+                            "http_failure_feedback_role_arn": "",
+                            "http_success_feedback_role_arn": "",
+                            "http_success_feedback_sample_rate": 0,
+                            "id": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts",
+                            "kms_master_key_id": "",
+                            "lambda_failure_feedback_role_arn": "",
+                            "lambda_success_feedback_role_arn": "",
+                            "lambda_success_feedback_sample_rate": 0,
+                            "maximum_message_size": 0,
+                            "name": "fixture-alerts",
+                            "name_prefix": "",
+                            "owner": "123456789012",
+                            "policy": "{\"Id\":\"__default_policy_ID\",\"Statement\":[{\"Action\":[\"SNS:GetTopicAttributes\",\"SNS:SetTopicAttributes\",\"SNS:AddPermission\",\"SNS:RemovePermission\",\"SNS:DeleteTopic\",\"SNS:Subscribe\",\"SNS:ListSubscriptionsByTopic\",\"SNS:Publish\"],\"Condition\":{\"StringEquals\":{\"AWS:SourceOwner\":\"123456789012\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Resource\":\"arn:aws:sns:eu-west-2:123456789012:fixture-alerts\",\"Sid\":\"__default_statement_ID\"}],\"Version\":\"2008-10-17\"}",
+                            "region": "eu-west-2",
+                            "signature_version": 0,
+                            "sqs_failure_feedback_role_arn": "",
+                            "sqs_success_feedback_role_arn": "",
+                            "sqs_success_feedback_sample_rate": 0,
+                            "tags": null,
+                            "tags_all": {
+                                "CostCentre": "platform",
+                                "Project": "fixture"
+                            },
+                            "tracing_config": ""
+                        },
+                        "sensitive_values": {
+                            "tags_all": {}
+                        },
+                        "identity_schema_version": 0,
+                        "identity": {
+                            "arn": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts"
+                        }
+                    },
+                    {
+                        "address": "aws_sns_topic_subscription.alerts",
+                        "mode": "managed",
+                        "type": "aws_sns_topic_subscription",
+                        "name": "alerts",
+                        "provider_name": "registry.terraform.io/hashicorp/aws",
+                        "schema_version": 0,
+                        "values": {
+                            "arn": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts:0a03dcf0-5d1c-4e73-884e-1eeb1911778f",
+                            "confirmation_timeout_in_minutes": 1,
+                            "confirmation_was_authenticated": true,
+                            "delivery_policy": "",
+                            "endpoint": "arn:aws:sqs:eu-west-2:123456789012:fixture-alerts",
+                            "endpoint_auto_confirms": false,
+                            "filter_policy": "",
+                            "filter_policy_scope": "",
+                            "id": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts:0a03dcf0-5d1c-4e73-884e-1eeb1911778f",
+                            "owner_id": "123456789012",
+                            "pending_confirmation": false,
+                            "protocol": "sqs",
+                            "raw_message_delivery": false,
+                            "redrive_policy": "",
+                            "region": "eu-west-2",
+                            "replay_policy": "",
+                            "subscription_role_arn": "",
+                            "topic_arn": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts"
+                        },
+                        "sensitive_values": {},
+                        "depends_on": [
+                            "aws_sns_topic.alerts",
+                            "aws_sqs_queue.alerts"
+                        ],
+                        "identity_schema_version": 0,
+                        "identity": {
+                            "arn": "arn:aws:sns:eu-west-2:123456789012:fixture-alerts:0a03dcf0-5d1c-4e73-884e-1eeb1911778f"
+                        }
+                    },
+                    {
+                        "address": "aws_sqs_queue.alerts",
+                        "mode": "managed",
+                        "type": "aws_sqs_queue",
+                        "name": "alerts",
+                        "provider_name": "registry.terraform.io/hashicorp/aws",
+                        "schema_version": 0,
+                        "values": {
+                            "arn": "arn:aws:sqs:eu-west-2:123456789012:fixture-alerts",
+                            "content_based_deduplication": false,
+                            "deduplication_scope": "",
+                            "delay_seconds": 0,
+                            "fifo_queue": false,
+                            "fifo_throughput_limit": "",
+                            "id": "http://localhost:5000/123456789012/fixture-alerts",
+                            "kms_data_key_reuse_period_seconds": 300,
+                            "kms_master_key_id": "",
+                            "max_message_size": 262144,
+                            "message_retention_seconds": 345600,
+                            "name": "fixture-alerts",
+                            "name_prefix": "",
+                            "policy": "",
+                            "receive_wait_time_seconds": 0,
+                            "redrive_allow_policy": "",
+                            "redrive_policy": "",
+                            "region": "eu-west-2",
+                            "sqs_managed_sse_enabled": true,
+                            "tags": null,
+                            "tags_all": {
+                                "CostCentre": "platform",
+                                "Project": "fixture"
+                            },
+                            "timeouts": null,
+                            "url": "http://localhost:5000/123456789012/fixture-alerts",
+                            "visibility_timeout_seconds": 30
+                        },
+                        "sensitive_values": {
+                            "tags_all": {}
+                        },
+                        "identity_schema_version": 1,
+                        "identity": {
+                            "url": "http://localhost:5000/123456789012/fixture-alerts"
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "configuration": {
+        "provider_config": {
+            "aws": {
+                "name": "aws",
+                "full_name": "registry.terraform.io/hashicorp/aws",
+                "version_constraint": "~> 6.0",
+                "expressions": {
+                    "access_key": {
+                        "constant_value": "testing"
+                    },
+                    "default_tags": [
+                        {
+                            "tags": {
+                                "references": [
+                                    "var.cost_centre"
+                                ]
+                            }
+                        }
+                    ],
+                    "region": {
+                        "constant_value": "eu-west-2"
+                    },
+                    "s3_use_path_style": {
+                        "constant_value": true
+                    },
+                    "secret_key": {
+                        "constant_value": "testing"
+                    },
+                    "skip_credentials_validation": {
+                        "constant_value": true
+                    },
+                    "skip_metadata_api_check": {
+                        "constant_value": true
+                    },
+                    "skip_requesting_account_id": {
+                        "constant_value": true
+                    }
+                }
+            }
+        },
+        "root_module": {
+            "resources": [
+                {
+                    "address": "aws_apigatewayv2_api.api",
+                    "mode": "managed",
+                    "type": "aws_apigatewayv2_api",
+                    "name": "api",
+                    "provider_config_key": "aws",
+                    "expressions": {
+                        "name": {
+                            "constant_value": "fixture-api"
+                        },
+                        "protocol_type": {
+                            "constant_value": "HTTP"
+                        }
+                    },
+                    "schema_version": 0
+                },
+                {
+                    "address": "aws_apigatewayv2_route.admin",
+                    "mode": "managed",
+                    "type": "aws_apigatewayv2_route",
+                    "name": "admin",
+                    "provider_config_key": "aws",
+                    "expressions": {
+                        "api_id": {
+                            "references": [
+                                "aws_apigatewayv2_api.api.id",
+                                "aws_apigatewayv2_api.api"
+                            ]
+                        },
+                        "authorization_type": {
+                            "constant_value": "NONE"
+                        },
+                        "route_key": {
+                            "constant_value": "GET /admin"
+                        }
+                    },
+                    "schema_version": 0
+                },
+                {
+                    "address": "aws_apigatewayv2_route.health",
+                    "mode": "managed",
+                    "type": "aws_apigatewayv2_route",
+                    "name": "health",
+                    "provider_config_key": "aws",
+                    "expressions": {
+                        "api_id": {
+                            "references": [
+                                "aws_apigatewayv2_api.api.id",
+                                "aws_apigatewayv2_api.api"
+                            ]
+                        },
+                        "route_key": {
+                            "constant_value": "GET /health"
+                        }
+                    },
+                    "schema_version": 0
+                },
+                {
+                    "address": "aws_cloudwatch_metric_alarm.errors",
+                    "mode": "managed",
+                    "type": "aws_cloudwatch_metric_alarm",
+                    "name": "errors",
+                    "provider_config_key": "aws",
+                    "expressions": {
+                        "actions_enabled": {
+                            "constant_value": false
+                        },
+                        "alarm_name": {
+                            "constant_value": "fixture-errors"
+                        },
+                        "comparison_operator": {
+                            "constant_value": "GreaterThanOrEqualToThreshold"
+                        },
+                        "evaluation_periods": {
+                            "constant_value": 1
+                        },
+                        "metric_name": {
+                            "constant_value": "Errors"
+                        },
+                        "namespace": {
+                            "constant_value": "AWS/Lambda"
+                        },
+                        "period": {
+                            "constant_value": 60
+                        },
+                        "statistic": {
+                            "constant_value": "Sum"
+                        },
+                        "threshold": {
+                            "constant_value": 1
+                        }
+                    },
+                    "schema_version": 1
+                },
+                {
+                    "address": "aws_ecs_task_definition.web",
+                    "mode": "managed",
+                    "type": "aws_ecs_task_definition",
+                    "name": "web",
+                    "provider_config_key": "aws",
+                    "expressions": {
+                        "container_definitions": {},
+                        "family": {
+                            "constant_value": "fixture-web"
+                        }
+                    },
+                    "schema_version": 1
+                },
+                {
+                    "address": "aws_iam_role.fn",
+                    "mode": "managed",
+                    "type": "aws_iam_role",
+                    "name": "fn",
+                    "provider_config_key": "aws",
+                    "expressions": {
+                        "assume_role_policy": {
+                            "references": [
+                                "data.aws_iam_policy_document.trust.json",
+                                "data.aws_iam_policy_document.trust"
+                            ]
+                        },
+                        "name": {
+                            "constant_value": "fixture-fn"
+                        }
+                    },
+                    "schema_version": 0
+                },
+                {
+                    "address": "aws_lambda_function.fn",
+                    "mode": "managed",
+                    "type": "aws_lambda_function",
+                    "name": "fn",
+                    "provider_config_key": "aws",
+                    "expressions": {
+                        "function_name": {
+                            "constant_value": "fixture-fn"
+                        },
+                        "image_uri": {
+                            "constant_value": "123456789012.dkr.ecr.eu-west-2.amazonaws.com/fn:1"
+                        },
+                        "package_type": {
+                            "constant_value": "Image"
+                        },
+                        "role": {
+                            "references": [
+                                "aws_iam_role.fn.arn",
+                                "aws_iam_role.fn"
+                            ]
+                        }
+                    },
+                    "schema_version": 0
+                },
+                {
+                    "address": "aws_lambda_function_url.fn",
+                    "mode": "managed",
+                    "type": "aws_lambda_function_url",
+                    "name": "fn",
+                    "provider_config_key": "aws",
+                    "expressions": {
+                        "authorization_type": {
+                            "constant_value": "NONE"
+                        },
+                        "function_name": {
+                            "references": [
+                                "aws_lambda_function.fn.function_name",
+                                "aws_lambda_function.fn"
+                            ]
+                        }
+                    },
+                    "schema_version": 0
+                },
+                {
+                    "address": "aws_sns_topic.alerts",
+                    "mode": "managed",
+                    "type": "aws_sns_topic",
+                    "name": "alerts",
+                    "provider_config_key": "aws",
+                    "expressions": {
+                        "name": {
+                            "constant_value": "fixture-alerts"
+                        }
+                    },
+                    "schema_version": 0
+                },
+                {
+                    "address": "aws_sqs_queue.alerts",
+                    "mode": "managed",
+                    "type": "aws_sqs_queue",
+                    "name": "alerts",
+                    "provider_config_key": "aws",
+                    "expressions": {
+                        "name": {
+                            "constant_value": "fixture-alerts"
+                        }
+                    },
+                    "schema_version": 0
+                },
+                {
+                    "address": "data.aws_iam_policy_document.trust",
+                    "mode": "data",
+                    "type": "aws_iam_policy_document",
+                    "name": "trust",
+                    "provider_config_key": "aws",
+                    "expressions": {
+                        "statement": [
+                            {
+                                "actions": {
+                                    "constant_value": [
+                                        "sts:AssumeRole"
+                                    ]
+                                },
+                                "principals": [
+                                    {
+                                        "identifiers": {
+                                            "constant_value": [
+                                                "lambda.amazonaws.com"
+                                            ]
+                                        },
+                                        "type": {
+                                            "constant_value": "Service"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "schema_version": 0
+                }
+            ],
+            "variables": {
+                "cost_centre": {
+                    "default": "platform"
+                }
+            }
+        }
+    },
+    "relevant_attributes": [
+        {
+            "resource": "aws_apigatewayv2_api.api",
+            "attribute": [
+                "id"
+            ]
+        },
+        {
+            "resource": "aws_iam_role.fn",
+            "attribute": [
+                "arn"
+            ]
+        },
+        {
+            "resource": "aws_lambda_function.fn",
+            "attribute": [
+                "function_name"
+            ]
+        }
+    ],
+    "timestamp": "2026-12-28T10:36:35Z",
+    "applyable": true,
+    "complete": true,
+    "errored": false
+}
