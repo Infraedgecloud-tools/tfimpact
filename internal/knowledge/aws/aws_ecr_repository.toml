@@ -25,3 +25,17 @@ attr = "image_tag_mutability"
 unsafe = "MUTABLE"
 message = "image tags become mutable, so a tag such as latest can be repointed"
 severity = "low"
+
+[[blocker]]
+certain = false
+error = "RepositoryNotEmptyException"
+message = "`force_delete` is off, so AWS refuses the delete if the repository holds any image"
+fix = "Check what is in it. If it can all go, set `force_delete = true` and apply that on its own first."
+
+[[blocker.when]]
+attr = "force_delete"
+not_equals = true
+
+[[unique]]
+attrs = ["name"]
+error = "RepositoryAlreadyExistsException"

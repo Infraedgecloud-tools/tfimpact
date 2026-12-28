@@ -1,0 +1,17 @@
+{
+  "completed": [
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "deleting AWS DynamoDB Table (sessions): operation error DynamoDB: DeleteTable, https response error StatusCode: 400, api error ValidationException: 1 validation error detected: Table 'sessions' can't be deleted while DeletionProtectionEnabled is set to True"
+  ],
+  "failed": [
+    {
+      "action": "delete",
+      "address": "aws_dynamodb_table.t"
+    }
+  ]
+}

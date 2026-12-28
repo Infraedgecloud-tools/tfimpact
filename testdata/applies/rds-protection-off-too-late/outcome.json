@@ -1,0 +1,17 @@
+{
+  "completed": [
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "deleting RDS DB Instance (orders): operation error RDS: DeleteDBInstance, https response error StatusCode: 400, api error InvalidParameterCombination: Cannot delete protected DB Instance, please disable deletion protection and try again."
+  ],
+  "failed": [
+    {
+      "action": "delete",
+      "address": "aws_db_instance.db"
+    }
+  ]
+}

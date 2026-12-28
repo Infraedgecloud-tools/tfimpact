@@ -1,4 +1,19 @@
 {
+  "apply": {
+    "failing": [
+      "aws_s3_bucket.audit_logs",
+      "aws_s3_bucket.logs"
+    ],
+    "left_destroyed": [],
+    "not_applied": [
+      "aws_s3_bucket_versioning.audit_logs"
+    ],
+    "still_applied": [
+      "aws_s3_bucket_versioning.logs"
+    ],
+    "unclear": [],
+    "verdict": "may-fail"
+  },
   "drift": [],
   "findings": [
     {
@@ -26,6 +41,55 @@
         "rename"
       ],
       "title": "`aws_s3_bucket.logs` and `aws_s3_bucket.audit_logs` share an identity across a destroy/create pair: possible address rename"
+    },
+    {
+      "domain": "apply",
+      "id": "fnd_5c6bc78fe682e03c",
+      "line": null,
+      "metadata": {
+        "conflicts_with": "aws_s3_bucket.logs",
+        "error": "BucketAlreadyOwnedByYou",
+        "resource_type": "aws_s3_bucket",
+        "step": "create"
+      },
+      "observed": "`aws_s3_bucket.logs` has the same `bucket` and is deleted in the same apply, in no fixed order, so the create may run first. Terraform plans this without complaint; the apply stops with `BucketAlreadyOwnedByYou`.",
+      "path": "aws_s3_bucket.audit_logs",
+      "product": "tfimpact",
+      "recommendation": "If this is a rename, add `moved { from = aws_s3_bucket.logs, to = aws_s3_bucket.audit_logs }` and nothing is destroyed.",
+      "rule_id": "PLAN-FAIL-002",
+      "severity": "medium",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_s3_bucket",
+        "apply-may-fail"
+      ],
+      "title": "The apply may fail at `aws_s3_bucket.audit_logs`, when creating it"
+    },
+    {
+      "domain": "apply",
+      "id": "fnd_779af9c541ac2f94",
+      "line": null,
+      "metadata": {
+        "error": "BucketNotEmpty",
+        "resource_type": "aws_s3_bucket",
+        "step": "delete"
+      },
+      "observed": "`force_destroy` is off, so AWS refuses the delete if the bucket holds any object, or any old version of one. Terraform plans this without complaint; the apply stops with `BucketNotEmpty`.",
+      "path": "aws_s3_bucket.logs",
+      "product": "tfimpact",
+      "recommendation": "Check what is in it. If it can all go, set `force_destroy = true` and apply that on its own first.",
+      "rule_id": "PLAN-FAIL-002",
+      "severity": "medium",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_s3_bucket",
+        "apply-may-fail"
+      ],
+      "title": "The apply may fail at `aws_s3_bucket.logs`, when deleting it"
     },
     {
       "domain": "change",
@@ -77,7 +141,7 @@
       "summary": "created"
     }
   ],
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "source": {
     "format_version": "1.2",
     "kind": "terraform-plan",
@@ -99,18 +163,18 @@
       "tag_only": 0
     },
     "excluded_files": 0,
-    "findings": 2,
+    "findings": 4,
     "resources": 6,
     "scanned_files": 1,
     "severity": {
       "critical": 1,
       "high": 0,
       "low": 1,
-      "medium": 0
+      "medium": 2
     },
     "skipped_files": 0,
     "suppressed_findings": 0,
-    "total_findings": 2
+    "total_findings": 4
   },
   "tool": "tfimpact",
   "tool_version": "test"

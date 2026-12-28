@@ -1,0 +1,9 @@
+type = "aws_lb_listener"
+display = "load balancer listener"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lb_listener"
+downtime_on_replace = true
+downtime = "the port stops accepting connections until the new listener exists"
+
+[[unique]]
+attrs = ["port", "load_balancer_arn"]
+error = "DuplicateListener"

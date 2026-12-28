@@ -1,0 +1,18 @@
+type = "aws_iam_user"
+display = "IAM user"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_user"
+identity = ["name"]
+
+[[blocker]]
+certain = false
+error = "DeleteConflict"
+message = "`force_destroy` is off, so AWS refuses the delete if the user has access keys, a password, MFA devices or SSH keys that Terraform does not manage"
+fix = "Check what is in it. If it can all go, set `force_destroy = true` and apply that on its own first."
+
+[[blocker.when]]
+attr = "force_destroy"
+not_equals = true
+
+[[unique]]
+attrs = ["name"]
+error = "EntityAlreadyExists"

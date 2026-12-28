@@ -8,9 +8,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-1A63B0" alt="Apache-2.0"></a>
 </p>
 
-**tfimpact explains what a Terraform or OpenTofu plan will do to your AWS resources.**
-Not how many resources change: which change destroys data, which one restarts
-something, which rename will quietly recreate a bucket, and which policy just got wider.
+**tfimpact tells you whether a Terraform or OpenTofu apply will finish, and what it leaves behind if it does not.**
+A clean plan can still stop halfway: a name that is taken, a delete AWS refuses, a database with no final
+snapshot. Terraform does not roll back. tfimpact finds these on AWS before you apply, and also says which change
+destroys data, which one restarts something and which policy just got wider.
 
 It reads the plan Terraform already wrote, runs on your CI runner or your laptop, and
 sends nothing anywhere. Deterministic. No account, no cloud access, no LLM.
@@ -47,6 +48,34 @@ That plan says `1 to add, 40 to change, 1 to destroy`. Every existing summariser
 tested lists the 40 updates and puts the one replacement at the bottom. None of them
 says that the table's items are gone, or that the "update in-place" on the bastion is a
 stop/start.
+
+## Will this apply finish?
+
+Terraform planned this change without complaint: `2 to add, 1 to change, 4 to destroy`.
+
+```text
+tfimpact: this apply will fail in 2 places, and may in 1 more, ...
+
+WHAT THIS APPLY LEAVES BEHIND
+  * Stops at: aws_db_instance.db, aws_iam_role.app
+  * Changed anyway: aws_security_group.web, aws_ssm_parameter.bystander
+  * Could go either way (order not fixed, or not shown in the plan): aws_s3_bucket.logs
+
+  * The apply will fail at aws_iam_role.app, when creating it [PLAN-FAIL-001]
+    create_before_destroy makes the new one while the old one still has the same name.
+    Terraform plans this without complaint; the apply stops with EntityAlreadyExists.
+    -> Let name vary (name_prefix, or a value that changes with the replacement), or
+       remove create_before_destroy.
+```
+
+It is [one of 49 changes](testdata/applies/) that were planned and then really applied, with Terraform against a
+mock of AWS, to record what happened. A test compares every recording with what tfimpact said beforehand. Of the
+49 applies, 29 failed and tfimpact predicted each one. It never said "will fail" about one that worked.
+The scenarios were written for this project, so that is a regression test, not a measure of how it does on your plans.
+
+`PLAN-FAIL-001` means the plan alone settles it. `PLAN-FAIL-002` means it depends on something the plan cannot
+show, such as whether a bucket is empty, and names what to check. No finding is not a promise: permissions,
+quotas, and names taken by something outside the plan are not checked.
 
 ## Try it in a minute
 
@@ -171,6 +200,8 @@ they have not been run on those providers in this change.
 
 | Rule | What it says |
 |---|---|
+| `PLAN-FAIL-001` | The apply cannot finish: deletion or termination protection, a missing final snapshot, a name still taken, a target group still in use, a duplicate rule or route, a subnet range that overlaps or falls outside its VPC. |
+| `PLAN-FAIL-002` | The apply stops if something the plan cannot show is true: a bucket, repository or zone that is not empty, or a rename whose create runs before its delete. |
 | `PLAN-DATA-001` / `PLAN-DATA-002` | A resource that holds data is destroyed or replaced. Names what is lost and whether a final snapshot, deletion protection, point-in-time recovery or a recovery window softens it. |
 | `PLAN-RENAME-001` | A resource was renamed in code without a `moved` block: the plan destroys one address and creates another with the same name. |
 | `PLAN-REPLACE-001` | Anything else replaced, with the attribute that forced it and the service effect (new DNS name, new IP, dependent resources). A replacement that changes nothing outside Terraform, such as a certificate validation wait or an underscore-named DNS record, is listed as routine instead. |
@@ -224,7 +255,7 @@ they look like. Leaving `address` out suppresses the rule everywhere.
   the terminal: on when stdout is a TTY, off under `NO_COLOR` or `TERM=dumb`, and
   `--color always|never` overrides.
 - `--format markdown` for pull-request comments (the default in CI)
-- `--format json` for machines: the findings schema 1.1 envelope, described by
+- `--format json` for machines: the findings schema 1.2 envelope, described by
   [`docs/findings.schema.json`](docs/findings.schema.json)
 - `--format sarif` for code-scanning tabs and security dashboards: SARIF 2.1.0, one
   result per finding with the resource address as its logical location and the
@@ -292,7 +323,8 @@ Apache-2.0. tfimpact is made by [InfraEdge](https://infraedgecloud.com).
 Downtime and rename effects are resource heuristics; action lists and replacement paths
 are plan facts. Equal names across delete/create entries suggest a rename and do not prove
 operator intent. IAM comparison does not compute effective permissions across policies,
-SCPs, boundaries or identity sessions. This is not dependency blast-radius analysis.
+SCPs, boundaries or identity sessions. What a stopped apply leaves behind follows the dependencies in the plan and
+its state; the plan omits what local values refer to, so changes behind one are listed as able to go either way.
 
 Saved binary plans explicitly invoke `terraform show -json` or `tofu show -json` from PATH
 (or the executable selected by `TFIMPACT_TERRAFORM`) with a 60-second deadline. This can

@@ -15,3 +15,13 @@ message = "deletion protection is inactive"
 attr = "deletion_protection"
 equals = "ACTIVE"
 message = "deletion protection is active, so AWS will refuse the delete"
+
+[[blocker]]
+certain = true
+error = "InvalidParameterException: The user pool cannot be deleted because deletion protection is activated"
+message = "`deletion_protection` is on, so AWS refuses the delete"
+fix = "If it really should go, turn `deletion_protection` off and apply that on its own first."
+
+[[blocker.when]]
+attr = "deletion_protection"
+equals = "ACTIVE"

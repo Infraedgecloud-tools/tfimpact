@@ -1,0 +1,25 @@
+{
+  "completed": [
+    {
+      "action": "delete",
+      "address": "aws_secretsmanager_secret.s"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    },
+    {
+      "action": "update",
+      "address": "terraform_data.v"
+    }
+  ],
+  "errors": [
+    "creating Secrets Manager Secret (app/db): operation error Secrets Manager: CreateSecret, https response error StatusCode: 400, ResourceExistsException: The operation failed because the secret app/db already exists."
+  ],
+  "failed": [
+    {
+      "action": "create",
+      "address": "aws_secretsmanager_secret.s"
+    }
+  ]
+}

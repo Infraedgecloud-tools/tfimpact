@@ -1,0 +1,8 @@
+type = "aws_iam_instance_profile"
+display = "IAM instance profile"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_instance_profile"
+identity = ["name"]
+
+[[unique]]
+attrs = ["name"]
+error = "EntityAlreadyExists"

@@ -9,3 +9,7 @@ downtime = "the function ARN stays the same only if the name does; event source 
 attr = "reserved_concurrent_executions"
 effect = "concurrency is capped; a value of 0 stops the function being invoked at all"
 severity = "medium"
+
+[[unique]]
+attrs = ["function_name"]
+error = "ResourceConflictException: Function already exist"

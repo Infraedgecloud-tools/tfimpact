@@ -83,3 +83,31 @@ attr = "backup_retention_period"
 unsafe = 0
 message = "automated backups are being disabled"
 severity = "high"
+
+[[blocker]]
+certain = true
+error = "final_snapshot_identifier is required when skip_final_snapshot is false"
+message = "`skip_final_snapshot` is not true and there is no `final_snapshot_identifier`, so the provider refuses to delete it"
+fix = "Set `final_snapshot_identifier`, or `skip_final_snapshot = true` if the data can go, and apply that on its own first. The delete reads the values in the state, so setting them in the same change does not help."
+
+[[blocker.when]]
+attr = "skip_final_snapshot"
+not_equals = true
+
+[[blocker.when]]
+attr = "final_snapshot_identifier"
+absent = true
+
+[[blocker]]
+certain = true
+error = "InvalidParameterCombination: Cannot delete protected DB Instance"
+message = "`deletion_protection` is on, so AWS refuses the delete"
+fix = "If it really should go, turn `deletion_protection` off and apply that on its own first."
+
+[[blocker.when]]
+attr = "deletion_protection"
+equals = true
+
+[[unique]]
+attrs = ["identifier"]
+error = "DBInstanceAlreadyExists"

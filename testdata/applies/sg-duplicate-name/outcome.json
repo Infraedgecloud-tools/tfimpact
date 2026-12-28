@@ -1,0 +1,17 @@
+{
+  "completed": [
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "creating Security Group (web): operation error EC2: CreateSecurityGroup, https response error StatusCode: 400, api error InvalidGroup.Duplicate: The security group 'web' already exists"
+  ],
+  "failed": [
+    {
+      "action": "create",
+      "address": "aws_security_group.web2"
+    }
+  ]
+}

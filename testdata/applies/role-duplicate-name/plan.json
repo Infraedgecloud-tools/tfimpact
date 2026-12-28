@@ -1,0 +1,542 @@
+{
+  "applyable": true,
+  "complete": true,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "expressions": {
+          "access_key": {
+            "constant_value": "testing"
+          },
+          "default_tags": [
+            {
+              "tags": {
+                "references": [
+                  "var.cost_centre"
+                ]
+              }
+            }
+          ],
+          "region": {
+            "constant_value": "eu-west-2"
+          },
+          "s3_use_path_style": {
+            "constant_value": true
+          },
+          "secret_key": {
+            "constant_value": "testing"
+          },
+          "skip_credentials_validation": {
+            "constant_value": true
+          },
+          "skip_metadata_api_check": {
+            "constant_value": true
+          },
+          "skip_requesting_account_id": {
+            "constant_value": true
+          }
+        },
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "name": "aws",
+        "version_constraint": "~> 6.0"
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_iam_role.one",
+          "expressions": {
+            "assume_role_policy": {},
+            "name": {
+              "constant_value": "worker"
+            },
+            "path": {
+              "constant_value": "/"
+            }
+          },
+          "mode": "managed",
+          "name": "one",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_iam_role"
+        },
+        {
+          "address": "aws_iam_role.two",
+          "expressions": {
+            "assume_role_policy": {},
+            "name": {
+              "constant_value": "worker"
+            },
+            "path": {
+              "constant_value": "/"
+            }
+          },
+          "mode": "managed",
+          "name": "two",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_iam_role"
+        },
+        {
+          "address": "aws_ssm_parameter.bystander",
+          "expressions": {
+            "description": {
+              "constant_value": "v2"
+            },
+            "name": {
+              "constant_value": "/bystander"
+            },
+            "type": {
+              "constant_value": "String"
+            },
+            "value": {
+              "constant_value": "x"
+            }
+          },
+          "mode": "managed",
+          "name": "bystander",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_ssm_parameter"
+        }
+      ],
+      "variables": {
+        "cost_centre": {
+          "default": "platform"
+        }
+      }
+    }
+  },
+  "errored": false,
+  "format_version": "1.2",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_iam_role.one",
+          "identity": {
+            "account_id": null,
+            "name": null
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "one",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "inline_policy": [],
+            "managed_policy_arns": [],
+            "tags_all": {}
+          },
+          "type": "aws_iam_role",
+          "values": {
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "description": null,
+            "force_detach_policies": false,
+            "max_session_duration": 3600,
+            "name": "worker",
+            "path": "/",
+            "permissions_boundary": null,
+            "tags": null,
+            "tags_all": {
+              "CostCentre": "platform",
+              "Project": "fixture"
+            }
+          }
+        },
+        {
+          "address": "aws_iam_role.two",
+          "identity": {
+            "account_id": null,
+            "name": null
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "two",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "inline_policy": [],
+            "managed_policy_arns": [],
+            "tags_all": {}
+          },
+          "type": "aws_iam_role",
+          "values": {
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "description": null,
+            "force_detach_policies": false,
+            "max_session_duration": 3600,
+            "name": "worker",
+            "path": "/",
+            "permissions_boundary": null,
+            "tags": null,
+            "tags_all": {
+              "CostCentre": "platform",
+              "Project": "fixture"
+            }
+          }
+        },
+        {
+          "address": "aws_ssm_parameter.bystander",
+          "identity": {
+            "account_id": "",
+            "name": "/bystander",
+            "region": "eu-west-2"
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "bystander",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "tags": {},
+            "tags_all": {},
+            "value": true,
+            "value_wo": true
+          },
+          "type": "aws_ssm_parameter",
+          "values": {
+            "allowed_pattern": "",
+            "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+            "data_type": "text",
+            "description": "v2",
+            "has_value_wo": false,
+            "id": "/bystander",
+            "insecure_value": null,
+            "key_id": "",
+            "name": "/bystander",
+            "overwrite": null,
+            "region": "eu-west-2",
+            "tags": {},
+            "tags_all": {
+              "CostCentre": "platform",
+              "Project": "fixture"
+            },
+            "tier": "Standard",
+            "type": "String",
+            "value": "x",
+            "value_wo": null,
+            "value_wo_version": null
+          }
+        }
+      ]
+    }
+  },
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.13.3",
+    "values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "aws_ssm_parameter.bystander",
+            "identity": {
+              "account_id": "",
+              "name": "/bystander",
+              "region": "eu-west-2"
+            },
+            "identity_schema_version": 0,
+            "mode": "managed",
+            "name": "bystander",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "tags": {},
+              "tags_all": {},
+              "value": true,
+              "value_wo": true
+            },
+            "type": "aws_ssm_parameter",
+            "values": {
+              "allowed_pattern": "",
+              "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+              "data_type": "text",
+              "description": "v1",
+              "has_value_wo": false,
+              "id": "/bystander",
+              "insecure_value": null,
+              "key_id": "",
+              "name": "/bystander",
+              "overwrite": null,
+              "region": "eu-west-2",
+              "tags": {},
+              "tags_all": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "tier": "Standard",
+              "type": "String",
+              "value": "x",
+              "value_wo": null,
+              "value_wo_version": null,
+              "version": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_iam_role.one",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+          "description": null,
+          "force_detach_policies": false,
+          "max_session_duration": 3600,
+          "name": "worker",
+          "path": "/",
+          "permissions_boundary": null,
+          "tags": null,
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          }
+        },
+        "after_identity": {
+          "account_id": null,
+          "name": null
+        },
+        "after_sensitive": {
+          "inline_policy": [],
+          "managed_policy_arns": [],
+          "tags_all": {}
+        },
+        "after_unknown": {
+          "arn": true,
+          "create_date": true,
+          "id": true,
+          "inline_policy": true,
+          "managed_policy_arns": true,
+          "name_prefix": true,
+          "tags_all": {},
+          "unique_id": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "one",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_iam_role"
+    },
+    {
+      "address": "aws_iam_role.two",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+          "description": null,
+          "force_detach_policies": false,
+          "max_session_duration": 3600,
+          "name": "worker",
+          "path": "/",
+          "permissions_boundary": null,
+          "tags": null,
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          }
+        },
+        "after_identity": {
+          "account_id": null,
+          "name": null
+        },
+        "after_sensitive": {
+          "inline_policy": [],
+          "managed_policy_arns": [],
+          "tags_all": {}
+        },
+        "after_unknown": {
+          "arn": true,
+          "create_date": true,
+          "id": true,
+          "inline_policy": true,
+          "managed_policy_arns": true,
+          "name_prefix": true,
+          "tags_all": {},
+          "unique_id": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "two",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_iam_role"
+    },
+    {
+      "address": "aws_ssm_parameter.bystander",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v2",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null
+        },
+        "after_identity": {
+          "account_id": "",
+          "name": "/bystander",
+          "region": "eu-west-2"
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        },
+        "after_unknown": {
+          "tags": {},
+          "tags_all": {},
+          "version": true
+        },
+        "before": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "before_identity": {
+          "account_id": "",
+          "name": "/bystander",
+          "region": "eu-west-2"
+        },
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        }
+      },
+      "mode": "managed",
+      "name": "bystander",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_ssm_parameter"
+    }
+  ],
+  "resource_drift": [
+    {
+      "address": "aws_ssm_parameter.bystander",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        },
+        "after_unknown": {},
+        "before": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": null,
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "before_sensitive": {
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        }
+      },
+      "mode": "managed",
+      "name": "bystander",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_ssm_parameter"
+    }
+  ],
+  "terraform_version": "1.13.3",
+  "timestamp": "2026-12-27T21:16:35Z",
+  "variables": {
+    "cost_centre": {
+      "value": "platform"
+    }
+  }
+}

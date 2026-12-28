@@ -19,3 +19,17 @@ message = "`force_destroy` is false, so the delete fails if the bucket still hol
 attr = "force_destroy"
 absent = true
 message = "`force_destroy` is not set, so the delete fails if the bucket still holds objects"
+
+[[blocker]]
+certain = false
+error = "BucketNotEmpty"
+message = "`force_destroy` is off, so AWS refuses the delete if the bucket holds any object, or any old version of one"
+fix = "Check what is in it. If it can all go, set `force_destroy = true` and apply that on its own first."
+
+[[blocker.when]]
+attr = "force_destroy"
+not_equals = true
+
+[[unique]]
+attrs = ["bucket"]
+error = "BucketAlreadyOwnedByYou"

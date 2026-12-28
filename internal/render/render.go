@@ -37,8 +37,16 @@ func Headline(r *findings.Result) string {
 		}
 		return s
 	}
-	var data, security, availability, replaced, other, minor int
+	var data, security, availability, replaced, other, minor, fails, mayFail int
 	for _, f := range active {
+		switch f.RuleID {
+		case "PLAN-FAIL-001":
+			fails++
+			continue
+		case "PLAN-FAIL-002":
+			mayFail++
+			continue
+		}
 		if f.Severity == findings.Low {
 			minor++
 			continue
@@ -66,6 +74,16 @@ func Headline(r *findings.Result) string {
 		}
 	}
 	var parts []string
+	if fails > 0 {
+		parts = append(parts, fmt.Sprintf("this apply will fail in %s", plural(fails, "place")))
+	}
+	if mayFail > 0 {
+		s := "it may fail in " + plural(mayFail, "place")
+		if fails > 0 {
+			s = fmt.Sprintf("and may in %d more", mayFail)
+		}
+		parts = append(parts, s)
+	}
 	if data > 0 {
 		parts = append(parts, fmt.Sprintf("%s data", pluralVerb(data, "change", "destroys", "destroy")))
 	}
@@ -92,6 +110,53 @@ func Headline(r *findings.Result) string {
 		parts = append(parts, fmt.Sprintf("%d routine", routine))
 	}
 	return strings.Join(parts, ", ")
+}
+
+// aftermath lists what a stopped apply leaves behind, worst first. It is empty
+// when nothing is expected to fail, or when every such finding is suppressed.
+func aftermath(r *findings.Result) (heading string, lines []aftermathLine) {
+	id := map[string]string{findings.ApplyFails: "PLAN-FAIL-001", findings.ApplyMayFail: "PLAN-FAIL-002"}
+	if r.Apply == nil || id[r.Apply.Verdict] == "" {
+		return "", nil
+	}
+	shown := false
+	for _, f := range r.Active() {
+		shown = shown || f.RuleID == id[r.Apply.Verdict]
+	}
+	if !shown {
+		return "", nil
+	}
+	heading = "What this apply leaves behind"
+	if r.Apply.Verdict == findings.ApplyMayFail {
+		heading = "What is left behind if it does fail"
+	}
+	for _, l := range []aftermathLine{
+		{"Destroyed and not recreated", r.Apply.LeftDestroyed},
+		{"Stops at", r.Apply.Failing},
+		{"Never reached", r.Apply.NotApplied},
+		{"Changed anyway", r.Apply.StillApplied},
+		{"Could go either way (order not fixed, or not shown in the plan)", r.Apply.Unclear},
+	} {
+		if len(l.addrs) > 0 {
+			lines = append(lines, l)
+		}
+	}
+	return heading, lines
+}
+
+type aftermathLine struct {
+	label string
+	addrs []string
+}
+
+// maxAftermath keeps the section short; JSON carries every address.
+const maxAftermath = 8
+
+func (l aftermathLine) shown() (addrs []string, more string) {
+	if len(l.addrs) <= maxAftermath {
+		return l.addrs, ""
+	}
+	return l.addrs[:maxAftermath], fmt.Sprintf(" and %d more", len(l.addrs)-maxAftermath)
 }
 
 func plural(n int, noun string) string {
@@ -152,6 +217,13 @@ func Markdown(w io.Writer, r *findings.Result) error {
 	b.WriteString(ghcomment.Marker + "\n")
 	fmt.Fprintf(&b, "## tfimpact: %s\n\n", Headline(r))
 	fmt.Fprintf(&b, "**Plan:** %s · %s\n", PlanLine(r.Counts), markdownText(engine(r)))
+	if heading, lines := aftermath(r); heading != "" {
+		fmt.Fprintf(&b, "\n### %s\n\nTerraform does not roll back, and one error does not stop unrelated changes.\n\n", heading)
+		for _, l := range lines {
+			addrs, more := l.shown()
+			fmt.Fprintf(&b, "- **%s:** %s%s\n", l.label, joinCodes(addrs), more)
+		}
+	}
 	active := r.Active()
 	for _, sev := range severityOrder {
 		group := bySeverity(active, sev)
@@ -176,13 +248,13 @@ func Markdown(w io.Writer, r *findings.Result) error {
 	if len(r.Moves) > 0 {
 		fmt.Fprintf(&b, "\n### Moved (%d)\n\n", len(r.Moves))
 		for _, m := range r.Moves {
-			fmt.Fprintf(&b, "- `%s` → `%s` (address change only, nothing is recreated)\n", markdownText(m.From), markdownText(m.To))
+			fmt.Fprintf(&b, "- %s → %s (address change only, nothing is recreated)\n", code(m.From), code(m.To))
 		}
 	}
 	if len(r.Drift) > 0 {
 		fmt.Fprintf(&b, "\n### Changed outside Terraform (%d)\n\n", len(r.Drift))
 		for _, d := range r.Drift {
-			fmt.Fprintf(&b, "- `%s`: %s\n", markdownText(d.Address), markdownText(driftText(d, true)))
+			fmt.Fprintf(&b, "- %s: %s\n", code(d.Address), markdownText(driftText(d, true)))
 		}
 	}
 	if sup := r.Suppressed(); len(sup) > 0 {
@@ -207,13 +279,13 @@ func Markdown(w io.Writer, r *findings.Result) error {
 func writeRoutineMarkdown(b *strings.Builder, g findings.Routine) {
 	switch {
 	case len(g.Addresses) == 1:
-		fmt.Fprintf(b, "- `%s`: %s\n", markdownText(g.Addresses[0]), markdownText(g.Summary))
+		fmt.Fprintf(b, "- %s: %s\n", code(g.Addresses[0]), markdownText(g.Summary))
 	case len(g.Addresses) <= 3:
 		fmt.Fprintf(b, "- %s: %s\n", joinCodes(g.Addresses), markdownText(g.Summary))
 	default:
-		fmt.Fprintf(b, "- <details><summary>%d × `%s`: %s</summary>\n\n", len(g.Addresses), markdownText(g.Type), markdownText(g.Summary))
+		fmt.Fprintf(b, "- <details><summary>%d × <code>%s</code>: %s</summary>\n\n", len(g.Addresses), html.EscapeString(singleLine(g.Type)), html.EscapeString(strip(g.Summary)))
 		for _, a := range g.Addresses {
-			fmt.Fprintf(b, "  - `%s`\n", markdownText(a))
+			fmt.Fprintf(b, "  - %s\n", code(a))
 		}
 		b.WriteString("\n  </details>\n")
 	}
@@ -248,6 +320,13 @@ func TextColor(w io.Writer, r *findings.Result, color bool) error {
 	var b strings.Builder
 	fmt.Fprintf(&b, "%s %s\n", paint(ansiBold, "tfimpact:"), paint(ansiBold, Headline(r)))
 	fmt.Fprintf(&b, "Plan: %s. %s.\n", PlanLine(r.Counts), engine(r))
+	if heading, lines := aftermath(r); heading != "" {
+		fmt.Fprintf(&b, "\n%s\n", paint(ansiBold, strings.ToUpper(heading)))
+		for _, l := range lines {
+			addrs, more := l.shown()
+			fmt.Fprintf(&b, "  * %s: %s%s\n", l.label, singleLine(strings.Join(addrs, ", ")), more)
+		}
+	}
 	active := r.Active()
 	for _, sev := range severityOrder {
 		group := bySeverity(active, sev)
@@ -302,7 +381,7 @@ func TextColor(w io.Writer, r *findings.Result, color bool) error {
 	return err
 }
 
-// JSON writes the schema 1.1 envelope.
+// JSON writes the schema 1.2 envelope.
 func JSON(w io.Writer, r *findings.Result) error {
 	enc := json.NewEncoder(w)
 	enc.SetIndent("", "  ")
@@ -353,7 +432,7 @@ func title(sev findings.Severity) string {
 func joinCodes(xs []string) string {
 	q := make([]string, len(xs))
 	for i, x := range xs {
-		q[i] = "`" + markdownText(x) + "`"
+		q[i] = code(x)
 	}
 	return strings.Join(q, ", ")
 }
@@ -366,11 +445,38 @@ func strip(s string) string {
 	return singleLine(s)
 }
 
-// Finding prose is treated as plain text inside the report's own structure.
-// Escaping it as a whole also protects policy-derived fragments and suppressions.
+// markdownText escapes prose, keeping `quoted` words as code spans. Every piece
+// is either escaped or inside a span that holds no backtick, so a value from
+// the plan cannot open markup of its own whatever it contains.
 func markdownText(s string) string {
-	s = html.EscapeString(singleLine(s))
-	return strings.NewReplacer("\\", "\\\\", "`", "&#96;", "*", "\\*", "_", "\\_", "[", "\\[", "]", "\\]", "(", "\\(", ")", "\\)", "|", "\\|").Replace(s)
+	parts := strings.Split(singleLine(s), "`")
+	var b strings.Builder
+	for i, p := range parts {
+		switch {
+		case i%2 == 0:
+			b.WriteString(escapeMarkdown(p))
+		case i == len(parts)-1: // no closing backtick
+			b.WriteString("&#96;" + escapeMarkdown(p))
+		default:
+			b.WriteString(code(p))
+		}
+	}
+	return b.String()
+}
+
+func escapeMarkdown(s string) string {
+	return strings.NewReplacer("\\", "\\\\", "*", "\\*", "_", "\\_", "[", "\\[", "]", "\\]", "(", "\\(", ")", "\\)", "|", "\\|").Replace(html.EscapeString(s))
+}
+
+// code wraps text in a code span, where backslash escapes would be printed.
+// Text that could be a link, HTML or the end of the span is escaped instead:
+// a span makes it inert, but only in a renderer that agrees on where it ends.
+func code(s string) string {
+	s = singleLine(s)
+	if strings.TrimSpace(s) == "" || strings.ContainsAny(s, "`<>") || strings.Contains(s, "](") {
+		return "&#96;" + strings.ReplaceAll(escapeMarkdown(s), "`", "&#96;") + "&#96;"
+	}
+	return "`" + s + "`"
 }
 
 func singleLine(s string) string {

@@ -26,6 +26,8 @@ type Plan struct {
 	Applyable        *bool            `json:"applyable"`
 	ResourceChanges  []ResourceChange `json:"resource_changes"`
 	ResourceDrift    []ResourceChange `json:"resource_drift"`
+	Configuration    Configuration    `json:"configuration"`
+	PriorState       PriorState       `json:"prior_state"`
 }
 
 // ResourceChange is one entry of resource_changes or resource_drift.

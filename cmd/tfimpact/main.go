@@ -88,7 +88,7 @@ Usage:
 Explain flags:
   --format markdown|text|json|sarif   what to print to stdout (default: text on a terminal, markdown otherwise)
   --output FILE                 also write the Markdown report to FILE
-  --json FILE                   also write the findings JSON (schema 1.1) to FILE
+  --json FILE                   also write the findings JSON (schema 1.2) to FILE
   --sarif FILE                  also write a SARIF 2.1.0 log to FILE, for code scanning
   --color auto|always|never     colour in the text report (default auto: a terminal without NO_COLOR)
   --fail-on LEVEL               exit 1 if an unsuppressed finding reaches LEVEL: none, low, medium, high, critical (default none)

@@ -149,7 +149,7 @@ func TestReplacementRunsIngressPolicyAndFlagChecks(t *testing.T) {
 		"critical PLAN-NET-001 `aws_security_group.bastion` opens SSH to the internet",
 		"PLAN-IAM-001 `aws_iam_policy.p`: the policy is widened",
 		"PLAN-EXPOSE-001 `aws_db_instance.main`",
-		"PLAN-DATA-002 `aws_db_instance.main` will be destroyed and recreated",
+		"PLAN-DATA-002 `aws_db_instance.main` is planned for replacement",
 	} {
 		if !strings.Contains(got, want) {
 			t.Errorf("wanted %q in:\n%s", want, got)

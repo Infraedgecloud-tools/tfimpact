@@ -1,0 +1,35 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "aws_security_group.web"
+    },
+    {
+      "action": "delete",
+      "address": "aws_security_group.web"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "creating IAM Role (app): operation error IAM: CreateRole, https response error StatusCode: 409, EntityAlreadyExists: Role with name app already exists.",
+    "deleting S3 Bucket (fixture-logs): operation error S3: DeleteBucket, https response error StatusCode: 409, api error BucketNotEmpty: The bucket you tried to delete is not empty",
+    "final_snapshot_identifier is required when skip_final_snapshot is false"
+  ],
+  "failed": [
+    {
+      "action": "create",
+      "address": "aws_iam_role.app"
+    },
+    {
+      "action": "delete",
+      "address": "aws_db_instance.db"
+    },
+    {
+      "action": "delete",
+      "address": "aws_s3_bucket.logs"
+    }
+  ]
+}

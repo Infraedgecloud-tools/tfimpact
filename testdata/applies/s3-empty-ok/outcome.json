@@ -1,0 +1,14 @@
+{
+  "completed": [
+    {
+      "action": "delete",
+      "address": "aws_s3_bucket.logs"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

@@ -1,0 +1,17 @@
+{
+  "completed": [
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "terminating EC2 Instance (i-9882d7189b7024692): operation error EC2: TerminateInstances, https response error StatusCode: 400, api error OperationNotPermitted: The instance 'i-9882d7189b7024692' may not be terminated. Modify its 'disableApiTermination' instance attribute and try again."
+  ],
+  "failed": [
+    {
+      "action": "delete",
+      "address": "aws_instance.i"
+    }
+  ]
+}

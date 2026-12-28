@@ -1,0 +1,851 @@
+{
+  "applyable": true,
+  "complete": true,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "expressions": {
+          "access_key": {
+            "constant_value": "testing"
+          },
+          "default_tags": [
+            {
+              "tags": {
+                "references": [
+                  "var.cost_centre"
+                ]
+              }
+            }
+          ],
+          "region": {
+            "constant_value": "eu-west-2"
+          },
+          "s3_use_path_style": {
+            "constant_value": true
+          },
+          "secret_key": {
+            "constant_value": "testing"
+          },
+          "skip_credentials_validation": {
+            "constant_value": true
+          },
+          "skip_metadata_api_check": {
+            "constant_value": true
+          },
+          "skip_requesting_account_id": {
+            "constant_value": true
+          }
+        },
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "name": "aws",
+        "version_constraint": "~> 6.0"
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_ssm_parameter.bystander",
+          "expressions": {
+            "description": {
+              "constant_value": "v2"
+            },
+            "name": {
+              "constant_value": "/bystander"
+            },
+            "type": {
+              "constant_value": "String"
+            },
+            "value": {
+              "constant_value": "x"
+            }
+          },
+          "mode": "managed",
+          "name": "bystander",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_ssm_parameter"
+        }
+      ],
+      "variables": {
+        "cost_centre": {
+          "default": "platform"
+        }
+      }
+    }
+  },
+  "errored": false,
+  "format_version": "1.2",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_ssm_parameter.bystander",
+          "identity": {
+            "account_id": "",
+            "name": "/bystander",
+            "region": "eu-west-2"
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "bystander",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "tags": {},
+            "tags_all": {},
+            "value": true,
+            "value_wo": true
+          },
+          "type": "aws_ssm_parameter",
+          "values": {
+            "allowed_pattern": "",
+            "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+            "data_type": "text",
+            "description": "v2",
+            "has_value_wo": false,
+            "id": "/bystander",
+            "insecure_value": null,
+            "key_id": "",
+            "name": "/bystander",
+            "overwrite": null,
+            "region": "eu-west-2",
+            "tags": {},
+            "tags_all": {
+              "CostCentre": "platform",
+              "Project": "fixture"
+            },
+            "tier": "Standard",
+            "type": "String",
+            "value": "x",
+            "value_wo": null,
+            "value_wo_version": null
+          }
+        }
+      ]
+    }
+  },
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.13.3",
+    "values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "aws_db_instance.db",
+            "identity": {
+              "account_id": "",
+              "identifier": "orders",
+              "region": "eu-west-2"
+            },
+            "identity_schema_version": 0,
+            "mode": "managed",
+            "name": "db",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 2,
+            "sensitive_values": {
+              "blue_green_update": [],
+              "domain_dns_ips": [],
+              "enabled_cloudwatch_logs_exports": [],
+              "listener_endpoint": [],
+              "master_user_secret": [],
+              "password": true,
+              "password_wo": true,
+              "replicas": [],
+              "restore_to_point_in_time": [],
+              "s3_import": [],
+              "tags": {},
+              "tags_all": {},
+              "vpc_security_group_ids": [
+                false
+              ]
+            },
+            "type": "aws_db_instance",
+            "values": {
+              "address": "orders.aaaaaaaaaa.eu-west-2.rds.amazonaws.com",
+              "allocated_storage": 20,
+              "allow_major_version_upgrade": null,
+              "apply_immediately": false,
+              "arn": "arn:aws:rds:eu-west-2:123456789012:db:orders",
+              "auto_minor_version_upgrade": true,
+              "availability_zone": "eu-west-2a",
+              "backup_retention_period": 0,
+              "backup_target": "",
+              "backup_window": "13:14-13:44",
+              "blue_green_update": [],
+              "ca_cert_identifier": "rds-ca-default",
+              "character_set_name": "",
+              "copy_tags_to_snapshot": false,
+              "custom_iam_instance_profile": "",
+              "customer_owned_ip_enabled": false,
+              "database_insights_mode": "",
+              "db_name": "",
+              "db_subnet_group_name": null,
+              "dedicated_log_volume": false,
+              "delete_automated_backups": true,
+              "deletion_protection": true,
+              "domain": "",
+              "domain_auth_secret_arn": "",
+              "domain_dns_ips": [],
+              "domain_fqdn": "",
+              "domain_iam_role_name": "",
+              "domain_ou": "",
+              "enabled_cloudwatch_logs_exports": [],
+              "endpoint": "orders.aaaaaaaaaa.eu-west-2.rds.amazonaws.com:5432",
+              "engine": "postgres",
+              "engine_lifecycle_support": "",
+              "engine_version": "9.3.3",
+              "engine_version_actual": "9.3.3",
+              "final_snapshot_identifier": null,
+              "hosted_zone_id": "",
+              "iam_database_authentication_enabled": false,
+              "id": "db-M5ENSHXFPU6XHZ4G4ZEI5QIO2U",
+              "identifier": "orders",
+              "identifier_prefix": "",
+              "instance_class": "db.t3.micro",
+              "iops": 0,
+              "kms_key_id": "",
+              "latest_restorable_time": "2026-12-27T21:15:51Z",
+              "license_model": "general-public-license",
+              "listener_endpoint": [],
+              "maintenance_window": "wed:06:38-wed:07:08",
+              "manage_master_user_password": null,
+              "master_user_secret": [],
+              "master_user_secret_kms_key_id": null,
+              "max_allocated_storage": 0,
+              "monitoring_interval": 0,
+              "monitoring_role_arn": "",
+              "multi_az": false,
+              "multi_tenant": false,
+              "nchar_character_set_name": "",
+              "network_type": "",
+              "option_group_name": "default:postgres-9-3",
+              "parameter_group_name": "default.postgres9.3",
+              "password": "fixture-only-1",
+              "password_wo": null,
+              "password_wo_version": null,
+              "performance_insights_enabled": false,
+              "performance_insights_kms_key_id": "",
+              "performance_insights_retention_period": 0,
+              "port": 5432,
+              "publicly_accessible": false,
+              "region": "eu-west-2",
+              "replica_mode": "",
+              "replicas": [],
+              "replicate_source_db": "",
+              "replicate_source_db_cluster": null,
+              "resource_id": "db-M5ENSHXFPU6XHZ4G4ZEI5QIO2U",
+              "restore_to_point_in_time": [],
+              "s3_import": [],
+              "skip_final_snapshot": true,
+              "snapshot_identifier": null,
+              "status": "available",
+              "storage_encrypted": false,
+              "storage_throughput": 0,
+              "storage_type": "gp2",
+              "tags": {},
+              "tags_all": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "timeouts": null,
+              "timezone": "",
+              "upgrade_rollout_order": "",
+              "upgrade_storage_config": null,
+              "username": "app",
+              "vpc_security_group_ids": [
+                "sg-fd09e6b43930d8311"
+              ],
+              "warning_event_categories": null
+            }
+          },
+          {
+            "address": "aws_ssm_parameter.bystander",
+            "identity": {
+              "account_id": "",
+              "name": "/bystander",
+              "region": "eu-west-2"
+            },
+            "identity_schema_version": 0,
+            "mode": "managed",
+            "name": "bystander",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "tags": {},
+              "tags_all": {},
+              "value": true,
+              "value_wo": true
+            },
+            "type": "aws_ssm_parameter",
+            "values": {
+              "allowed_pattern": "",
+              "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+              "data_type": "text",
+              "description": "v1",
+              "has_value_wo": false,
+              "id": "/bystander",
+              "insecure_value": null,
+              "key_id": "",
+              "name": "/bystander",
+              "overwrite": null,
+              "region": "eu-west-2",
+              "tags": {},
+              "tags_all": {
+                "CostCentre": "platform",
+                "Project": "fixture"
+              },
+              "tier": "Standard",
+              "type": "String",
+              "value": "x",
+              "value_wo": null,
+              "value_wo_version": null,
+              "version": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "resource_changes": [
+    {
+      "action_reason": "delete_because_no_resource_config",
+      "address": "aws_db_instance.db",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "after": null,
+        "after_sensitive": false,
+        "after_unknown": {},
+        "before": {
+          "address": "orders.aaaaaaaaaa.eu-west-2.rds.amazonaws.com",
+          "allocated_storage": 20,
+          "allow_major_version_upgrade": null,
+          "apply_immediately": false,
+          "arn": "arn:aws:rds:eu-west-2:123456789012:db:orders",
+          "auto_minor_version_upgrade": true,
+          "availability_zone": "eu-west-2a",
+          "backup_retention_period": 0,
+          "backup_target": "",
+          "backup_window": "13:14-13:44",
+          "blue_green_update": [],
+          "ca_cert_identifier": "rds-ca-default",
+          "character_set_name": "",
+          "copy_tags_to_snapshot": false,
+          "custom_iam_instance_profile": "",
+          "customer_owned_ip_enabled": false,
+          "database_insights_mode": "",
+          "db_name": "",
+          "db_subnet_group_name": null,
+          "dedicated_log_volume": false,
+          "delete_automated_backups": true,
+          "deletion_protection": true,
+          "domain": "",
+          "domain_auth_secret_arn": "",
+          "domain_dns_ips": [],
+          "domain_fqdn": "",
+          "domain_iam_role_name": "",
+          "domain_ou": "",
+          "enabled_cloudwatch_logs_exports": [],
+          "endpoint": "orders.aaaaaaaaaa.eu-west-2.rds.amazonaws.com:5432",
+          "engine": "postgres",
+          "engine_lifecycle_support": "",
+          "engine_version": "9.3.3",
+          "engine_version_actual": "9.3.3",
+          "final_snapshot_identifier": null,
+          "hosted_zone_id": "",
+          "iam_database_authentication_enabled": false,
+          "id": "db-M5ENSHXFPU6XHZ4G4ZEI5QIO2U",
+          "identifier": "orders",
+          "identifier_prefix": "",
+          "instance_class": "db.t3.micro",
+          "iops": 0,
+          "kms_key_id": "",
+          "latest_restorable_time": "2026-12-27T21:15:51Z",
+          "license_model": "general-public-license",
+          "listener_endpoint": [],
+          "maintenance_window": "wed:06:38-wed:07:08",
+          "manage_master_user_password": null,
+          "master_user_secret": [],
+          "master_user_secret_kms_key_id": null,
+          "max_allocated_storage": 0,
+          "monitoring_interval": 0,
+          "monitoring_role_arn": "",
+          "multi_az": false,
+          "multi_tenant": false,
+          "nchar_character_set_name": "",
+          "network_type": "",
+          "option_group_name": "default:postgres-9-3",
+          "parameter_group_name": "default.postgres9.3",
+          "password": "fixture-only-1",
+          "password_wo": null,
+          "password_wo_version": null,
+          "performance_insights_enabled": false,
+          "performance_insights_kms_key_id": "",
+          "performance_insights_retention_period": 0,
+          "port": 5432,
+          "publicly_accessible": false,
+          "region": "eu-west-2",
+          "replica_mode": "",
+          "replicas": [],
+          "replicate_source_db": "",
+          "replicate_source_db_cluster": null,
+          "resource_id": "db-M5ENSHXFPU6XHZ4G4ZEI5QIO2U",
+          "restore_to_point_in_time": [],
+          "s3_import": [],
+          "skip_final_snapshot": true,
+          "snapshot_identifier": null,
+          "status": "available",
+          "storage_encrypted": false,
+          "storage_throughput": 0,
+          "storage_type": "gp2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "timeouts": null,
+          "timezone": "",
+          "upgrade_rollout_order": "",
+          "upgrade_storage_config": null,
+          "username": "app",
+          "vpc_security_group_ids": [
+            "sg-fd09e6b43930d8311"
+          ],
+          "warning_event_categories": null
+        },
+        "before_identity": {
+          "account_id": "",
+          "identifier": "orders",
+          "region": "eu-west-2"
+        },
+        "before_sensitive": {
+          "blue_green_update": [],
+          "domain_dns_ips": [],
+          "enabled_cloudwatch_logs_exports": [],
+          "listener_endpoint": [],
+          "master_user_secret": [],
+          "password": true,
+          "password_wo": true,
+          "replicas": [],
+          "restore_to_point_in_time": [],
+          "s3_import": [],
+          "tags": {},
+          "tags_all": {},
+          "vpc_security_group_ids": [
+            false
+          ]
+        }
+      },
+      "mode": "managed",
+      "name": "db",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_db_instance"
+    },
+    {
+      "address": "aws_ssm_parameter.bystander",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v2",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null
+        },
+        "after_identity": {
+          "account_id": "",
+          "name": "/bystander",
+          "region": "eu-west-2"
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        },
+        "after_unknown": {
+          "tags": {},
+          "tags_all": {},
+          "version": true
+        },
+        "before": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "before_identity": {
+          "account_id": "",
+          "name": "/bystander",
+          "region": "eu-west-2"
+        },
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        }
+      },
+      "mode": "managed",
+      "name": "bystander",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_ssm_parameter"
+    }
+  ],
+  "resource_drift": [
+    {
+      "address": "aws_db_instance.db",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "address": "orders.aaaaaaaaaa.eu-west-2.rds.amazonaws.com",
+          "allocated_storage": 20,
+          "allow_major_version_upgrade": null,
+          "apply_immediately": false,
+          "arn": "arn:aws:rds:eu-west-2:123456789012:db:orders",
+          "auto_minor_version_upgrade": true,
+          "availability_zone": "eu-west-2a",
+          "backup_retention_period": 0,
+          "backup_target": "",
+          "backup_window": "13:14-13:44",
+          "blue_green_update": [],
+          "ca_cert_identifier": "rds-ca-default",
+          "character_set_name": "",
+          "copy_tags_to_snapshot": false,
+          "custom_iam_instance_profile": "",
+          "customer_owned_ip_enabled": false,
+          "database_insights_mode": "",
+          "db_name": "",
+          "db_subnet_group_name": null,
+          "dedicated_log_volume": false,
+          "delete_automated_backups": true,
+          "deletion_protection": true,
+          "domain": "",
+          "domain_auth_secret_arn": "",
+          "domain_dns_ips": [],
+          "domain_fqdn": "",
+          "domain_iam_role_name": "",
+          "domain_ou": "",
+          "enabled_cloudwatch_logs_exports": [],
+          "endpoint": "orders.aaaaaaaaaa.eu-west-2.rds.amazonaws.com:5432",
+          "engine": "postgres",
+          "engine_lifecycle_support": "",
+          "engine_version": "9.3.3",
+          "engine_version_actual": "9.3.3",
+          "final_snapshot_identifier": null,
+          "hosted_zone_id": "",
+          "iam_database_authentication_enabled": false,
+          "id": "db-M5ENSHXFPU6XHZ4G4ZEI5QIO2U",
+          "identifier": "orders",
+          "identifier_prefix": "",
+          "instance_class": "db.t3.micro",
+          "iops": 0,
+          "kms_key_id": "",
+          "latest_restorable_time": "2026-12-27T21:15:51Z",
+          "license_model": "general-public-license",
+          "listener_endpoint": [],
+          "maintenance_window": "wed:06:38-wed:07:08",
+          "manage_master_user_password": null,
+          "master_user_secret": [],
+          "master_user_secret_kms_key_id": null,
+          "max_allocated_storage": 0,
+          "monitoring_interval": 0,
+          "monitoring_role_arn": "",
+          "multi_az": false,
+          "multi_tenant": false,
+          "nchar_character_set_name": "",
+          "network_type": "",
+          "option_group_name": "default:postgres-9-3",
+          "parameter_group_name": "default.postgres9.3",
+          "password": "fixture-only-1",
+          "password_wo": null,
+          "password_wo_version": null,
+          "performance_insights_enabled": false,
+          "performance_insights_kms_key_id": "",
+          "performance_insights_retention_period": 0,
+          "port": 5432,
+          "publicly_accessible": false,
+          "region": "eu-west-2",
+          "replica_mode": "",
+          "replicas": [],
+          "replicate_source_db": "",
+          "replicate_source_db_cluster": null,
+          "resource_id": "db-M5ENSHXFPU6XHZ4G4ZEI5QIO2U",
+          "restore_to_point_in_time": [],
+          "s3_import": [],
+          "skip_final_snapshot": true,
+          "snapshot_identifier": null,
+          "status": "available",
+          "storage_encrypted": false,
+          "storage_throughput": 0,
+          "storage_type": "gp2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "timeouts": null,
+          "timezone": "",
+          "upgrade_rollout_order": "",
+          "upgrade_storage_config": null,
+          "username": "app",
+          "vpc_security_group_ids": [
+            "sg-fd09e6b43930d8311"
+          ],
+          "warning_event_categories": null
+        },
+        "after_sensitive": {
+          "blue_green_update": [],
+          "domain_dns_ips": [],
+          "enabled_cloudwatch_logs_exports": [],
+          "listener_endpoint": [],
+          "master_user_secret": [],
+          "password": true,
+          "password_wo": true,
+          "replicas": [],
+          "restore_to_point_in_time": [],
+          "s3_import": [],
+          "tags": {},
+          "tags_all": {},
+          "vpc_security_group_ids": [
+            false
+          ]
+        },
+        "after_unknown": {},
+        "before": {
+          "address": "orders.aaaaaaaaaa.eu-west-2.rds.amazonaws.com",
+          "allocated_storage": 20,
+          "allow_major_version_upgrade": null,
+          "apply_immediately": false,
+          "arn": "arn:aws:rds:eu-west-2:123456789012:db:orders",
+          "auto_minor_version_upgrade": true,
+          "availability_zone": "eu-west-2a",
+          "backup_retention_period": 0,
+          "backup_target": "",
+          "backup_window": "13:14-13:44",
+          "blue_green_update": [],
+          "ca_cert_identifier": "rds-ca-default",
+          "character_set_name": "",
+          "copy_tags_to_snapshot": false,
+          "custom_iam_instance_profile": "",
+          "customer_owned_ip_enabled": false,
+          "database_insights_mode": "",
+          "db_name": "",
+          "db_subnet_group_name": null,
+          "dedicated_log_volume": false,
+          "delete_automated_backups": true,
+          "deletion_protection": true,
+          "domain": "",
+          "domain_auth_secret_arn": "",
+          "domain_dns_ips": null,
+          "domain_fqdn": "",
+          "domain_iam_role_name": "",
+          "domain_ou": "",
+          "enabled_cloudwatch_logs_exports": null,
+          "endpoint": "orders.aaaaaaaaaa.eu-west-2.rds.amazonaws.com:5432",
+          "engine": "postgres",
+          "engine_lifecycle_support": "",
+          "engine_version": "9.3.3",
+          "engine_version_actual": "9.3.3",
+          "final_snapshot_identifier": null,
+          "hosted_zone_id": "",
+          "iam_database_authentication_enabled": false,
+          "id": "db-M5ENSHXFPU6XHZ4G4ZEI5QIO2U",
+          "identifier": "orders",
+          "identifier_prefix": "",
+          "instance_class": "db.t3.micro",
+          "iops": 0,
+          "kms_key_id": "",
+          "latest_restorable_time": "2026-12-27T21:15:47Z",
+          "license_model": "general-public-license",
+          "listener_endpoint": [],
+          "maintenance_window": "wed:06:38-wed:07:08",
+          "manage_master_user_password": null,
+          "master_user_secret": [],
+          "master_user_secret_kms_key_id": null,
+          "max_allocated_storage": 0,
+          "monitoring_interval": 0,
+          "monitoring_role_arn": "",
+          "multi_az": false,
+          "multi_tenant": false,
+          "nchar_character_set_name": "",
+          "network_type": "",
+          "option_group_name": "default:postgres-9-3",
+          "parameter_group_name": "default.postgres9.3",
+          "password": "fixture-only-1",
+          "password_wo": null,
+          "password_wo_version": null,
+          "performance_insights_enabled": false,
+          "performance_insights_kms_key_id": "",
+          "performance_insights_retention_period": 0,
+          "port": 5432,
+          "publicly_accessible": false,
+          "region": "eu-west-2",
+          "replica_mode": "",
+          "replicas": [],
+          "replicate_source_db": "",
+          "replicate_source_db_cluster": null,
+          "resource_id": "db-M5ENSHXFPU6XHZ4G4ZEI5QIO2U",
+          "restore_to_point_in_time": [],
+          "s3_import": [],
+          "skip_final_snapshot": true,
+          "snapshot_identifier": null,
+          "status": "available",
+          "storage_encrypted": false,
+          "storage_throughput": 0,
+          "storage_type": "gp2",
+          "tags": null,
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "timeouts": null,
+          "timezone": "",
+          "upgrade_rollout_order": "",
+          "upgrade_storage_config": null,
+          "username": "app",
+          "vpc_security_group_ids": [
+            "sg-fd09e6b43930d8311"
+          ],
+          "warning_event_categories": null
+        },
+        "before_sensitive": {
+          "blue_green_update": [],
+          "listener_endpoint": [],
+          "master_user_secret": [],
+          "password": true,
+          "password_wo": true,
+          "replicas": [],
+          "restore_to_point_in_time": [],
+          "s3_import": [],
+          "tags_all": {},
+          "vpc_security_group_ids": [
+            false
+          ]
+        }
+      },
+      "mode": "managed",
+      "name": "db",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_db_instance"
+    },
+    {
+      "address": "aws_ssm_parameter.bystander",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": {},
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        },
+        "after_unknown": {},
+        "before": {
+          "allowed_pattern": "",
+          "arn": "arn:aws:ssm:eu-west-2:123456789012:parameter/bystander",
+          "data_type": "text",
+          "description": "v1",
+          "has_value_wo": false,
+          "id": "/bystander",
+          "insecure_value": null,
+          "key_id": "",
+          "name": "/bystander",
+          "overwrite": null,
+          "region": "eu-west-2",
+          "tags": null,
+          "tags_all": {
+            "CostCentre": "platform",
+            "Project": "fixture"
+          },
+          "tier": "Standard",
+          "type": "String",
+          "value": "x",
+          "value_wo": null,
+          "value_wo_version": null,
+          "version": 1
+        },
+        "before_sensitive": {
+          "tags_all": {},
+          "value": true,
+          "value_wo": true
+        }
+      },
+      "mode": "managed",
+      "name": "bystander",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_ssm_parameter"
+    }
+  ],
+  "terraform_version": "1.13.3",
+  "timestamp": "2026-12-27T21:15:50Z",
+  "variables": {
+    "cost_centre": {
+      "value": "platform"
+    }
+  }
+}

@@ -43,6 +43,13 @@ do; it runs in milliseconds and needs no Docker. Add a moto fixture when the que
 what the provider does, not what tfimpact says about it.
 5. Add or extend a test that asserts the findings for that fixture.
 
+## Adding a reason an apply fails
+
+`[[blocker]]`, `[[unique]]` and `[[in_use]]` in a knowledge file say why AWS refuses a delete or a create. Add a
+scenario under [`testdata/applies/`](testdata/applies/), and its fixed version ending in `-ok`, and record both with
+`testdata/applies/generate.sh`. Set `certain = true` only when the plan alone settles it. If moto does not enforce
+the refusal, link the AWS documentation in the pull request and add a unit test instead.
+
 ## False-positive policy
 
 A rule that fires on a safe change is a bug. Open an issue with the false-positive template and attach the fixture, redacted. A fix comes with a regression fixture. A missed destructive change is more serious and is treated as a security issue (see SECURITY.md).

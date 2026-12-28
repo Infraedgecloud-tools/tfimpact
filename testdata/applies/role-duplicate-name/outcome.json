@@ -1,0 +1,21 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "aws_iam_role.two"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "creating IAM Role (worker): operation error IAM: CreateRole, https response error StatusCode: 409, EntityAlreadyExists: Role with name worker already exists."
+  ],
+  "failed": [
+    {
+      "action": "create",
+      "address": "aws_iam_role.one"
+    }
+  ]
+}

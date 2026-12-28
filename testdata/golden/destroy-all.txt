@@ -1,15 +1,23 @@
-tfimpact: 3 changes destroy data, 5 changes interrupt service, 2 minor
+tfimpact: this apply will fail in 1 place, 3 changes destroy data, 5 changes interrupt service, 2 minor
 Plan: 0 to add, 0 to change, 10 to destroy. Terraform/OpenTofu 1.15.5 · 10 resources.
+
+WHAT THIS APPLY LEAVES BEHIND
+  * Stops at: aws_db_instance.app
+  * Never reached: aws_db_subnet_group.app, aws_subnet.a, aws_subnet.b, aws_vpc.main
+  * Changed anyway: aws_cloudwatch_log_group.keep, aws_dynamodb_table.orders, aws_lb.public, aws_s3_bucket.exports, aws_sns_topic.alerts
 
 CRITICAL (1)
   * aws_s3_bucket.exports will be destroyed, losing every object and object version in the bucket [PLAN-DATA-001]
     The S3 bucket is destroyed because it is no longer in the configuration. force_destroy = true, so all objects and versions are deleted first without asking.
     -> If removing it is intended, take a backup or snapshot first and keep it until the change has settled. If it was renamed or moved in code, add a moved block instead of recreating it.
 
-HIGH (2)
-  * aws_db_instance.app will be destroyed, losing the database and everything stored in it [PLAN-DATA-001]
-    The RDS database instance is destroyed because it is no longer in the configuration. Automated backups are disabled (backup_retention_period = 0). Deletion protection is on, so AWS will refuse the delete and the apply will fail before anything is lost; a final snapshot will be taken first, so the data can be restored.
+HIGH (3)
+  * aws_db_instance.app is planned for destruction, which would lose the database and everything stored in it [PLAN-DATA-001]
+    This apply cannot delete it (see PLAN-FAIL-001), so the data survives until that is cleared; an apply after that loses it. The RDS database instance is destroyed because it is no longer in the configuration. Automated backups are disabled (backup_retention_period = 0). Deletion protection is on, so AWS will refuse the delete and the apply will fail before anything is lost; a final snapshot will be taken first, so the data can be restored.
     -> If removing it is intended, take a backup or snapshot first and keep it until the change has settled. If it was renamed or moved in code, add a moved block instead of recreating it.
+  * The apply will fail at aws_db_instance.app, when deleting it [PLAN-FAIL-001]
+    deletion_protection is on, so AWS refuses the delete. Terraform plans this without complaint; the apply stops with InvalidParameterCombination: Cannot delete protected DB Instance.
+    -> If it really should go, turn deletion_protection off and apply that on its own first.
   * aws_dynamodb_table.orders will be destroyed, losing every item in the table [PLAN-DATA-001]
     The DynamoDB table is destroyed because it is no longer in the configuration. Deletion protection is off. Point-in-time recovery is on, so AWS keeps a system backup for 35 days after deletion that can be restored to a new table.
     -> If removing it is intended, take a backup or snapshot first and keep it until the change has settled. If it was renamed or moved in code, add a moved block instead of recreating it.

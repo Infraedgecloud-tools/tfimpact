@@ -27,6 +27,8 @@ const (
 	RulePolicyUnknown = "PLAN-IAM-002"     // IAM policy document not known until apply
 	RuleIngressOpened = "PLAN-NET-001"     // ingress opened to the world
 	RuleExposure      = "PLAN-EXPOSE-001"  // protection removed or exposure flag set
+	RuleApplyFails    = "PLAN-FAIL-001"    // the apply cannot finish
+	RuleApplyMayFail  = "PLAN-FAIL-002"    // the apply may stop, depending on what the plan cannot show
 )
 
 const product = "tfimpact"
@@ -52,6 +54,9 @@ type analysis struct {
 	res       *findings.Result
 	explained map[string]bool // addresses already covered by a rename finding
 	flagged   map[string]bool // addresses with at least one finding
+	graph     *plan.Graph
+	single    map[string]bool    // blocks with exactly one instance, without count or for_each
+	refused   map[string]failure // deletes that are certain to be refused
 }
 
 type change struct {
@@ -64,6 +69,12 @@ type change struct {
 
 func (a *analysis) run() {
 	a.flagged = map[string]bool{}
+	a.single = map[string]bool{}
+	for _, rc := range a.p.ResourceChanges {
+		// Two entries for one block means a module called more than once.
+		_, seen := a.single[plan.ConfigAddress(rc.Address)]
+		a.single[plan.ConfigAddress(rc.Address)] = !seen && plan.ConfigAddress(rc.Address) == rc.Address
+	}
 	var changes []change
 	for _, rc := range a.p.ResourceChanges {
 		if rc.Mode == "data" {
@@ -98,6 +109,7 @@ func (a *analysis) run() {
 		a.count(c)
 		changes = append(changes, c)
 	}
+	a.failures(changes)
 	a.renames(changes)
 	for _, c := range changes {
 		switch c.kind {
@@ -304,11 +316,18 @@ func (a *analysis) deleted(c change) {
 			sev = findings.High
 		}
 		sev = capSeverity(sev, c.know.DataSeverity)
+		title := fmt.Sprintf("`%s` will be destroyed, losing %s", c.rc.Address, c.know.Data)
+		stopped := ""
+		if _, ok := a.refused[c.rc.Address]; ok {
+			sev = capSeverity(sev, string(findings.High))
+			title = fmt.Sprintf("`%s` is planned for destruction, which would lose %s", c.rc.Address, c.know.Data)
+			stopped = refusedNote
+		}
 		a.add(findings.Finding{
 			RuleID:         RuleDataDestroyed,
 			Severity:       sev,
-			Title:          fmt.Sprintf("`%s` will be destroyed, losing %s", c.rc.Address, c.know.Data),
-			Observed:       joinSentences(fmt.Sprintf("The %s is destroyed%s.", c.know.Display, why), c.know.LossNote, sentence(mit), sentence(safe)),
+			Title:          title,
+			Observed:       joinSentences(stopped, fmt.Sprintf("The %s is destroyed%s.", c.know.Display, why), c.know.LossNote, sentence(mit), sentence(safe)),
 			Recommendation: "If removing it is intended, take a backup or snapshot first and keep it until the change has settled. If it was renamed or moved in code, add a `moved` block instead of recreating it.",
 			Domain:         "data",
 			Path:           ptr(c.rc.Address),
@@ -371,6 +390,9 @@ func tagsFor(c change, tags ...string) []string {
 	return out
 }
 
+// refusedNote opens a data finding whose delete cannot go through as planned.
+const refusedNote = "This apply cannot delete it (see PLAN-FAIL-001), so the data survives until that is cleared; an apply after that loses it."
+
 func deleteReason(reason string) string {
 	switch reason {
 	case "delete_because_no_resource_config":
@@ -419,11 +441,18 @@ func (a *analysis) replacement(c change, before map[string]any) {
 		if kept != "" {
 			safe = append(safe, kept)
 		}
+		title := fmt.Sprintf("`%s` will be destroyed and recreated, losing %s", c.rc.Address, c.know.Data)
+		stopped := ""
+		if _, ok := a.refused[c.rc.Address]; ok {
+			sev = capSeverity(sev, string(findings.High))
+			title = fmt.Sprintf("`%s` is planned for replacement, which would lose %s", c.rc.Address, c.know.Data)
+			stopped = refusedNote
+		}
 		a.add(findings.Finding{
 			RuleID:         RuleDataReplaced,
 			Severity:       sev,
-			Title:          fmt.Sprintf("`%s` will be destroyed and recreated, losing %s", c.rc.Address, c.know.Data),
-			Observed:       joinSentences(reason+order, c.know.LossNote, sentence(mit), sentence(safe)),
+			Title:          title,
+			Observed:       joinSentences(stopped, reason+order, c.know.LossNote, sentence(mit), sentence(safe)),
 			Recommendation: fmt.Sprintf("If the change is intended, take a snapshot or backup first and plan the cutover. If the replacement is a surprise, revert %s. `lifecycle { prevent_destroy = true }` makes Terraform refuse a plan like this.", attrList(c.rc.Change.ReplacePathStrings())),
 			Domain:         "data",
 			Path:           ptr(c.rc.Address),

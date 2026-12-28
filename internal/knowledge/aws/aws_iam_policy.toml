@@ -6,3 +6,7 @@ identity = ["name"]
 [[policy]]
 attr = "policy"
 kind = "identity"
+
+[[unique]]
+attrs = ["name", "path"]
+error = "EntityAlreadyExists"

@@ -11,6 +11,8 @@ type RuleInfo struct {
 // Catalogue lists every rule tfimpact can emit, in display order.
 var Catalogue = []RuleInfo{
 	{"PLAN-COVERAGE-001", "coverage", "low", "A resource type, provider or action combination is unassessed. Generic plan action facts are still reported."},
+	{RuleApplyFails, "apply", "high", "The apply cannot finish: a delete AWS or the provider will refuse, a name still taken, a range that overlaps. Terraform plans it without complaint. The report says what a stopped apply leaves behind."},
+	{RuleApplyMayFail, "apply", "medium", "The apply stops if something the plan cannot show is true, such as a bucket that is not empty, or if two unordered steps run the wrong way round. The finding names the condition."},
 	{RuleDataDestroyed, "data", "high–critical", "A resource that holds data is destroyed. Names what is lost and which mitigations (final snapshot, deletion protection, recovery window, backups) apply or are missing."},
 	{RuleDataReplaced, "data", "high–critical", "A resource that holds data is destroyed and recreated, with the attribute that forced the replacement."},
 	{RuleRename, "change", "high–critical", "A resource was renamed in code without a moved block: one address is destroyed and another is created with the same identity."},

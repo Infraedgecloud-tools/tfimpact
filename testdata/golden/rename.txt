@@ -1,10 +1,23 @@
-tfimpact: 1 change destroys data, 1 minor, 1 routine
+tfimpact: it may fail in 2 places, 1 change destroys data, 1 minor, 1 routine
 Plan: 2 to add, 0 to change, 2 to destroy (1 move, 2 unchanged). Terraform/OpenTofu 1.15.5 · 6 resources.
+
+WHAT IS LEFT BEHIND IF IT DOES FAIL
+  * Stops at: aws_s3_bucket.audit_logs, aws_s3_bucket.logs
+  * Never reached: aws_s3_bucket_versioning.audit_logs
+  * Changed anyway: aws_s3_bucket_versioning.logs
 
 CRITICAL (1)
   * aws_s3_bucket.logs and aws_s3_bucket.audit_logs share an identity across a destroy/create pair: possible address rename [PLAN-RENAME-001]
     aws_s3_bucket.logs will be destroyed because it left the configuration, and aws_s3_bucket.audit_logs will be created with the same bucket ("fixture-alb-access-logs-eu-west-2"). A shared identity suggests a possible address rename; it does not establish that these are the same cloud object. The S3 bucket would be destroyed with it, losing every object and object version in the bucket.
     -> Confirm that both entries refer to the same provider configuration, account, region and cloud object before considering a moved block (from = aws_s3_bucket.logs, to = aws_s3_bucket.audit_logs). Otherwise review the intended migration and any uniqueness constraints on bucket.
+
+MEDIUM (2)
+  * The apply may fail at aws_s3_bucket.audit_logs, when creating it [PLAN-FAIL-002]
+    aws_s3_bucket.logs has the same bucket and is deleted in the same apply, in no fixed order, so the create may run first. Terraform plans this without complaint; the apply stops with BucketAlreadyOwnedByYou.
+    -> If this is a rename, add moved { from = aws_s3_bucket.logs, to = aws_s3_bucket.audit_logs } and nothing is destroyed.
+  * The apply may fail at aws_s3_bucket.logs, when deleting it [PLAN-FAIL-002]
+    force_destroy is off, so AWS refuses the delete if the bucket holds any object, or any old version of one. Terraform plans this without complaint; the apply stops with BucketNotEmpty.
+    -> Check what is in it. If it can all go, set force_destroy = true and apply that on its own first.
 
 LOW (1)
   * aws_s3_bucket_versioning.logs will be destroyed [PLAN-DELETE-001]

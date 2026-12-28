@@ -1,0 +1,17 @@
+{
+  "completed": [
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "creating IAM Role (shared): operation error IAM: CreateRole, https response error StatusCode: 409, EntityAlreadyExists: Role with name shared already exists."
+  ],
+  "failed": [
+    {
+      "action": "create",
+      "address": "aws_iam_role.this"
+    }
+  ]
+}
