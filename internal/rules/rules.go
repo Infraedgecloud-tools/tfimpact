@@ -25,6 +25,8 @@ const (
 	RuleDisruptive    = "PLAN-DISRUPT-001"  // in-place change with a service effect
 	RulePolicyWidened = "PLAN-IAM-001"      // IAM policy document widened
 	RulePolicyUnknown = "PLAN-IAM-002"      // IAM policy document not known until apply
+	RuleAccessGained  = "PLAN-IAM-003"      // a principal is given a broad policy by attachment
+	RuleAccessLost    = "PLAN-IAM-004"      // a principal can do less than before
 	RuleIngressOpened = "PLAN-NET-001"      // ingress opened to the world
 	RuleExposure      = "PLAN-EXPOSE-001"   // protection removed or exposure flag set
 	RuleCoverage      = "PLAN-COVERAGE-001" // no rules for this change
@@ -119,6 +121,7 @@ func (a *analysis) run() {
 			a.created(c)
 		}
 	}
+	a.access(changes)
 	a.routine(changes)
 	a.drift()
 	findings.Sort(a.res.Findings)

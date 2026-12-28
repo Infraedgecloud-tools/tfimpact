@@ -1,0 +1,272 @@
+{
+  "apply": {
+    "failing": [],
+    "left_destroyed": [],
+    "lost": [],
+    "not_applied": [],
+    "still_applied": [],
+    "unclear": [],
+    "verdict": "no-known-blocker"
+  },
+  "coverage": {
+    "assessed": 9,
+    "changes": 9,
+    "complete": true,
+    "unassessed": []
+  },
+  "drift": [],
+  "findings": [
+    {
+      "domain": "security",
+      "id": "fnd_4d903cac55bd89db",
+      "line": null,
+      "metadata": {
+        "attribute": "policy_arn",
+        "grants": [
+          "allows every action on every resource in the account"
+        ],
+        "resource_type": "aws_iam_role_policy_attachment"
+      },
+      "observed": "It attaches `AdministratorAccess`, which allows every action on every resource in the account.",
+      "path": "aws_iam_role_policy_attachment.ci",
+      "product": "tfimpact",
+      "recommendation": "Attach a policy with only the actions and resources this workload uses. If broad access is intended, say why in the change and who approved it.",
+      "rule_id": "PLAN-IAM-003",
+      "severity": "critical",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_iam_role_policy_attachment",
+        "iam",
+        "attachment"
+      ],
+      "title": "`aws_iam_role_policy_attachment.ci` gives `aws_iam_role.ci` broad access"
+    },
+    {
+      "domain": "security",
+      "id": "fnd_8157dcca0c69e93a",
+      "line": null,
+      "metadata": {
+        "attribute": "policy_arn",
+        "grants": [
+          "grants `dynamodb:*` on all resources"
+        ],
+        "resource_type": "aws_iam_role_policy_attachment"
+      },
+      "observed": "It attaches `aws_iam_policy.wide`, which grants `dynamodb:*` on all resources.",
+      "path": "aws_iam_role_policy_attachment.wide",
+      "product": "tfimpact",
+      "recommendation": "Attach a policy with only the actions and resources this workload uses. If broad access is intended, say why in the change and who approved it.",
+      "rule_id": "PLAN-IAM-003",
+      "severity": "high",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_iam_role_policy_attachment",
+        "iam",
+        "attachment"
+      ],
+      "title": "`aws_iam_role_policy_attachment.wide` gives `aws_iam_role.app` broad access"
+    },
+    {
+      "domain": "availability",
+      "id": "fnd_ce7946a0c7a4195a",
+      "line": null,
+      "metadata": {
+        "removed": [
+          "loses the policy `CloudWatchLogsReadOnlyAccess`",
+          "no longer allows `sqs:DeleteMessage`, `sqs:ReceiveMessage` on `arn:aws:sqs:eu-west-2:123456789012:jobs`"
+        ],
+        "resource_type": "aws_iam_policy"
+      },
+      "observed": "After this apply: loses the policy `CloudWatchLogsReadOnlyAccess`; no longer allows `sqs:DeleteMessage`, `sqs:ReceiveMessage` on `arn:aws:sqs:eu-west-2:123456789012:jobs`. Anything that relies on this starts to fail with AccessDenied.",
+      "path": "aws_iam_policy.queue",
+      "product": "tfimpact",
+      "recommendation": "Check that nothing uses it first: IAM's last accessed information shows which services a role, user or policy has called. If it is still needed, keep it in the same change.",
+      "rule_id": "PLAN-IAM-004",
+      "severity": "medium",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_iam_policy",
+        "iam",
+        "access-removed"
+      ],
+      "title": "`aws_iam_role.app` loses permissions it has now"
+    },
+    {
+      "domain": "availability",
+      "id": "fnd_9da45b0ae53b67e3",
+      "line": null,
+      "metadata": {
+        "removed": [
+          "no longer allows `sqs:DeleteMessage`, `sqs:ReceiveMessage` on `arn:aws:sqs:eu-west-2:123456789012:jobs`"
+        ],
+        "resource_type": "aws_iam_policy"
+      },
+      "observed": "After this apply: no longer allows `sqs:DeleteMessage`, `sqs:ReceiveMessage` on `arn:aws:sqs:eu-west-2:123456789012:jobs`. Anything that relies on this starts to fail with AccessDenied.",
+      "path": "aws_iam_policy.queue",
+      "product": "tfimpact",
+      "recommendation": "Check that nothing uses it first: IAM's last accessed information shows which services a role, user or policy has called. If it is still needed, keep it in the same change.",
+      "rule_id": "PLAN-IAM-004",
+      "severity": "medium",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_iam_policy",
+        "iam",
+        "access-removed"
+      ],
+      "title": "`aws_iam_role.worker` loses permissions it has now"
+    },
+    {
+      "domain": "availability",
+      "id": "fnd_e21b6c7f8a4bbb98",
+      "line": null,
+      "metadata": {
+        "removed": [
+          "no longer names `Service:lambda.amazonaws.com`"
+        ],
+        "resource_type": "aws_iam_role"
+      },
+      "observed": "After this apply: no longer names `Service:lambda.amazonaws.com`. Anything that relies on this starts to fail with AccessDenied.",
+      "path": "aws_iam_role.worker",
+      "product": "tfimpact",
+      "recommendation": "Check that nothing uses it first: IAM's last accessed information shows which services a role, user or policy has called. If it is still needed, keep it in the same change.",
+      "rule_id": "PLAN-IAM-004",
+      "severity": "medium",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_iam_role",
+        "iam",
+        "access-removed"
+      ],
+      "title": "`aws_iam_role.worker`: fewer principals can assume this role"
+    },
+    {
+      "domain": "change",
+      "id": "fnd_4c498b4166615b73",
+      "line": null,
+      "metadata": {
+        "action_reason": "delete_because_no_resource_config",
+        "resource_type": "aws_iam_role_policy"
+      },
+      "observed": "The IAM role inline policy is destroyed because it is no longer in the configuration.",
+      "path": "aws_iam_role_policy.moved",
+      "product": "tfimpact",
+      "recommendation": "Confirm nothing outside this configuration still depends on it.",
+      "rule_id": "PLAN-DELETE-001",
+      "severity": "low",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_iam_role_policy",
+        "destroy"
+      ],
+      "title": "`aws_iam_role_policy.moved` will be destroyed"
+    },
+    {
+      "domain": "change",
+      "id": "fnd_18c57755809aa059",
+      "line": null,
+      "metadata": {
+        "action_reason": "delete_because_no_resource_config",
+        "resource_type": "aws_iam_role_policy_attachment"
+      },
+      "observed": "The IAM role policy attachment is destroyed because it is no longer in the configuration.",
+      "path": "aws_iam_role_policy_attachment.logs",
+      "product": "tfimpact",
+      "recommendation": "Confirm nothing outside this configuration still depends on it.",
+      "rule_id": "PLAN-DELETE-001",
+      "severity": "low",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_iam_role_policy_attachment",
+        "destroy"
+      ],
+      "title": "`aws_iam_role_policy_attachment.logs` will be destroyed"
+    }
+  ],
+  "generated_at": "2026-10-10T12:00:00Z",
+  "moves": [],
+  "policy": {
+    "configured": false,
+    "exclusions": [],
+    "path": null
+  },
+  "privacy": {
+    "note": "tfimpact runs locally. Nothing is sent anywhere; sensitive values are masked.",
+    "telemetry": false,
+    "uploaded": false
+  },
+  "routine": [
+    {
+      "type": "aws_iam_policy",
+      "addresses": [
+        "aws_iam_policy.moved"
+      ],
+      "summary": "created"
+    },
+    {
+      "type": "aws_iam_role_policy_attachment",
+      "addresses": [
+        "aws_iam_role_policy_attachment.moved"
+      ],
+      "summary": "created"
+    },
+    {
+      "type": "aws_iam_role",
+      "addresses": [
+        "aws_iam_role.ci"
+      ],
+      "summary": "created"
+    }
+  ],
+  "schema_version": "1.3",
+  "source": {
+    "format_version": "1.2",
+    "kind": "terraform-plan",
+    "root": "../../testdata/plans/iam-access/plan.json",
+    "terraform_version": "1.13.3"
+  },
+  "summary": {
+    "changes": {
+      "create": 5,
+      "update": 2,
+      "delete": 2,
+      "replace": 0,
+      "no_op": 5,
+      "read": 0,
+      "forget": 0,
+      "move": 0,
+      "import": 0,
+      "drift": 0,
+      "tag_only": 0,
+      "unrecognised": 0
+    },
+    "excluded_files": 0,
+    "findings": 7,
+    "resources": 14,
+    "scanned_files": 1,
+    "severity": {
+      "critical": 1,
+      "high": 1,
+      "low": 2,
+      "medium": 3
+    },
+    "skipped_files": 0,
+    "suppressed_findings": 0,
+    "total_findings": 7
+  },
+  "tool": "tfimpact",
+  "tool_version": "test"
+}

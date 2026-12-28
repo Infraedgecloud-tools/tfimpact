@@ -122,12 +122,13 @@ type Drift struct {
 
 // Reasons why a change, or one attribute of it, was not assessed.
 const (
-	UnknownType   = "unknown-type"      // no knowledge file for this AWS resource type
-	OtherProvider = "other-provider"    // tfimpact knows AWS only
-	UnknownAction = "unknown-action"    // an action combination it does not recognise
-	KnownAtApply  = "known-after-apply" // the value is not in the plan yet
-	SensitiveText = "sensitive"         // the value is marked sensitive
-	Unreadable    = "unreadable"        // not a policy document it can parse
+	UnknownType     = "unknown-type"      // no knowledge file for this AWS resource type
+	OtherProvider   = "other-provider"    // tfimpact knows AWS only
+	UnknownAction   = "unknown-action"    // an action combination it does not recognise
+	KnownAtApply    = "known-after-apply" // the value is not in the plan yet
+	SensitiveText   = "sensitive"         // the value is marked sensitive
+	Unreadable      = "unreadable"        // not a policy document it can parse
+	PolicyElsewhere = "policy-elsewhere"  // a policy is attached whose content the plan does not hold
 )
 
 // Unassessed is a change the report cannot vouch for. Without an attribute the

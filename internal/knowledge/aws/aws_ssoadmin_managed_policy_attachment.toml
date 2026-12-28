@@ -1,0 +1,3 @@
+type = "aws_ssoadmin_managed_policy_attachment"
+display = "permission set policy attachment"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ssoadmin_managed_policy_attachment"

@@ -37,7 +37,7 @@ func Headline(r *findings.Result) string {
 		}
 		return s
 	}
-	var data, security, availability, replaced, other, minor, unassessed, fails, mayFail, lost int
+	var data, security, availability, replaced, other, minor, unassessed, fails, mayFail, lost, access int
 	for _, f := range active {
 		switch f.RuleID {
 		case "PLAN-FAIL-001":
@@ -68,6 +68,8 @@ func Headline(r *findings.Result) string {
 			// stops. Counting it as "interrupts service" overstated the plan.
 			if f.RuleID == "PLAN-REPLACE-001" && f.Severity.Rank() < findings.High.Rank() {
 				replaced++
+			} else if f.RuleID == "PLAN-IAM-004" {
+				access++
 			} else {
 				availability++
 			}
@@ -101,6 +103,9 @@ func Headline(r *findings.Result) string {
 	}
 	if availability > 0 {
 		parts = append(parts, fmt.Sprintf("%s service", pluralVerb(availability, "change", "interrupts", "interrupt")))
+	}
+	if access > 0 {
+		parts = append(parts, fmt.Sprintf("%s access", pluralVerb(access, "change", "takes away", "take away")))
 	}
 	if replaced > 0 {
 		parts = append(parts, fmt.Sprintf("%d replaced", replaced))
