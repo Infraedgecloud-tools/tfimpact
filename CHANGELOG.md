@@ -6,6 +6,12 @@ meaning; a rule that needs different semantics gets a new ID.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-28
+
+Built and published by hand, not by the release workflow. It has no signed checksums, no
+build provenance and no container image, so the Action still installs 0.2.1 unless you ask
+for `version: '0.3.0'` with `verify-provenance: 'false'`.
+
 ### Added
 - `PLAN-FAIL-001` and `PLAN-FAIL-002`: whether the apply will finish. Terraform plans a
   refused delete or a name that is taken without complaint, and the apply then stops
@@ -127,7 +133,8 @@ Release assets are six OS/architecture archives and `checksums.txt`, each with a
 build-provenance attestation. Signed checksums, SBOMs and Linux packages start at
 v0.2.0.
 
-[Unreleased]: https://github.com/infraedgecloud-tools/tfimpact/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/infraedgecloud-tools/tfimpact/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/infraedgecloud-tools/tfimpact/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/infraedgecloud-tools/tfimpact/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/infraedgecloud-tools/tfimpact/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/infraedgecloud-tools/tfimpact/releases/tag/v0.1.0
