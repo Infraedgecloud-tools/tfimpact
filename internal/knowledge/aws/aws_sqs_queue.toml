@@ -9,3 +9,8 @@ identity = ["name"]
 [[policy]]
 attr = "policy"
 kind = "resource"
+
+[[retention]]
+attr = "message_retention_seconds"
+unit = "seconds"
+data = "messages"

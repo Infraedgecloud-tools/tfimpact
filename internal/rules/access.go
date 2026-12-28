@@ -574,6 +574,8 @@ func (a *analysis) narrowedDocuments(changes []change, d *directory) {
 			sort.Strings(lines)
 			title, note := "`%s`: the resource policy allows less than now", " A principal in the same account may still have access through its own policies."
 			switch pa.Kind {
+			case iampolicy.Endpoint:
+				title, note = "`%s`: less can pass this VPC endpoint", " This covers every workload in the VPC that reaches the service through the endpoint."
 			case iampolicy.Trust:
 				title, note = "`%s`: fewer principals can assume this role", ""
 			case iampolicy.Identity:
@@ -582,4 +584,29 @@ func (a *analysis) narrowedDocuments(changes []change, d *directory) {
 			a.add(a.lostAccess(c, findings.Medium, fmt.Sprintf(title, c.rc.Address), lines, note))
 		}
 	}
+}
+
+// policyRemoved reports a resource policy that is deleted as what it is when
+// it holds no Deny: access that goes, not a control. Any other policy keeps
+// the wording of its knowledge file.
+func (a *analysis) policyRemoved(c change) bool {
+	if c.know == nil || c.know.Delete == nil || len(c.know.Policies) != 1 || c.know.Policies[0].Kind != iampolicy.Resource {
+		return false
+	}
+	if bucket, _ := c.rc.Change.BeforeMap()["bucket"].(string); c.rc.Type == "aws_s3_bucket_policy" && a.bucketsGone[bucket] {
+		return true // the bucket goes too, and that is what gets reported
+	}
+	doc, ok := a.document(c, true, c.know.Policies[0].Attr)
+	if !ok || hasDeny(doc) {
+		return false
+	}
+	lines := iampolicy.Removed(doc, &iampolicy.Policy{})
+	if len(lines) == 0 {
+		return false
+	}
+	if a.opts.NoValues {
+		lines = []string{"allows less (values hidden)"}
+	}
+	a.add(a.lostAccess(c, findings.Medium, fmt.Sprintf("`%s` is removed, and the access it gives goes with it", c.rc.Address), lines, " It holds no Deny statements, so no restriction is lost. A principal in the same account may still have access through its own policies."))
+	return true
 }

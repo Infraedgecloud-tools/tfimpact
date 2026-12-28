@@ -51,7 +51,7 @@ func Removed(before, after *Policy) []string {
 			continue
 		}
 		for _, p := range orBlank(s.Principals) {
-			if p != "" && !mentions(after, p) {
+			if p != "" && p != "*" && !mentions(after, p) {
 				if !gone[p] {
 					gone[p] = true
 					out = append(out, fmt.Sprintf("no longer names `%s`", p))
@@ -70,7 +70,9 @@ func Removed(before, after *Policy) []string {
 					if r != "" {
 						text += " on `" + r + "`"
 					}
-					if p != "" {
+					if p == "*" {
+						text += " for everyone"
+					} else if p != "" {
 						text += " for `" + p + "`"
 					}
 					l := losses[text]

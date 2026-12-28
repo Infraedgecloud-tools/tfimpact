@@ -1,0 +1,344 @@
+{
+  "apply": {
+    "failing": [
+      "aws_vpc_security_group_ingress_rule.office_https"
+    ],
+    "left_destroyed": [],
+    "lost": [],
+    "not_applied": [],
+    "still_applied": [
+      "aws_cloudtrail.main",
+      "aws_cloudwatch_log_group.app",
+      "aws_route.out",
+      "aws_s3_bucket.audit",
+      "aws_s3_bucket_lifecycle_configuration.audit",
+      "aws_s3_bucket_policy.audit",
+      "aws_security_group.cache",
+      "aws_vpc_security_group_ingress_rule.office",
+      "aws_vpc_security_group_ingress_rule.ssh[\"0.0.0.0/1\"]",
+      "aws_vpc_security_group_ingress_rule.ssh[\"128.0.0.0/1\"]"
+    ],
+    "unclear": [],
+    "verdict": "may-fail"
+  },
+  "coverage": {
+    "assessed": 11,
+    "changes": 11,
+    "complete": true,
+    "unassessed": []
+  },
+  "drift": [],
+  "findings": [
+    {
+      "domain": "security",
+      "id": "fnd_6afe735e521bc66a",
+      "line": null,
+      "metadata": {
+        "opened": [
+          "tcp port 22 from 0.0.0.0/1"
+        ],
+        "resource_type": "aws_vpc_security_group_ingress_rule"
+      },
+      "observed": "The security group ingress rule is created with ingress for tcp port 22 from 0.0.0.0/1. `0.0.0.0/1` is 1/2 of all IPv4 addresses, so it counts as the internet.",
+      "path": "aws_vpc_security_group_ingress_rule.ssh[\"0.0.0.0/1\"]",
+      "product": "tfimpact",
+      "recommendation": "Restrict the source to known CIDR ranges or a security group. If public access is intended, limit it to the listening port and say so in the change.",
+      "rule_id": "PLAN-NET-001",
+      "severity": "critical",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_vpc_security_group_ingress_rule",
+        "network",
+        "public-ingress"
+      ],
+      "title": "`aws_vpc_security_group_ingress_rule.ssh[\"0.0.0.0/1\"]` opens SSH to the internet"
+    },
+    {
+      "domain": "security",
+      "id": "fnd_cdd37881c16ea586",
+      "line": null,
+      "metadata": {
+        "opened": [
+          "tcp port 22 from 128.0.0.0/1"
+        ],
+        "resource_type": "aws_vpc_security_group_ingress_rule"
+      },
+      "observed": "The security group ingress rule is created with ingress for tcp port 22 from 128.0.0.0/1. `128.0.0.0/1` is 1/2 of all IPv4 addresses, so it counts as the internet.",
+      "path": "aws_vpc_security_group_ingress_rule.ssh[\"128.0.0.0/1\"]",
+      "product": "tfimpact",
+      "recommendation": "Restrict the source to known CIDR ranges or a security group. If public access is intended, limit it to the listening port and say so in the change.",
+      "rule_id": "PLAN-NET-001",
+      "severity": "critical",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_vpc_security_group_ingress_rule",
+        "network",
+        "public-ingress"
+      ],
+      "title": "`aws_vpc_security_group_ingress_rule.ssh[\"128.0.0.0/1\"]` opens SSH to the internet"
+    },
+    {
+      "domain": "data",
+      "id": "fnd_4696592fcb773cfb",
+      "line": null,
+      "metadata": {
+        "attributes": [
+          "rule"
+        ],
+        "resource_type": "aws_s3_bucket_lifecycle_configuration"
+      },
+      "observed": "Objects: deleted after 30 days, after 400 days today. What is already past the new limit is deleted soon after the apply, and that cannot be undone. In a versioned bucket an expired object leaves an earlier version behind, until a rule for earlier versions removes that too.",
+      "path": "aws_s3_bucket_lifecycle_configuration.audit",
+      "product": "tfimpact",
+      "recommendation": "Check the retention that contracts, audits and incident response need. Copy out anything older that must survive before applying.",
+      "rule_id": "PLAN-DATA-003",
+      "severity": "high",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_s3_bucket_lifecycle_configuration",
+        "data-loss",
+        "retention"
+      ],
+      "title": "`aws_s3_bucket_lifecycle_configuration.audit` keeps objects for less time, and deletes what is older"
+    },
+    {
+      "domain": "security",
+      "id": "fnd_cb435c7fe154745c",
+      "line": null,
+      "metadata": {
+        "attribute": "event_selector",
+        "resource_type": "aws_cloudtrail"
+      },
+      "observed": "No longer recorded: read events on AWS::S3::Object in `arn:aws:s3`; write events on AWS::S3::Object in `arn:aws:s3`. An investigation later cannot see events that were never recorded.",
+      "path": "aws_cloudtrail.main",
+      "product": "tfimpact",
+      "recommendation": "Confirm that another trail or data event store records these, or keep them.",
+      "rule_id": "PLAN-EXPOSE-001",
+      "severity": "medium",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_cloudtrail",
+        "exposure",
+        "event_selector"
+      ],
+      "title": "`aws_cloudtrail.main` records fewer events"
+    },
+    {
+      "domain": "data",
+      "id": "fnd_ac3846b96b600bdf",
+      "line": null,
+      "metadata": {
+        "attributes": [
+          "retention_in_days"
+        ],
+        "resource_type": "aws_cloudwatch_log_group"
+      },
+      "observed": "`retention_in_days` goes from 90 days to 7 days. What is already past the new limit is deleted soon after the apply, and that cannot be undone.",
+      "path": "aws_cloudwatch_log_group.app",
+      "product": "tfimpact",
+      "recommendation": "Check the retention that contracts, audits and incident response need. Copy out anything older that must survive before applying.",
+      "rule_id": "PLAN-DATA-003",
+      "severity": "medium",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_cloudwatch_log_group",
+        "data-loss",
+        "retention"
+      ],
+      "title": "`aws_cloudwatch_log_group.app` keeps log events for less time, and deletes what is older"
+    },
+    {
+      "domain": "availability",
+      "id": "fnd_862fc175cb8459fc",
+      "line": null,
+      "metadata": {
+        "destination": "0.0.0.0/0",
+        "resource_type": "aws_route"
+      },
+      "observed": "The route to `0.0.0.0/0` goes and this plan adds no other. Subnets that use this route table can then reach only the VPC and what has its own route or endpoint: no internet, and no AWS service without an endpoint.",
+      "path": "aws_route.out",
+      "product": "tfimpact",
+      "recommendation": "List what the workloads in those subnets call, such as package mirrors, identity providers and AWS APIs, and confirm each has another way out.",
+      "rule_id": "PLAN-NET-002",
+      "severity": "medium",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_route",
+        "network",
+        "route-removed"
+      ],
+      "title": "`aws_route.out`: a route table loses its default route"
+    },
+    {
+      "domain": "availability",
+      "id": "fnd_7a0ac1972fafd0e8",
+      "line": null,
+      "metadata": {
+        "removed": [
+          "no longer allows `s3:GetObject` on `arn:aws:s3:::fixture-audit-eu-west-2/public/*` for everyone"
+        ],
+        "resource_type": "aws_s3_bucket_policy"
+      },
+      "observed": "After this apply: no longer allows `s3:GetObject` on `arn:aws:s3:::fixture-audit-eu-west-2/public/*` for everyone. Anything that relies on this starts to fail with AccessDenied. It holds no Deny statements, so no restriction is lost. A principal in the same account may still have access through its own policies.",
+      "path": "aws_s3_bucket_policy.audit",
+      "product": "tfimpact",
+      "recommendation": "Check that nothing uses it first: IAM's last accessed information shows which services a role, user or policy has called. If it is still needed, keep it in the same change.",
+      "rule_id": "PLAN-IAM-004",
+      "severity": "medium",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_s3_bucket_policy",
+        "iam",
+        "access-removed"
+      ],
+      "title": "`aws_s3_bucket_policy.audit` is removed, and the access it gives goes with it"
+    },
+    {
+      "domain": "availability",
+      "id": "fnd_3ca3a55e803829a2",
+      "line": null,
+      "metadata": {
+        "removed": [
+          "tcp port 6379 from `aws_security_group.web`"
+        ],
+        "resource_type": "aws_security_group"
+      },
+      "observed": "No longer allowed: tcp port 6379 from `aws_security_group.web`. New connections that need this time out. Allowed instead: tcp port 6379 from 10.0.9.0/24.",
+      "path": "aws_security_group.cache",
+      "product": "tfimpact",
+      "recommendation": "Check VPC flow logs, or ask who runs the other side, before applying. Use either inline rules or separate rule resources for one group, not both.",
+      "rule_id": "PLAN-NET-002",
+      "severity": "medium",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_security_group",
+        "network",
+        "access-removed"
+      ],
+      "title": "`aws_security_group.cache` stops allowing traffic it allows now"
+    },
+    {
+      "domain": "apply",
+      "id": "fnd_8d0a6febbc11b160",
+      "line": null,
+      "metadata": {
+        "conflicts_with": "aws_vpc_security_group_ingress_rule.office",
+        "error": "InvalidPermission.Duplicate",
+        "resource_type": "aws_vpc_security_group_ingress_rule",
+        "step": "create"
+      },
+      "observed": "`aws_vpc_security_group_ingress_rule.office` has the same `ip_protocol` and is deleted in the same apply, in no fixed order, so the create may run first. Terraform plans this without complaint; the apply stops with `InvalidPermission.Duplicate`.",
+      "path": "aws_vpc_security_group_ingress_rule.office_https",
+      "product": "tfimpact",
+      "recommendation": "If this is a rename, add `moved { from = aws_vpc_security_group_ingress_rule.office, to = aws_vpc_security_group_ingress_rule.office_https }` and nothing is destroyed.",
+      "rule_id": "PLAN-FAIL-002",
+      "severity": "medium",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_vpc_security_group_ingress_rule",
+        "apply-may-fail"
+      ],
+      "title": "The apply may fail at `aws_vpc_security_group_ingress_rule.office_https`, when creating it"
+    },
+    {
+      "domain": "change",
+      "id": "fnd_81ad806abe50acb4",
+      "line": null,
+      "metadata": {
+        "action_reason": "delete_because_no_resource_config",
+        "resource_type": "aws_vpc_security_group_ingress_rule"
+      },
+      "observed": "The security group ingress rule is destroyed because it is no longer in the configuration.",
+      "path": "aws_vpc_security_group_ingress_rule.office",
+      "product": "tfimpact",
+      "recommendation": "Confirm nothing outside this configuration still depends on it.",
+      "rule_id": "PLAN-DELETE-001",
+      "severity": "low",
+      "suppressed": false,
+      "suppression_expires": null,
+      "suppression_reason": null,
+      "tags": [
+        "aws_vpc_security_group_ingress_rule",
+        "destroy"
+      ],
+      "title": "`aws_vpc_security_group_ingress_rule.office` will be destroyed"
+    }
+  ],
+  "generated_at": "2026-10-10T12:00:00Z",
+  "moves": [],
+  "policy": {
+    "configured": false,
+    "exclusions": [],
+    "path": null
+  },
+  "privacy": {
+    "note": "tfimpact runs locally. Nothing is sent anywhere; sensitive values are masked.",
+    "telemetry": false,
+    "uploaded": false
+  },
+  "routine": [
+    {
+      "type": "aws_s3_bucket",
+      "addresses": [
+        "aws_s3_bucket.audit"
+      ],
+      "summary": "tags only"
+    }
+  ],
+  "schema_version": "1.3",
+  "source": {
+    "format_version": "1.2",
+    "kind": "terraform-plan",
+    "root": "../../testdata/plans/quiet-losses/plan.json",
+    "terraform_version": "1.13.3"
+  },
+  "summary": {
+    "changes": {
+      "create": 3,
+      "update": 5,
+      "delete": 3,
+      "replace": 0,
+      "no_op": 5,
+      "read": 0,
+      "forget": 0,
+      "move": 0,
+      "import": 0,
+      "drift": 0,
+      "tag_only": 1,
+      "unrecognised": 0
+    },
+    "excluded_files": 0,
+    "findings": 10,
+    "resources": 16,
+    "scanned_files": 1,
+    "severity": {
+      "critical": 2,
+      "high": 1,
+      "low": 1,
+      "medium": 6
+    },
+    "skipped_files": 0,
+    "suppressed_findings": 0,
+    "total_findings": 10
+  },
+  "tool": "tfimpact",
+  "tool_version": "test"
+}

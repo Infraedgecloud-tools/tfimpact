@@ -175,6 +175,7 @@ const (
 	Identity = "identity"
 	Resource = "resource"
 	Trust    = "trust"
+	Endpoint = "endpoint" // limits what passes a VPC endpoint, and grants nothing
 )
 
 // Diff lists the ways after is wider than before. before may be nil (a new policy).

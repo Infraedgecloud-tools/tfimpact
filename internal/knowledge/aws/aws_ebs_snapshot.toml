@@ -1,0 +1,6 @@
+type = "aws_ebs_snapshot"
+display = "EBS snapshot"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ebs_snapshot"
+holds_data = true
+data = "the snapshot, which may be the only copy of that moment"
+data_severity = "high"

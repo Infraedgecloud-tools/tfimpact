@@ -86,3 +86,8 @@ attrs = ["cluster_identifier"]
 key = "cluster_identifier"
 error = "InvalidDBClusterStateFault: Cluster cannot be deleted, it still contains DB instances"
 fix = "Refer to the cluster by `.id` where it is attached, so both are replaced together."
+
+[[retention]]
+attr = "backup_retention_period"
+unit = "days"
+data = "automated backups"

@@ -25,7 +25,7 @@ fi
 
 fixtures=("$@")
 if [ ${#fixtures[@]} -eq 0 ]; then
-  fixtures=(rds-replacement rename iam-widening iam-access service-types tag-only noisy hardening-regression fresh-create destroy-all keys-and-lifecycle drift)
+  fixtures=(rds-replacement rename iam-widening iam-access service-types tag-only noisy hardening-regression fresh-create destroy-all keys-and-lifecycle drift quiet-losses)
 fi
 
 for f in "${fixtures[@]}"; do

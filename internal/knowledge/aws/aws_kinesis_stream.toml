@@ -13,3 +13,8 @@ severity = "low"
 [[unique]]
 attrs = ["name"]
 error = "ResourceInUseException: Stream already exists"
+
+[[retention]]
+attr = "retention_period"
+unit = "hours"
+data = "records"
