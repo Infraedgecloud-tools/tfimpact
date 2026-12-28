@@ -1,0 +1,15 @@
+type = "aws_iam_group"
+display = "IAM group"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_group"
+identity = ["name"]
+
+[[unique]]
+attrs = ["name"]
+error = "EntityAlreadyExists"
+
+[[in_use]]
+by = "aws_iam_group_policy_attachment"
+attrs = ["group"]
+key = "name"
+error = "DeleteConflict"
+fix = "Refer to the group by `.id` where it is attached, so both are replaced together."

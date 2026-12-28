@@ -1,6 +1,6 @@
 # Plan fixtures
 
-Ten plan JSON files produced by real Terraform runs against a local
+Eleven plan JSON files produced by real Terraform runs against a local
 [moto](https://github.com/getmoto/moto) mock of AWS. Each directory holds `before.tf`
 (applied first), `after.tf` (planned against that state), `plan.txt` (Terraform's own
 output), `plan.json` (`terraform show -json`) and `versions.txt`. Never hand-edit a
@@ -11,6 +11,7 @@ output), `plan.json` (`terraform show -json`) and `versions.txt`. Never hand-edi
 | `rds-replacement` | `PLAN-DATA-002`: RDS replaced by `storage_encrypted`, no final snapshot, deletion protection off; identifier renamed and class changed in the same plan |
 | `rename` | `PLAN-RENAME-001`: bucket renamed without `moved`; a queue renamed with `moved` (move, not a finding); a dependent versioning resource |
 | `iam-widening` | `PLAN-IAM-001` on an identity policy (`s3:*` on `*`) and a trust policy (`sub` widened to `repo:acme/*`); `PLAN-NET-001` SSH to the world |
+| `iam-access` | `PLAN-IAM-003` on an attached `AdministratorAccess` and on an existing policy with a wildcard; `PLAN-IAM-004` on a detached policy, a managed policy narrowed for two roles and a service dropped from a trust policy; a policy moved from inline to managed, which must stay silent |
 | `tag-only` | nothing: five tag-only updates and a `default_tags` change are routine |
 | `noisy` | a buried DynamoDB replacement and SSH widening above 40 routine updates; `user_data` stop/start (`PLAN-DISRUPT-001`); 6 no-ops |
 | `hardening-regression` | `PLAN-EXPOSE-001` on a public access block, CloudTrail logging, `publicly_accessible`, deletion protection; `PLAN-NET-001` PostgreSQL via `aws_vpc_security_group_ingress_rule`; `PLAN-IAM-001` trust to `Principal = "*"`; `PLAN-DATA-001` on a KMS key and a secret with recovery windows |
@@ -25,7 +26,7 @@ the findings are identical.
 ## Regenerating
 
 ```bash
-./generate.sh            # all ten, about ten minutes
+./generate.sh            # all eleven, about ten minutes
 ./generate.sh drift      # one
 ```
 

@@ -578,7 +578,8 @@
             "unknown-action",
             "known-after-apply",
             "sensitive",
-            "unreadable"
+            "unreadable",
+            "policy-elsewhere"
           ]
         },
         "attribute": {

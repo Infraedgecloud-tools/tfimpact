@@ -219,6 +219,8 @@ they have not been run on those providers in this change.
 | `PLAN-DISRUPT-001` | An in-place update that still interrupts service: an instance class change, a `user_data` change that stops and starts the instance, an RDS identifier rename that changes the endpoint. |
 | `PLAN-IAM-001` | A policy, trust policy or resource policy got wider: wildcard actions, `Resource = "*"`, `Principal = "*"`, a removed or loosened condition, the same action on a broader resource, an escalation primitive such as `iam:PassRole`, a web-identity trust with no `sub`. |
 | `PLAN-IAM-002` | A policy document that is not known until apply, so it was not assessed. |
+| `PLAN-IAM-003` | A role, user, group or permission set is given a broad policy by attachment: `AdministratorAccess`, `IAMFullAccess`, `PowerUserAccess`, another full-access policy, or one of your own with a wildcard. |
+| `PLAN-IAM-004` | A principal can do less than before: a policy detached or narrowed, a condition or `Deny` added, a principal dropped. Moving a statement between policies is not reported. |
 | `PLAN-NET-001` | Ingress opened to `0.0.0.0/0` or `::/0`, with the port and service named. |
 | `PLAN-EXPOSE-001` | A protection turned off or an exposure flag turned on: public access block, encryption, deletion protection, logging, `publicly_accessible`. |
 | `PLAN-DELETE-001` | Other deletions, raised when the resource is protective (a trail, a flow log, a public access block). |

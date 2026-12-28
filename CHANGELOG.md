@@ -11,6 +11,11 @@ meaning; a rule that needs different semantics gets a new ID.
   low finding of three lines each. In JSON this is the new `coverage` object, with the
   reason for every gap. The findings schema is now 1.3, with nothing removed.
 
+- `PLAN-IAM-003`: a role, user, group or permission set is given a broad policy by
+  attachment. Attaching `AdministratorAccess` used to say only "not assessed".
+- `PLAN-IAM-004`: a principal can do less than before. Removing a permission used to say
+  "no consequences found".
+
 ### Changed
 - A tag-only update is no longer called unassessed when the resource type is unknown.
 
