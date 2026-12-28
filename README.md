@@ -98,24 +98,28 @@ terraform show -json tfplan | tfimpact explain -
 
 ## Install
 
-Checked on 20 October 2026 against the published **v0.2.1** assets, on Linux arm64.
+Checked on 28 December 2026 against the published **v0.3.0** assets, on Linux amd64.
+
+v0.3.0 was built and published by hand, so it has no build provenance, no signed checksums and no
+container image. If you need those, v0.2.1 is the latest that has provenance and a signature, but it
+does not say whether an apply will finish.
 
 | Channel | Available | How it was checked |
 |---|---|---|
-| Release archives | Linux and macOS `.tar.gz`, Windows `.zip`, amd64 and arm64, with `checksums.txt` | `tfimpact_0.2.1_linux_arm64.tar.gz` downloaded, checksum verified, binary run on the bundled plan |
-| deb / rpm / apk | Linux amd64 and arm64 | `tfimpact_0.2.1_linux_arm64.deb` read: package `tfimpact`, version `0.2.1`, architecture `arm64` |
-| Go source install | `go install ...@v0.2.1` | Installed into an empty `GOBIN`; reports the version |
+| Release archives | Linux and macOS `.tar.gz`, Windows `.zip`, amd64 and arm64, with `checksums.txt` | `tfimpact_0.3.0_linux_amd64.tar.gz` downloaded, checksum verified, binary run on the bundled plan |
+| deb / rpm / apk | Linux amd64 and arm64 | `tfimpact_0.3.0_linux_amd64.deb` read: package `tfimpact`, version `0.3.0`, architecture `amd64` |
+| Go source install | `go install ...@v0.3.0` | Installed into an empty `GOBIN`; reports the version |
 | GitHub Action | `infraedgecloud-tools/tfimpact@<sha>` | Runs against a bundled fixture in CI on every push |
-| Build provenance | One attestation per asset | `gh attestation verify` succeeds; the same command against the wrong tag fails |
-| Signed checksums | `checksums.txt.bundle`, keyless cosign | `cosign verify-blob` reports `Verified OK`; a modified `checksums.txt` fails |
-| SBOM | One per archive | CycloneDX 1.7, 4 components. v0.2.0's were SPDX-2.3 under a CycloneDX description; fixed in v0.2.1 |
-| Container | Not pullable | The image is published to GHCR but the package is private: an anonymous pull answers 403 ([#17](https://github.com/infraedgecloud-tools/tfimpact/issues/17)) |
+| Build provenance | Up to v0.2.1 | Not for v0.3.0. For v0.2.1, `gh attestation verify` succeeded on 20 October 2026 |
+| Signed checksums | v0.2.0 and v0.2.1 | Not for v0.3.0. For v0.2.1, `cosign verify-blob` reported `Verified OK` on 20 October 2026 |
+| SBOM | One per archive | CycloneDX 1.7, 4 components |
+| Container | Not pullable | None for v0.3.0. Earlier images are on GHCR but the package is private: an anonymous pull answers 403 ([#17](https://github.com/infraedgecloud-tools/tfimpact/issues/17)) |
 | Homebrew / Scoop | Not published | The tap and the bucket are empty; the release job skips them while `TAP_GITHUB_TOKEN` is unset ([#18](https://github.com/infraedgecloud-tools/tfimpact/issues/18)) |
 
 ```bash
 # A release archive, verified against the checksum published beside it.
 # Pick the platform you are on; this is Linux amd64.
-v=0.2.1
+v=0.3.0
 archive="tfimpact_${v}_linux_amd64.tar.gz"
 base="https://github.com/infraedgecloud-tools/tfimpact/releases/download/v${v}"
 curl -fsSLO "$base/$archive"
@@ -129,16 +133,16 @@ chmod +x tfimpact
 ./tfimpact version
 
 # Or a Debian, RPM or Alpine package:
-# sudo dpkg -i tfimpact_0.2.1_linux_amd64.deb
+# sudo dpkg -i tfimpact_0.3.0_linux_amd64.deb
 
 # Or from source, pinned:
-go install github.com/infraedgecloud-tools/tfimpact/cmd/tfimpact@v0.2.1
+go install github.com/infraedgecloud-tools/tfimpact/cmd/tfimpact@v0.3.0
 ```
 
 ### Verify what you downloaded
 
 A checksum published beside a binary detects corruption; it says nothing about who
-built the binary. These two do.
+built the binary. These two do, for v0.2.1; v0.3.0 has neither.
 
 ```bash
 # Build provenance: this asset came out of this repository's release workflow at this tag.
@@ -147,6 +151,8 @@ gh attestation verify tfimpact_0.2.1_linux_amd64.tar.gz \
   --source-ref refs/tags/v0.2.1
 
 # The checksums file itself, signed keylessly by the same workflow.
+base=https://github.com/infraedgecloud-tools/tfimpact/releases/download/v0.2.1
+curl -fsSLO "$base/checksums.txt"
 curl -fsSLO "$base/checksums.txt.bundle"
 cosign verify-blob --bundle checksums.txt.bundle \
   --certificate-identity-regexp \
@@ -181,7 +187,8 @@ steps:
   - uses: infraedgecloud-tools/tfimpact@<sha>   # pin to a release tag or commit
     with:
       plan: plan.json
-      version: '0.2.1'      # binary release; pin independently of the Action source
+      version: '0.3.0'      # binary release; pin independently of the Action source
+      verify-provenance: 'false'   # needed for 0.3.0, which has no provenance; checksums are still checked
       comment: 'false'      # works with a read-only/fork PR token
       fail-on: high        # exit 1 when an unsuppressed finding is high or critical
 ```
@@ -191,11 +198,11 @@ and need `pull-requests: write`; denied comment permissions do not replace the s
 exit code. Use ordinary `pull_request` workflows and read-only tokens for fork scans.
 Do not check out untrusted PR code under `pull_request_target` with privileged credentials.
 
-The Action defaults to binary version `0.2.1`; moving version labels are rejected.
+The Action defaults to binary version `0.2.1`, the latest with provenance; moving version labels are rejected.
 Pin both the Action source SHA and binary version. `verify-provenance` defaults to
 `'true'`: it requires an attestation from this repository's release workflow and the
-exact selected tag, and fails closed if verification is unavailable. Every published
-release carries one.
+exact selected tag, and fails closed if verification is unavailable. v0.3.0 has none, so
+it needs `verify-provenance: 'false'`.
 GitLab CI and Azure DevOps snippets in [`docs/ci/`](docs/ci/) are reference examples;
 they have not been run on those providers in this change.
 
