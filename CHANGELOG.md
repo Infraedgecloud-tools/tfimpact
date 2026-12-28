@@ -11,12 +11,21 @@ meaning; a rule that needs different semantics gets a new ID.
   low finding of three lines each. In JSON this is the new `coverage` object, with the
   reason for every gap. The findings schema is now 1.3, with nothing removed.
 
+- 53 more AWS types, 131 in all: ECS, API Gateway v2, SES, Auto Scaling, EventBridge
+  Scheduler, Step Functions, CloudFront parts, alarms and budgets, route tables and VPC
+  endpoints, bucket ACLs and ownership, Lambda function URLs, and KMS, ECR and Secrets
+  Manager policies that stand on their own.
+- Knowledge files: `domain` in `[delete]`, for something that stops working rather than a
+  control that goes, and `create_severity` in `[[flag]]`.
 - `PLAN-IAM-003`: a role, user, group or permission set is given a broad policy by
   attachment. Attaching `AdministratorAccess` used to say only "not assessed".
 - `PLAN-IAM-004`: a principal can do less than before. Removing a permission used to say
   "no consequences found".
 
 ### Changed
+- A new ECS task definition or Lambda layer version is routine. It used to be reported as a
+  resource that is destroyed and recreated.
+- `authorization_type` is shown. It was hidden because its name contains "auth".
 - A tag-only update is no longer called unassessed when the resource type is unknown.
 
 ### Fixed

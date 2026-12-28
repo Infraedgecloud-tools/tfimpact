@@ -1,0 +1,13 @@
+type = "aws_ebs_encryption_by_default"
+display = "EBS encryption by default"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ebs_encryption_by_default"
+
+[[flag]]
+attr = "enabled"
+unsafe = false
+message = "new volumes are no longer encrypted unless each one asks for it"
+severity = "high"
+
+[delete]
+severity = "high"
+message = "new volumes are no longer encrypted unless each one asks for it"

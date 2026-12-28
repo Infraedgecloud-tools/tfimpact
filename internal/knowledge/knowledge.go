@@ -144,6 +144,9 @@ type Takes struct {
 type DeleteNote struct {
 	Severity string `toml:"severity"` // medium, high or critical
 	Message  string `toml:"message"`
+	// Domain is security, the default, for a control that goes, or
+	// availability for something that stops working.
+	Domain string `toml:"domain"`
 }
 
 // Condition matches an attribute value on the before side of a destroy.
@@ -184,6 +187,9 @@ type Flag struct {
 	Unsafe   any    `toml:"unsafe"`
 	Message  string `toml:"message"`
 	Severity string `toml:"severity"` // default high
+	// CreateSeverity applies instead when the resource is new, for a value
+	// that is an ordinary choice then and only a surprise as a change.
+	CreateSeverity string `toml:"create_severity"`
 	// Only restricts the flag to resources matching a condition: rotation
 	// applies to symmetric KMS keys, header dropping to application load
 	// balancers. Its message is not shown.
@@ -328,6 +334,9 @@ func (r *Resource) validate(file string) error {
 		if r.Delete.Message == "" || (r.Delete.Severity != "medium" && r.Delete.Severity != "high" && r.Delete.Severity != "critical") {
 			return fmt.Errorf("knowledge %s: [delete] needs message and severity medium|high|critical", file)
 		}
+		if d := r.Delete.Domain; d != "" && d != "security" && d != "availability" {
+			return fmt.Errorf("knowledge %s: [delete] domain must be security or availability", file)
+		}
 	}
 	for _, f := range r.Flags {
 		if f.Attr == "" || f.Unsafe == nil || f.Message == "" {
@@ -335,6 +344,9 @@ func (r *Resource) validate(file string) error {
 		}
 		if f.Severity != "" && f.Severity != "low" && f.Severity != "medium" && f.Severity != "high" && f.Severity != "critical" {
 			return fmt.Errorf("knowledge %s: flag %s has invalid severity %q", file, f.Attr, f.Severity)
+		}
+		if f.CreateSeverity != "" && f.CreateSeverity != "low" && f.CreateSeverity != "medium" && f.CreateSeverity != "high" && f.CreateSeverity != "critical" {
+			return fmt.Errorf("knowledge %s: flag %s has invalid create_severity %q", file, f.Attr, f.CreateSeverity)
 		}
 	}
 	return nil

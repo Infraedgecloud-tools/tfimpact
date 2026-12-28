@@ -1,0 +1,4 @@
+type = "aws_cloudfront_response_headers_policy"
+display = "CloudFront response headers policy"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudfront_response_headers_policy"
+identity = ["name"]

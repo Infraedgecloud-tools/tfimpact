@@ -1,0 +1,6 @@
+type = "aws_service_discovery_service"
+display = "service discovery service"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/service_discovery_service"
+identity = ["name"]
+downtime_on_replace = true
+downtime = "its name stops resolving until instances register again"

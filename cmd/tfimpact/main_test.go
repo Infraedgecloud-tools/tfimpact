@@ -14,7 +14,7 @@ import (
 
 var update = flag.Bool("update", false, "rewrite golden files")
 
-var fixtures = []string{"rds-replacement", "rename", "iam-widening", "iam-access", "tag-only", "noisy", "hardening-regression", "fresh-create", "destroy-all", "keys-and-lifecycle", "drift"}
+var fixtures = []string{"rds-replacement", "rename", "iam-widening", "iam-access", "service-types", "tag-only", "noisy", "hardening-regression", "fresh-create", "destroy-all", "keys-and-lifecycle", "drift"}
 
 func init() {
 	now = func() time.Time { return time.Date(2026, 10, 10, 12, 0, 0, 0, time.UTC) }

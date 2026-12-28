@@ -1,0 +1,11 @@
+type = "aws_ecs_task_definition"
+display = "ECS task definition"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ecs_task_definition"
+identity = ["family"]
+
+# Every change registers a new revision and deregisters the old one. AWS keeps
+# running the tasks and services that use a deregistered revision.
+[[replace_routine]]
+attr = "family"
+present = true
+message = "each change is a new revision"

@@ -1,0 +1,6 @@
+type = "aws_ses_receipt_rule_set"
+display = "SES receipt rule set"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ses_receipt_rule_set"
+identity = ["rule_set_name"]
+downtime_on_replace = true
+downtime = "incoming mail is not handled until the set and its rules exist again"

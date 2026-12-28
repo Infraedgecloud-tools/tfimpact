@@ -1,0 +1,15 @@
+type = "aws_ses_receipt_rule"
+display = "SES receipt rule"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ses_receipt_rule"
+identity = ["name"]
+
+[[flag]]
+attr = "enabled"
+unsafe = false
+message = "incoming mail is no longer handled by this rule"
+severity = "medium"
+
+[delete]
+severity = "medium"
+domain = "availability"
+message = "incoming mail is no longer handled by this rule"

@@ -1,0 +1,3 @@
+type = "aws_apigatewayv2_integration"
+display = "API integration"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/apigatewayv2_integration"

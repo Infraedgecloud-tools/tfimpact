@@ -1,0 +1,12 @@
+type = "aws_sesv2_configuration_set"
+display = "SES configuration set"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sesv2_configuration_set"
+identity = ["configuration_set_name"]
+downtime_on_replace = true
+downtime = "mail sent with this configuration set is refused until it exists again"
+
+[[flag]]
+attr = "sending_options[0].sending_enabled"
+unsafe = false
+message = "mail sent with this configuration set is refused"
+severity = "medium"

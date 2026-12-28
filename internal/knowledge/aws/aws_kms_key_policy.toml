@@ -1,0 +1,7 @@
+type = "aws_kms_key_policy"
+display = "KMS key policy"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kms_key_policy"
+
+[[policy]]
+attr = "policy"
+kind = "resource"

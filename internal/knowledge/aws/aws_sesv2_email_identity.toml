@@ -1,0 +1,6 @@
+type = "aws_sesv2_email_identity"
+display = "SES identity"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sesv2_email_identity"
+identity = ["email_identity"]
+downtime_on_replace = true
+downtime = "the domain or address has to be verified again before it can send mail, which may need new DKIM records"

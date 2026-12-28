@@ -1,0 +1,7 @@
+type = "aws_cloudwatch_log_delivery"
+display = "log delivery"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_delivery"
+
+[delete]
+severity = "medium"
+message = "these logs are no longer delivered"

@@ -1,0 +1,32 @@
+tfimpact: 4 changes widen exposure, 1 change interrupts service, 1 minor, 2 routine
+Plan: 2 to add, 4 to change, 3 to destroy (1 replacement, 4 unchanged). Terraform/OpenTofu 1.13.3 · 12 resources.
+
+HIGH (2)
+  * aws_apigatewayv2_route.admin: API Gateway no longer checks who calls this route [PLAN-EXPOSE-001]
+    authorization_type changes "AWS_IAM" → "NONE".
+    -> Confirm this is intended and recorded in the change; if not, revert it.
+  * aws_lambda_function_url.fn: Lambda no longer checks who calls the URL; if the function policy allows public access, anyone on the internet can invoke it [PLAN-EXPOSE-001]
+    authorization_type changes "AWS_IAM" → "NONE".
+    -> Confirm this is intended and recorded in the change; if not, revert it.
+
+MEDIUM (3)
+  * aws_cloudwatch_metric_alarm.errors: the alarm still changes state but no longer notifies anyone [PLAN-EXPOSE-001]
+    actions_enabled changes true → false.
+    -> Confirm this is intended and recorded in the change; if not, revert it.
+  * aws_cloudwatch_metric_alarm.slow will be destroyed [PLAN-DELETE-001]
+    The CloudWatch alarm is destroyed because it is no longer in the configuration. Nobody is told any more when this metric crosses its threshold.
+    -> This removes a control. If that is intended, say who approved it in the change; otherwise keep the resource or move it with a moved block.
+  * aws_sns_topic_subscription.alerts will be destroyed [PLAN-DELETE-001]
+    The SNS subscription is destroyed because it is no longer in the configuration. Messages are no longer delivered to this endpoint.
+    -> Confirm nothing outside this configuration still depends on it.
+
+LOW (1)
+  * aws_apigatewayv2_route.health is created with authorization_type = "NONE" [PLAN-EXPOSE-001]
+    authorization_type is set to "NONE" on creation; on an existing API route this is what the flag means: API Gateway no longer checks who calls this route.
+    -> Confirm this is intended and recorded in the change; if not, revert it.
+
+ROUTINE (2)
+  * aws_ecs_task_definition.web: replaced; no additional consequence identified by supported rules
+  * aws_lambda_function.fn: image_config
+
+tfimpact test by InfraEdge · deterministic, runs on the runner, sends nothing anywhere · sensitive values masked

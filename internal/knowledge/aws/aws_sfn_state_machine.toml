@@ -1,0 +1,6 @@
+type = "aws_sfn_state_machine"
+display = "Step Functions state machine"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sfn_state_machine"
+identity = ["name"]
+downtime_on_replace = true
+downtime = "running executions are ended, and their history goes with the state machine"

@@ -1,0 +1,15 @@
+type = "aws_autoscaling_group"
+display = "Auto Scaling group"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/autoscaling_group"
+identity = ["name"]
+downtime_on_replace = true
+downtime = "every instance it runs is terminated with it"
+
+[[disruptive]]
+attr = "launch_template"
+effect = "instances launched from now on use it, and an `instance_refresh` block starts replacing the running ones"
+severity = "low"
+
+[[unique]]
+attrs = ["name"]
+error = "AlreadyExists"

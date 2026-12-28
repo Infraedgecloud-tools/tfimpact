@@ -1,0 +1,14 @@
+type = "aws_cloudwatch_metric_alarm"
+display = "CloudWatch alarm"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_metric_alarm"
+identity = ["alarm_name"]
+
+[[flag]]
+attr = "actions_enabled"
+unsafe = false
+message = "the alarm still changes state but no longer notifies anyone"
+severity = "medium"
+
+[delete]
+severity = "medium"
+message = "nobody is told any more when this metric crosses its threshold"

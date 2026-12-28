@@ -1,0 +1,8 @@
+type = "aws_sns_topic_subscription"
+display = "SNS subscription"
+doc = "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sns_topic_subscription"
+
+[delete]
+severity = "medium"
+domain = "availability"
+message = "messages are no longer delivered to this endpoint"
