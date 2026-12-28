@@ -42,12 +42,14 @@ scenario() {
   (cd "$d" && terraform plan -input=false -no-color -out=tfplan >plan.log 2>&1) || { echo "$f: plan failed" >&2; tail -20 "$d/plan.log" >&2; return 1; }
   (cd "$d" && terraform show -json tfplan) | jq -S . >"$here/$f/plan.json"
   (cd "$d" && timeout "${APPLY_TIMEOUT:-240}" terraform apply -input=false -json tfplan >apply.jsonl 2>/dev/null) || true
+  # An old object that could not be deleted after its replacement was made. Terraform prints the error without saying which.
+  (cd "$d" && terraform show -json) | jq '[.values.root_module? // {} | recurse(.child_modules[]?) | .resources[]? | select(.deposed_key) | {address, action: "delete"}] | unique' >"$d/deposed.json"
   # What the state still lists and AWS no longer has. Versioning cannot be deleted; it goes back to never enabled.
   (cd "$d" && terraform plan -refresh-only -input=false -no-color -out=after.tfplan >after.log 2>&1) || { echo "$f: second plan failed" >&2; return 1; }
   (cd "$d" && terraform show -json after.tfplan) | jq '[.resource_drift[]? | select(.change.actions == ["delete"] or .change.after.versioning_configuration[0].status? == "Disabled") | .address] | sort' >"$d/vanished.json"
-  jq -S -s --slurpfile vanished "$d/vanished.json" '{
+  jq -S -s --slurpfile vanished "$d/vanished.json" --slurpfile deposed "$d/deposed.json" '{
     vanished: $vanished[0],
-    failed: ([.[] | select(.type=="apply_errored") | .hook | {address: .resource.addr, action}] | unique),
+    failed: ([.[] | select(.type=="apply_errored") | .hook | {address: .resource.addr, action}] + $deposed[0] | unique),
     completed: ([.[] | select(.type=="apply_complete") | .hook | select(.action != "read") | {address: .resource.addr, action}] | unique),
     errors: ([.[] | select(.["@level"]=="error" and .diagnostic) | .diagnostic | (.detail + " " + .summary) | gsub("RequestID: [^,]*, ";"") | gsub("HostID: [^,]*, ";"") | gsub("^ +| +$";"")] | unique)
   }' "$d/apply.jsonl" >"$here/$f/outcome.json"

@@ -68,9 +68,9 @@ WHAT THIS APPLY LEAVES BEHIND
        remove create_before_destroy.
 ```
 
-It is [one of 59 changes](testdata/applies/) that were planned and then really applied, with Terraform against a
+It is [one of 62 changes](testdata/applies/) that were planned and then really applied, with Terraform against a
 mock of AWS, to record what happened. A test compares every recording with what tfimpact said beforehand. Of the
-59 applies, 32 failed and tfimpact predicted each one. It never said "will fail" about one that worked.
+62 applies, 35 failed and tfimpact predicted each one. It never said "will fail" about one that worked.
 The scenarios were written for this project, so that is a regression test, not a measure of how it does on your plans.
 
 An apply can also succeed and still lose something. Replace an IAM role and the policy attached to it by name
@@ -266,8 +266,9 @@ they look like. Leaving `address` out suppresses the rule everywhere.
   the terminal: on when stdout is a TTY, off under `NO_COLOR` or `TERM=dumb`, and
   `--color always|never` overrides.
 - `--format markdown` for pull-request comments (the default in CI)
-- `--format json` for machines: the findings schema 1.2 envelope, described by
-  [`docs/findings.schema.json`](docs/findings.schema.json)
+- `--format json` for machines: the findings schema 1.3 envelope, described by
+  [`docs/findings.schema.json`](docs/findings.schema.json). `apply.verdict` says whether the apply
+  finishes, and `coverage.unassessed` lists every change the report cannot vouch for, with the reason
 - `--format sarif` for code-scanning tabs and security dashboards: SARIF 2.1.0, one
   result per finding with the resource address as its logical location and the
   finding's stable ID as its fingerprint
@@ -278,7 +279,8 @@ they look like. Leaving `address` out suppresses the rule everywhere.
   does not reject a valid empty no-op plan. Older plans without these optional fields
   remain supported. Unknown minor fields are ignored; unsupported major formats fail.
 - Unrecognised resource types, providers and action combinations emit
-  `PLAN-COVERAGE-001` as unassessed. `--fail-on low` gates these findings; broader
+  `PLAN-COVERAGE-001` and are listed under "Not assessed". They still count in the plan line.
+  `--fail-on low` gates these findings; broader
   thresholds do not imply full assessment. Generic plan action facts can still be shown.
 - JSON input is limited to 64 MiB. `--json-only` rejects binary saved plans before
   any subprocess. JSON files and stdin are parsed locally without Terraform/OpenTofu.

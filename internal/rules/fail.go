@@ -634,6 +634,9 @@ func (a *analysis) reach(from []step, kinds map[string]change, blocks map[string
 					push(step{o.rc.Address, true})
 				case s.destroy && a.graph.DependsOn(block, b) && deletes(o.kind):
 					push(step{o.rc.Address, true})
+				case s.destroy && a.graph.DependsOn(block, b) && o.kind == plan.Update && !c.rc.Change.CreateBeforeDestroy():
+					// Terraform updates a resource only once what depended on it is gone.
+					push(step{o.rc.Address, false})
 				}
 			}
 		}

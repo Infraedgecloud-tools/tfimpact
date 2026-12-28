@@ -10,7 +10,7 @@ type RuleInfo struct {
 
 // Catalogue lists every rule tfimpact can emit, in display order.
 var Catalogue = []RuleInfo{
-	{"PLAN-COVERAGE-001", "coverage", "low", "A resource type, provider or action combination is unassessed. Generic plan action facts are still reported."},
+	{RuleCoverage, "coverage", "low", "A resource type, provider or action combination is unassessed. Generic plan action facts are still reported."},
 	{RuleApplyFails, "apply", "high", "The apply cannot finish: a delete AWS or the provider will refuse, a name still taken, a range that overlaps. Terraform plans it without complaint. The report says what a stopped apply leaves behind."},
 	{RuleApplyMayFail, "apply", "medium", "The apply stops if something the plan cannot show is true, such as a bucket that is not empty, or if two unordered steps run the wrong way round. The finding names the condition."},
 	{RuleLost, "apply", "medium–high", "The apply succeeds, but something the plan calls unchanged is deleted along with a resource replaced under the same name, such as a role's policies."},

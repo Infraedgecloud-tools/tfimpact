@@ -17,19 +17,20 @@ import (
 // Rule identifiers. They are part of the public contract: suppressions refer
 // to them and they never change meaning.
 const (
-	RuleDataDestroyed = "PLAN-DATA-001"    // stateful resource destroyed
-	RuleDataReplaced  = "PLAN-DATA-002"    // stateful resource replaced
-	RuleRename        = "PLAN-RENAME-001"  // rename without a moved block
-	RuleReplaced      = "PLAN-REPLACE-001" // other resource replaced
-	RuleDeleted       = "PLAN-DELETE-001"  // other resource destroyed
-	RuleDisruptive    = "PLAN-DISRUPT-001" // in-place change with a service effect
-	RulePolicyWidened = "PLAN-IAM-001"     // IAM policy document widened
-	RulePolicyUnknown = "PLAN-IAM-002"     // IAM policy document not known until apply
-	RuleIngressOpened = "PLAN-NET-001"     // ingress opened to the world
-	RuleExposure      = "PLAN-EXPOSE-001"  // protection removed or exposure flag set
-	RuleApplyFails    = "PLAN-FAIL-001"    // the apply cannot finish
-	RuleLost          = "PLAN-LOST-001"    // the apply finishes, but something the plan calls unchanged is gone
-	RuleApplyMayFail  = "PLAN-FAIL-002"    // the apply may stop, depending on what the plan cannot show
+	RuleDataDestroyed = "PLAN-DATA-001"     // stateful resource destroyed
+	RuleDataReplaced  = "PLAN-DATA-002"     // stateful resource replaced
+	RuleRename        = "PLAN-RENAME-001"   // rename without a moved block
+	RuleReplaced      = "PLAN-REPLACE-001"  // other resource replaced
+	RuleDeleted       = "PLAN-DELETE-001"   // other resource destroyed
+	RuleDisruptive    = "PLAN-DISRUPT-001"  // in-place change with a service effect
+	RulePolicyWidened = "PLAN-IAM-001"      // IAM policy document widened
+	RulePolicyUnknown = "PLAN-IAM-002"      // IAM policy document not known until apply
+	RuleIngressOpened = "PLAN-NET-001"      // ingress opened to the world
+	RuleExposure      = "PLAN-EXPOSE-001"   // protection removed or exposure flag set
+	RuleCoverage      = "PLAN-COVERAGE-001" // no rules for this change
+	RuleApplyFails    = "PLAN-FAIL-001"     // the apply cannot finish
+	RuleLost          = "PLAN-LOST-001"     // the apply finishes, but something the plan calls unchanged is gone
+	RuleApplyMayFail  = "PLAN-FAIL-002"     // the apply may stop, depending on what the plan cannot show
 )
 
 const product = "tfimpact"
@@ -66,6 +67,8 @@ type change struct {
 	diff []sensitive.AttrChange
 	tops map[string]bool
 	know *knowledge.Resource
+	// foreign marks a provider other than AWS, even one that reuses a type name.
+	foreign bool
 }
 
 func (a *analysis) run() {
@@ -88,19 +91,10 @@ func (a *analysis) run() {
 		c := change{rc: rc, kind: rc.Change.Kind(), know: a.kb.Get(rc.Type)}
 		providerOK := rc.ProviderName == "" || rc.ProviderName == "aws" || rc.ProviderName == "registry.terraform.io/hashicorp/aws" || rc.ProviderName == "registry.opentofu.org/hashicorp/aws"
 		if !providerOK {
-			c.know = nil
+			c.know, c.foreign = nil, true
 		}
-		if !providerOK || !rc.Managed() {
+		if !rc.Managed() {
 			c.kind = plan.Unknown
-		}
-		if c.kind == plan.Unknown || (!providerOK || c.know == nil) && c.kind != plan.NoOp && c.kind != plan.Read && c.kind != plan.Forget {
-			a.add(findings.Finding{
-				RuleID: "PLAN-COVERAGE-001", Severity: findings.Low,
-				Title:          "Resource change is not fully assessed",
-				Observed:       "The resource type, provider or action combination is outside tfimpact's supported assessment scope. Generic action facts may still be reported.",
-				Recommendation: "Review this change directly in the original plan and provider documentation.",
-				Domain:         "coverage", Path: ptr(rc.Address), Tags: []string{"unassessed"},
-			})
 		}
 		c.diff = sensitive.Diff(rc.Change.Before, rc.Change.After, rc.Change.BeforeSensitive, rc.Change.AfterSensitive, rc.Change.AfterUnknown)
 		c.tops = map[string]bool{}
@@ -108,6 +102,7 @@ func (a *analysis) run() {
 			c.tops[d.Top] = true
 		}
 		a.count(c)
+		a.coverage(c)
 		changes = append(changes, c)
 	}
 	a.failures(changes)
@@ -129,6 +124,42 @@ func (a *analysis) run() {
 	findings.Sort(a.res.Findings)
 }
 
+// coverage records a change tfimpact has no rules for, so that silence about it
+// is never read as safety. Tags mean the same on every type.
+func (a *analysis) coverage(c change) {
+	reason, why := "", ""
+	switch {
+	case c.kind == plan.Unknown:
+		reason, why = findings.UnknownAction, "The plan lists an action combination tfimpact does not recognise."
+	case c.kind == plan.NoOp || c.kind == plan.Read || c.kind == plan.Forget || c.kind == plan.Update && tagOnly(c.tops):
+		return
+	case c.foreign:
+		reason, why = findings.OtherProvider, "tfimpact knows AWS only, and this resource belongs to another provider."
+	case c.know == nil:
+		reason, why = findings.UnknownType, "tfimpact has no knowledge of this resource type."
+	default:
+		return
+	}
+	a.unassessed(c, reason, "")
+	a.add(findings.Finding{
+		RuleID: RuleCoverage, Severity: findings.Low,
+		Title:          fmt.Sprintf("`%s` was not assessed", c.rc.Address),
+		Observed:       why + " What the plan does to it is counted, but not what that means.",
+		Recommendation: "Review this change directly in the original plan and provider documentation.",
+		Domain:         "coverage", Path: ptr(c.rc.Address), Tags: []string{c.rc.Type, "unassessed"},
+		Metadata: map[string]any{"resource_type": c.rc.Type, "reason": reason},
+	})
+}
+
+// unassessed adds one entry to the coverage list; attr is empty for the whole change.
+func (a *analysis) unassessed(c change, reason, attr string) {
+	u := findings.Unassessed{Address: c.rc.Address, Type: c.rc.Type, Actions: c.rc.Change.Actions, Reason: reason}
+	if attr != "" {
+		u.Attribute = ptr(attr)
+	}
+	a.res.Unassessed = append(a.res.Unassessed, u)
+}
+
 func (a *analysis) count(c change) {
 	rc := c.rc
 	switch c.kind {
@@ -146,6 +177,8 @@ func (a *analysis) count(c change) {
 		a.res.Counts.Read++
 	case plan.Forget:
 		a.res.Counts.Forget++
+	default:
+		a.res.Counts.Unrecognised++
 	}
 	if rc.PreviousAddress != "" && rc.PreviousAddress != rc.Address {
 		a.res.Counts.Move++
@@ -744,6 +777,7 @@ func (a *analysis) topChange(c change, top string) string {
 
 func (a *analysis) policy(c change, pa knowledge.PolicyAttr, beforeV, afterV any) {
 	if sensitive.IsSensitive(c.rc.Change.BeforeSensitive, []any{pa.Attr}) || sensitive.IsSensitive(c.rc.Change.AfterSensitive, []any{pa.Attr}) || sensitive.AlwaysRedacted(pa.Attr) {
+		a.unassessed(c, findings.SensitiveText, pa.Attr)
 		a.add(findings.Finding{RuleID: RulePolicyUnknown, Severity: findings.Low,
 			Title: "Sensitive policy document was not assessed", Observed: "At least one side of the policy comparison is marked sensitive; policy content is withheld.",
 			Recommendation: "Review the document using an authorised process.", Domain: "security", Path: ptr(c.rc.Address), Tags: []string{"iam", "unassessed"}})
@@ -754,6 +788,7 @@ func (a *analysis) policy(c change, pa knowledge.PolicyAttr, beforeV, afterV any
 			// A policy built from a data source or a template is known only
 			// at apply. Saying so is better than a routine line that looks
 			// like it was checked.
+			a.unassessed(c, findings.KnownAtApply, pa.Attr)
 			a.add(findings.Finding{
 				RuleID:         RulePolicyUnknown,
 				Severity:       findings.Low,
@@ -771,20 +806,20 @@ func (a *analysis) policy(c change, pa knowledge.PolicyAttr, beforeV, afterV any
 	afterDoc, ok := afterV.(string)
 	if !ok || afterDoc == "" {
 		if afterV != nil {
-			a.unassessedPolicy(c)
+			a.unassessedPolicy(c, pa.Attr)
 		}
 		return
 	}
 	afterP, err := iampolicy.Parse(afterDoc)
 	if err != nil {
-		a.unassessedPolicy(c)
+		a.unassessedPolicy(c, pa.Attr)
 		return
 	}
 	var beforeP *iampolicy.Policy
 	if s, ok := beforeV.(string); ok && s != "" {
 		beforeP, err = iampolicy.Parse(s)
 		if err != nil {
-			a.unassessedPolicy(c)
+			a.unassessedPolicy(c, pa.Attr)
 			return
 		}
 	}
@@ -834,7 +869,8 @@ func (a *analysis) policy(c change, pa knowledge.PolicyAttr, beforeV, afterV any
 	})
 }
 
-func (a *analysis) unassessedPolicy(c change) {
+func (a *analysis) unassessedPolicy(c change, attr string) {
+	a.unassessed(c, findings.Unreadable, attr)
 	a.add(findings.Finding{RuleID: RulePolicyUnknown, Severity: findings.Low,
 		Title: "Policy document was not assessed", Observed: "The plan contains a policy value outside the supported policy structure. Parser details and document content are withheld.",
 		Recommendation: "Validate the policy document and review it directly.", Domain: "security", Path: ptr(c.rc.Address), Tags: []string{"iam", "unassessed"}})
@@ -890,6 +926,9 @@ func (r ingressRule) sensitiveServices() []string {
 }
 
 func (a *analysis) ingress(c change) {
+	if c.foreign {
+		return
+	}
 	before := openIngress(c.rc.Type, c.rc.Change.BeforeMap())
 	after := openIngress(c.rc.Type, c.rc.Change.AfterMap())
 	if len(after) == 0 {

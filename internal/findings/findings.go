@@ -1,5 +1,5 @@
 // Package findings is the public result contract: the same envelope as the
-// InfraEdge toolkit findings schema 1.2, with additive plan-specific fields.
+// InfraEdge toolkit findings schema 1.3, with additive plan-specific fields.
 package findings
 
 import (
@@ -96,6 +96,8 @@ type ChangeCounts struct {
 	Import  int `json:"import"`
 	Drift   int `json:"drift"`
 	TagOnly int `json:"tag_only"`
+	// Unrecognised counts action combinations tfimpact does not know.
+	Unrecognised int `json:"unrecognised"`
 }
 
 // Routine is a group of benign changes that share a type and a change shape.
@@ -116,6 +118,26 @@ type Drift struct {
 	Address string   `json:"address"`
 	Actions []string `json:"actions"`
 	Changed []string `json:"changed_attributes"`
+}
+
+// Reasons why a change, or one attribute of it, was not assessed.
+const (
+	UnknownType   = "unknown-type"      // no knowledge file for this AWS resource type
+	OtherProvider = "other-provider"    // tfimpact knows AWS only
+	UnknownAction = "unknown-action"    // an action combination it does not recognise
+	KnownAtApply  = "known-after-apply" // the value is not in the plan yet
+	SensitiveText = "sensitive"         // the value is marked sensitive
+	Unreadable    = "unreadable"        // not a policy document it can parse
+)
+
+// Unassessed is a change the report cannot vouch for. Without an attribute the
+// whole change is meant.
+type Unassessed struct {
+	Address   string   `json:"address"`
+	Type      string   `json:"type"`
+	Actions   []string `json:"actions"`
+	Reason    string   `json:"reason"`
+	Attribute *string  `json:"attribute"`
 }
 
 // Verdicts on whether the apply will finish. ApplyNoBlocker is not a promise:
@@ -162,6 +184,7 @@ type Result struct {
 	Drift            []Drift
 	Resources        int
 	Apply            *Apply
+	Unassessed       []Unassessed
 }
 
 // Active returns unsuppressed findings sorted by severity then address.
@@ -220,7 +243,30 @@ func (r Result) Reaches(threshold Severity) bool {
 	return false
 }
 
-// Envelope renders the schema 1.2 JSON document as a map (ordered by the
+// Changes counts the changes the plan makes, leaving out reads and no-ops.
+func (r Result) Changes() int {
+	c := r.Counts
+	return c.Create + c.Update + c.Delete + c.Replace + c.Forget + c.Unrecognised
+}
+
+func (r Result) coverage() map[string]any {
+	gaps := r.Unassessed
+	if gaps == nil {
+		gaps = []Unassessed{}
+	}
+	addrs := map[string]bool{}
+	for _, u := range gaps {
+		addrs[u.Address] = true
+	}
+	return map[string]any{
+		"complete":   len(gaps) == 0,
+		"changes":    r.Changes(),
+		"assessed":   r.Changes() - len(addrs),
+		"unassessed": gaps,
+	}
+}
+
+// Envelope renders the schema 1.3 JSON document as a map (ordered by the
 // encoder). Field names and the privacy block match the toolkit contract.
 func (r Result) Envelope() map[string]any {
 	fs := make([]map[string]any, 0, len(r.Findings))
@@ -266,7 +312,7 @@ func (r Result) Envelope() map[string]any {
 		apply = &Apply{Verdict: ApplyNoBlocker}
 	}
 	return map[string]any{
-		"schema_version": "1.2",
+		"schema_version": "1.3",
 		"tool":           r.Tool,
 		"tool_version":   r.ToolVersion,
 		"generated_at":   r.GeneratedAt.UTC().Format(time.RFC3339),
@@ -301,6 +347,7 @@ func (r Result) Envelope() map[string]any {
 			"unclear":        nonNil(apply.Unclear),
 			"lost":           nonNil(apply.Lost),
 		},
+		"coverage": r.coverage(),
 		"findings": fs,
 		"routine":  routine,
 		"moves":    moves,

@@ -6,6 +6,22 @@ meaning; a rule that needs different semantics gets a new ID.
 
 ## [Unreleased]
 
+### Added
+- "Not assessed": the changes tfimpact has no rules for, grouped by type instead of one
+  low finding of three lines each. In JSON this is the new `coverage` object, with the
+  reason for every gap. The findings schema is now 1.3, with nothing removed.
+
+### Changed
+- A tag-only update is no longer called unassessed when the resource type is unknown.
+
+### Fixed
+- Changes that belong to another provider were left out of the counts, so a plan that
+  creates a `random_password` said "0 to add".
+- The report of a failing apply said an update "changes anyway" when it waits for the
+  delete that fails. Terraform updates a resource only once what depended on it is gone.
+- `docs/findings.schema.json` rejected every report with an apply or coverage finding,
+  because their domains were missing from it. A test now checks all recorded plans.
+
 ## [0.3.0] - 2026-12-28
 
 Built and published by hand, not by the release workflow. It has no signed checksums, no
