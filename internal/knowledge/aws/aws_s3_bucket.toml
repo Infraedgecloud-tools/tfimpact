@@ -33,3 +33,102 @@ not_equals = true
 [[unique]]
 attrs = ["bucket"]
 error = "BucketAlreadyOwnedByYou"
+
+[[in_use]]
+by = "aws_s3_object"
+attrs = ["bucket"]
+key = "bucket"
+error = "BucketNotEmpty"
+fix = "Refer to the bucket by `.id` where it is attached, so both are replaced together. `force_destroy = true`, applied first, lets the delete through if everything in it can go."
+
+[[in_use.when]]
+attr = "force_destroy"
+not_equals = true
+
+[[takes]]
+type = "aws_s3_bucket_policy"
+attr = "bucket"
+key = "bucket"
+severity = "high"
+
+[[takes]]
+type = "aws_s3_bucket_versioning"
+attr = "bucket"
+key = "bucket"
+severity = "high"
+
+[[takes]]
+type = "aws_s3_bucket_server_side_encryption_configuration"
+attr = "bucket"
+key = "bucket"
+severity = "high"
+
+[[takes]]
+type = "aws_s3_bucket_public_access_block"
+attr = "bucket"
+key = "bucket"
+severity = "high"
+
+[[takes]]
+type = "aws_s3_bucket_replication_configuration"
+attr = "bucket"
+key = "bucket"
+severity = "high"
+
+[[takes]]
+type = "aws_s3_bucket_object_lock_configuration"
+attr = "bucket"
+key = "bucket"
+severity = "high"
+
+[[takes]]
+type = "aws_s3_bucket_lifecycle_configuration"
+attr = "bucket"
+key = "bucket"
+severity = "medium"
+
+[[takes]]
+type = "aws_s3_bucket_logging"
+attr = "bucket"
+key = "bucket"
+severity = "medium"
+
+[[takes]]
+type = "aws_s3_bucket_notification"
+attr = "bucket"
+key = "bucket"
+severity = "medium"
+
+[[takes]]
+type = "aws_s3_bucket_cors_configuration"
+attr = "bucket"
+key = "bucket"
+severity = "medium"
+
+[[takes]]
+type = "aws_s3_bucket_website_configuration"
+attr = "bucket"
+key = "bucket"
+severity = "medium"
+
+[[takes]]
+type = "aws_s3_bucket_ownership_controls"
+attr = "bucket"
+key = "bucket"
+severity = "medium"
+
+[[takes]]
+type = "aws_s3_bucket_acl"
+attr = "bucket"
+key = "bucket"
+severity = "medium"
+
+[[takes]]
+type = "aws_s3_object"
+attr = "bucket"
+key = "bucket"
+severity = "high"
+
+[[takes.when]]
+attr = "force_destroy"
+equals = true

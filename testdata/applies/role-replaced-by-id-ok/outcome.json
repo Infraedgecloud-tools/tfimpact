@@ -1,0 +1,35 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "aws_iam_role.deploy"
+    },
+    {
+      "action": "create",
+      "address": "aws_iam_role_policy.inline"
+    },
+    {
+      "action": "create",
+      "address": "aws_iam_role_policy_attachment.read"
+    },
+    {
+      "action": "delete",
+      "address": "aws_iam_role.deploy"
+    },
+    {
+      "action": "delete",
+      "address": "aws_iam_role_policy.inline"
+    },
+    {
+      "action": "delete",
+      "address": "aws_iam_role_policy_attachment.read"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "vanished": []
+}

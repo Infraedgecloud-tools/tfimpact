@@ -19,6 +19,7 @@ type action struct{ Address, Action string }
 type outcome struct {
 	Failed, Completed []action
 	Errors            []string
+	Vanished          []string // in the state, but gone
 }
 
 func (o outcome) did(addr, act string) bool {
@@ -41,7 +42,7 @@ func TestAppliesMatchPrediction(t *testing.T) {
 	if len(dirs) < 40 {
 		t.Fatalf("found %d recorded applies, want at least 40", len(dirs))
 	}
-	failing, caught, clean, conditional := 0, 0, 0, 0
+	failing, caught, clean, conditional, lost := 0, 0, 0, 0, 0
 	for _, path := range dirs {
 		dir := filepath.Dir(path)
 		name := filepath.Base(dir)
@@ -99,6 +100,10 @@ func TestAppliesMatchPrediction(t *testing.T) {
 					t.Errorf("FALSE ALARM: %s, but it applied", c.finding.Title)
 				}
 			}
+			if len(got.Failed) == 0 && strings.Join(res.Apply.Lost, " ") != strings.Join(got.Vanished, " ") {
+				t.Errorf("said these would be lost: %v; these were: %v", res.Apply.Lost, got.Vanished)
+			}
+			lost += len(got.Vanished)
 			if strings.HasSuffix(name, "-ok") && len(got.Failed) > 0 {
 				t.Errorf("an -ok scenario failed to apply: %v", got.Errors)
 			}
@@ -133,5 +138,5 @@ func TestAppliesMatchPrediction(t *testing.T) {
 			}
 		})
 	}
-	t.Logf("%d applies failed, %d predicted; %d applied and drew no warning; %d applied and drew a conditional warning", failing, caught, clean, conditional)
+	t.Logf("%d applies failed, %d predicted; %d applied and drew no warning; %d applied and drew a conditional warning; %d resources lost by an apply that finished", failing, caught, clean, conditional, lost)
 }

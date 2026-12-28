@@ -10,13 +10,21 @@ meaning; a rule that needs different semantics gets a new ID.
 - `PLAN-FAIL-001` and `PLAN-FAIL-002`: whether the apply will finish. Terraform plans a
   refused delete or a name that is taken without complaint, and the apply then stops
   halfway.
+- `PLAN-LOST-001`: the apply reports success, but something the plan calls unchanged is
+  gone. A role policy, bucket setting or Lambda permission that refers to its parent by
+  name sees no change when the parent is replaced under the same name; it is deleted with
+  the old parent and nothing makes it again. In JSON, `apply.lost`.
 - "What this apply leaves behind": where it stops, what is destroyed and not recreated,
   what is never reached and what changes anyway. In JSON this is the new `apply` object;
   the findings schema is now 1.2, with nothing removed.
-- `testdata/applies`: 49 changes applied with real Terraform against a mock of AWS, and a
+- `testdata/applies`: 59 changes applied with real Terraform against a mock of AWS, and a
   test that compares what happened with what tfimpact predicted.
 - Knowledge of `aws_iam_user`, `aws_iam_instance_profile`, `aws_route`,
-  `aws_lb_target_group` and `aws_lb_listener`.
+  `aws_lb_target_group`, `aws_lb_listener` and `aws_cloudwatch_event_rule`.
+- More certain failures: a NAT gateway made before the old one gives up its Elastic IP, a
+  second OIDC provider for one URL, names held by EKS, ElastiCache, Kinesis, MSK,
+  OpenSearch, Redshift, AWS Backup and RDS subnet groups, and an IAM user, database
+  cluster, EKS cluster or event rule replaced while something is still attached to it.
 
 ### Changed
 - `--fail-on high` now also stops on an apply that is certain to fail, and

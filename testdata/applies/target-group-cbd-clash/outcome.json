@@ -13,5 +13,6 @@
       "action": "create",
       "address": "aws_lb_target_group.t"
     }
-  ]
+  ],
+  "vanished": []
 }

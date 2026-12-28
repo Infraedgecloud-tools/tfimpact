@@ -5,6 +5,7 @@
       "aws_s3_bucket.logs"
     ],
     "left_destroyed": [],
+    "lost": [],
     "not_applied": [
       "aws_s3_bucket_versioning.audit_logs"
     ],

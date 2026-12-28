@@ -18,3 +18,15 @@ message = "`skip_destroy` = true, so the log group is only removed from state an
 [[unique]]
 attrs = ["name"]
 error = "ResourceAlreadyExistsException"
+
+[[takes]]
+type = "aws_cloudwatch_log_metric_filter"
+attr = "log_group_name"
+key = "name"
+severity = "medium"
+
+[[takes]]
+type = "aws_cloudwatch_log_subscription_filter"
+attr = "log_group_name"
+key = "name"
+severity = "medium"

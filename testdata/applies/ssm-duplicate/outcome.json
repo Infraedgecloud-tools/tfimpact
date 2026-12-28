@@ -13,5 +13,6 @@
       "action": "create",
       "address": "aws_ssm_parameter.b"
     }
-  ]
+  ],
+  "vanished": []
 }

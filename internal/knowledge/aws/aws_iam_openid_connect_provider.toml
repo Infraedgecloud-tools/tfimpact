@@ -6,3 +6,8 @@ identity = ["url"]
 [delete]
 severity = "high"
 message = "every role that trusts this provider (for example CI deploy roles) can no longer be assumed"
+
+[[unique]]
+attrs = ["url"]
+error = "EntityAlreadyExists"
+fix = "Keep one provider for each URL and look it up with a data source everywhere else."

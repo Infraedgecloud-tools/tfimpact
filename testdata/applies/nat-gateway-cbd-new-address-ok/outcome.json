@@ -1,0 +1,23 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "aws_eip.second"
+    },
+    {
+      "action": "create",
+      "address": "aws_nat_gateway.main"
+    },
+    {
+      "action": "delete",
+      "address": "aws_nat_gateway.main"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "vanished": []
+}

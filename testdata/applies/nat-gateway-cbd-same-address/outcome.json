@@ -1,0 +1,18 @@
+{
+  "completed": [
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    }
+  ],
+  "errors": [
+    "creating EC2 NAT Gateway: operation error EC2: CreateNatGateway, https response error StatusCode: 400, api error Resource.AlreadyAssociated: Resource 127.187.48.122 is already associated."
+  ],
+  "failed": [
+    {
+      "action": "create",
+      "address": "aws_nat_gateway.main"
+    }
+  ],
+  "vanished": []
+}

@@ -13,5 +13,6 @@
       "action": "create",
       "address": "aws_security_group.web2"
     }
-  ]
+  ],
+  "vanished": []
 }

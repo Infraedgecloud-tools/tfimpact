@@ -26,3 +26,7 @@ severity = "medium"
 [[policy]]
 attr = "access_policies"
 kind = "resource"
+
+[[unique]]
+attrs = ["domain_name"]
+error = "ResourceAlreadyExistsException"

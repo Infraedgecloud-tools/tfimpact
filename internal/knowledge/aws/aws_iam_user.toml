@@ -16,3 +16,45 @@ not_equals = true
 [[unique]]
 attrs = ["name"]
 error = "EntityAlreadyExists"
+
+[[in_use]]
+by = "aws_iam_user_policy"
+attrs = ["user"]
+key = "name"
+error = "DeleteConflict"
+fix = "Refer to the user by `.id` where it is attached, so both are replaced together."
+
+[[in_use.when]]
+attr = "force_destroy"
+not_equals = true
+
+[[takes]]
+type = "aws_iam_user_policy"
+attr = "user"
+key = "name"
+severity = "high"
+
+[[takes.when]]
+attr = "force_destroy"
+equals = true
+
+[[in_use]]
+by = "aws_iam_user_policy_attachment"
+attrs = ["user"]
+key = "name"
+error = "DeleteConflict"
+fix = "Refer to the user by `.id` where it is attached, so both are replaced together."
+
+[[in_use.when]]
+attr = "force_destroy"
+not_equals = true
+
+[[takes]]
+type = "aws_iam_user_policy_attachment"
+attr = "user"
+key = "name"
+severity = "high"
+
+[[takes.when]]
+attr = "force_destroy"
+equals = true

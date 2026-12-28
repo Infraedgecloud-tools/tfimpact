@@ -1,0 +1,25 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "aws_ecr_repository.app"
+    },
+    {
+      "action": "delete",
+      "address": "aws_ecr_repository.app"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    },
+    {
+      "action": "update",
+      "address": "terraform_data.version"
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "vanished": [
+    "aws_ecr_lifecycle_policy.app"
+  ]
+}

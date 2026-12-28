@@ -794,13 +794,19 @@
       "attribute": [
         "id"
       ],
+      "resource": "module.extra.aws_vpc.v"
+    },
+    {
+      "attribute": [
+        "id"
+      ],
       "resource": "module.net[\"blue\"].aws_vpc.v"
     },
     {
       "attribute": [
         "id"
       ],
-      "resource": "module.extra.aws_vpc.v"
+      "resource": "module.net[\"green\"].aws_vpc.v"
     },
     {
       "attribute": [
@@ -813,12 +819,6 @@
         "id"
       ],
       "resource": "module.net[\"green\"].aws_security_group.web"
-    },
-    {
-      "attribute": [
-        "id"
-      ],
-      "resource": "module.net[\"green\"].aws_vpc.v"
     }
   ],
   "resource_changes": [
@@ -1599,7 +1599,7 @@
     }
   ],
   "terraform_version": "1.13.3",
-  "timestamp": "2026-12-27T21:25:02Z",
+  "timestamp": "2026-12-28T02:32:51Z",
   "variables": {
     "cost_centre": {
       "value": "platform"

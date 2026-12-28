@@ -13,5 +13,6 @@
       "action": "delete",
       "address": "aws_dynamodb_table.t"
     }
-  ]
+  ],
+  "vanished": []
 }

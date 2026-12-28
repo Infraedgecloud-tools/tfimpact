@@ -6,12 +6,13 @@
     }
   ],
   "errors": [
-    "api error RouteAlreadyExists: Route in Route Table (rtb-62db68489f6141a1f) with destination (0.0.0.0/0) already exists"
+    "api error RouteAlreadyExists: Route in Route Table (rtb-0c8ab7ff420627c84) with destination (0.0.0.0/0) already exists"
   ],
   "failed": [
     {
       "action": "create",
       "address": "aws_route.b"
     }
-  ]
+  ],
+  "vanished": []
 }

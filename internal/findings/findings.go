@@ -141,6 +141,9 @@ type Apply struct {
 	// Unclear could go either way: they wait for the loser of a race, or refer
 	// to local values, whose dependencies the plan omits.
 	Unclear []string
+	// Lost are called unchanged by the plan, but go with a resource that is
+	// replaced. Unlike the lists above, this is about an apply that finishes.
+	Lost []string
 }
 
 // Result is the full output of one run.
@@ -296,6 +299,7 @@ func (r Result) Envelope() map[string]any {
 			"not_applied":    nonNil(apply.NotApplied),
 			"still_applied":  nonNil(apply.StillApplied),
 			"unclear":        nonNil(apply.Unclear),
+			"lost":           nonNil(apply.Lost),
 		},
 		"findings": fs,
 		"routine":  routine,

@@ -71,6 +71,80 @@ func (a *analysis) failures(changes []change) {
 		a.failureFinding(f)
 	}
 	a.res.Apply = a.outlook(changes, kept)
+	stops := map[string]bool{}
+	for _, f := range kept {
+		stops[f.addr] = stops[f.addr] || f.certain
+	}
+	for _, c := range changes {
+		if c.know != nil && deleteFirst(c) && !stops[c.rc.Address] {
+			a.lost(c, byType)
+		}
+	}
+	sort.Strings(a.res.Apply.Lost)
+}
+
+// lost finds what goes with the old object and is never made again. A resource
+// that refers to its parent by name sees no change when the parent is replaced
+// under the same name, so the plan calls it unchanged.
+func (a *analysis) lost(c change, byType map[string][]change) {
+	var gone, types []string
+	key, sev := "", findings.Medium
+	for _, t := range c.know.Takes {
+		before, ok := known(c.rc.Change.BeforeMap(), nil, c.rc.Change.BeforeSensitive, t.Key)
+		if !ok || !a.equal(c, true, c, false, []string{t.Key}) || !sameRegion(c.rc.Change.BeforeMap(), c.rc.Change.AfterMap()) || !every(t.When, c.rc.Change) {
+			continue
+		}
+		n := len(gone)
+		for _, y := range byType[t.Type] {
+			if y.kind == plan.NoOp && a.samePlace(c, y) && holds(y, []string{t.Attr}, before, y.rc.Change.BeforeMap()) {
+				gone = append(gone, y.rc.Address)
+			}
+		}
+		if len(gone) == n {
+			continue
+		}
+		key, types = t.Key, append(types, t.Type)
+		if t.Severity == "high" {
+			sev = findings.High
+		}
+	}
+	if len(gone) == 0 {
+		return
+	}
+	sort.Strings(gone)
+	a.res.Apply.Lost = append(a.res.Apply.Lost, gone...)
+	addr := c.rc.Address
+	verb, them, what := "is", "it", "`"+gone[0]+"`"
+	if len(gone) > 1 {
+		verb, them, what = "are", "them", fmt.Sprintf("%d resources attached to it", len(gone))
+	}
+	const most = 5
+	list, more := gone, ""
+	if len(list) > most {
+		list, more = gone[:most], fmt.Sprintf(" and %d more", len(gone)-most)
+	}
+	a.add(findings.Finding{
+		RuleID: RuleLost, Severity: sev,
+		Title: fmt.Sprintf("Replacing `%s` silently removes %s", addr, what),
+		Observed: fmt.Sprintf("`%s`%s %s deleted along with the old object. The plan calls %s unchanged, because the `%s` %s attached by stays the same, so nothing makes %s again. The apply reports success, and only the next plan shows the gap.",
+			strings.Join(list, "`, `"), more, verb, them, key, map[bool]string{true: "they are", false: "it is"}[len(gone) > 1], them),
+		Recommendation: fmt.Sprintf("Refer to `%s` by `.id` instead of `.%s`, or name it in `replace_triggered_by`, so everything is replaced together. Otherwise plan and apply again straight afterwards.", plan.ConfigAddress(addr), key),
+		Domain:         "apply", Path: ptr(addr), Tags: append(types, "lost"),
+		Metadata: map[string]any{"resource_type": c.rc.Type, "lost": gone},
+	})
+}
+
+// sameRegion is false only when both name a region and they differ. Many types
+// leave it out and take the provider's.
+func sameRegion(x, y map[string]any) bool {
+	xr, _ := x["region"].(string)
+	yr, _ := y["region"].(string)
+	return xr == yr || xr == "" || yr == ""
+}
+
+// samePlace reports whether two existing objects are in one account and region.
+func (a *analysis) samePlace(x, y change) bool {
+	return a.sameProvider(x, y) && sameRegion(x.rc.Change.BeforeMap(), y.rc.Change.BeforeMap())
 }
 
 func deletes(k plan.Kind) bool { return k == plan.Delete || k == plan.Replace }
@@ -98,12 +172,15 @@ func blocked(c change) []failure {
 func (a *analysis) inUse(c change, byType map[string][]change) []failure {
 	for _, u := range c.know.InUse {
 		key, ok := known(c.rc.Change.BeforeMap(), nil, c.rc.Change.BeforeSensitive, u.Key)
-		if !ok {
+		if !ok || !every(u.When, c.rc.Change) {
 			continue
 		}
 		for _, y := range byType[u.By] {
 			if y.kind != plan.NoOp && y.kind != plan.Update {
 				continue // being removed too; Terraform orders the two
+			}
+			if !a.samePlace(c, y) {
+				continue
 			}
 			if !holds(y, u.Attrs, key, y.rc.Change.BeforeMap()) {
 				continue
@@ -118,9 +195,12 @@ func (a *analysis) inUse(c change, byType map[string][]change) []failure {
 			if c.kind == plan.Replace {
 				why += ", and is only updated after the old one is gone"
 			}
+			fix := u.Fix
+			if fix == "" {
+				fix = "Add `lifecycle { create_before_destroy = true }` and let the name vary (`name_prefix`), so the new one is in use before the old one is deleted."
+			}
 			return []failure{{
-				addr: c.rc.Address, typ: c.rc.Type, destroy: true, certain: certain, code: u.Error, why: why, other: y.rc.Address,
-				fix: "Add `lifecycle { create_before_destroy = true }` and let the name vary (`name_prefix`), so the new one is in use before the old one is deleted.",
+				addr: c.rc.Address, typ: c.rc.Type, destroy: true, certain: certain, code: u.Error, why: why, other: y.rc.Address, fix: fix,
 			}}
 		}
 	}
@@ -199,12 +279,16 @@ func (a *analysis) clashes(c change, named map[nameKey][]change) []failure {
 		}
 		label := attrList(u.Attrs[:1])
 		fix := fmt.Sprintf("Give the new one a different %s.", label)
+		early := fmt.Sprintf("Let %s vary (`name_prefix`, or a value that changes with the replacement), or remove `create_before_destroy`.", label)
+		if u.Fix != "" {
+			fix, early = u.Fix, u.Fix
+		}
 		if c.kind == plan.Replace && a.equal(c, true, c, false, attrs) {
 			switch {
 			case c.rc.Change.CreateBeforeDestroy():
 				out = append(out, failure{addr: c.rc.Address, typ: c.rc.Type, certain: true, code: u.Error,
 					why: fmt.Sprintf("`create_before_destroy` makes the new one while the old one still has the same %s", label),
-					fix: fmt.Sprintf("Let %s vary (`name_prefix`, or a value that changes with the replacement), or remove `create_before_destroy`.", label)})
+					fix: early})
 			case len(u.HeldWhen) > 0 && every(u.HeldWhen, c.rc.Change):
 				out = append(out, failure{addr: c.rc.Address, typ: c.rc.Type, certain: true, code: u.Error, why: u.HeldMessage, fix: fix})
 			}
@@ -286,6 +370,10 @@ func (a *analysis) value(c change, before bool, attr string) (string, bool) {
 	v, _ := knowledge.LookupPath(vals, attr)
 	if v == nil || v == "" {
 		return "null", true
+	}
+	if c.rc.Type == "aws_iam_openid_connect_provider" && attr == "url" {
+		// The state drops the scheme that the configuration has.
+		v = strings.TrimPrefix(fmt.Sprint(v), "https://")
 	}
 	return fmt.Sprintf("val:%v", v), true
 }

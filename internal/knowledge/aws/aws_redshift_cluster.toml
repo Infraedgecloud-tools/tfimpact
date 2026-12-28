@@ -41,3 +41,7 @@ attr = "encrypted"
 unsafe = false
 message = "encryption at rest is off"
 severity = "high"
+
+[[unique]]
+attrs = ["cluster_identifier"]
+error = "ClusterAlreadyExists"

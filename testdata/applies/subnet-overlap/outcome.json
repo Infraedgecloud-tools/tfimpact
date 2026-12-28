@@ -13,5 +13,6 @@
       "action": "create",
       "address": "aws_subnet.b"
     }
-  ]
+  ],
+  "vanished": []
 }

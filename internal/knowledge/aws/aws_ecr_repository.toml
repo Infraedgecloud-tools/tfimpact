@@ -39,3 +39,15 @@ not_equals = true
 [[unique]]
 attrs = ["name"]
 error = "RepositoryAlreadyExistsException"
+
+[[takes]]
+type = "aws_ecr_repository_policy"
+attr = "repository"
+key = "name"
+severity = "high"
+
+[[takes]]
+type = "aws_ecr_lifecycle_policy"
+attr = "repository"
+key = "name"
+severity = "medium"

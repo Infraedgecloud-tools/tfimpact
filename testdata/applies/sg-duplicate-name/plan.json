@@ -139,7 +139,7 @@
           "address": "aws_security_group.web",
           "identity": {
             "account_id": "",
-            "id": "sg-cf8bc425b73677e7e",
+            "id": "sg-9d8311298edf6c749",
             "region": "eu-west-2"
           },
           "identity_schema_version": 0,
@@ -155,10 +155,10 @@
           },
           "type": "aws_security_group",
           "values": {
-            "arn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-cf8bc425b73677e7e",
+            "arn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-9d8311298edf6c749",
             "description": "x",
             "egress": [],
-            "id": "sg-cf8bc425b73677e7e",
+            "id": "sg-9d8311298edf6c749",
             "ingress": [],
             "name": "web",
             "name_prefix": "",
@@ -171,7 +171,7 @@
               "Project": "fixture"
             },
             "timeouts": null,
-            "vpc_id": "vpc-c33a969a24f021273"
+            "vpc_id": "vpc-536b038f709a37253"
           }
         },
         {
@@ -203,7 +203,7 @@
               "Project": "fixture"
             },
             "timeouts": null,
-            "vpc_id": "vpc-c33a969a24f021273"
+            "vpc_id": "vpc-536b038f709a37253"
           }
         },
         {
@@ -253,7 +253,7 @@
           "address": "aws_vpc.v",
           "identity": {
             "account_id": "",
-            "id": "vpc-c33a969a24f021273",
+            "id": "vpc-536b038f709a37253",
             "region": "eu-west-2"
           },
           "identity_schema_version": 0,
@@ -268,17 +268,17 @@
           },
           "type": "aws_vpc",
           "values": {
-            "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-c33a969a24f021273",
+            "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-536b038f709a37253",
             "assign_generated_ipv6_cidr_block": false,
             "cidr_block": "10.0.0.0/16",
-            "default_network_acl_id": "acl-2e60404122a3898d1",
-            "default_route_table_id": "rtb-27af1c7e15903b9e6",
-            "default_security_group_id": "sg-b153d5d4f8a3e7103",
+            "default_network_acl_id": "acl-db9fde226321bb282",
+            "default_route_table_id": "rtb-8c211661bdd016b48",
+            "default_security_group_id": "sg-d964370bc96e15dd3",
             "dhcp_options_id": "default",
             "enable_dns_hostnames": false,
             "enable_dns_support": true,
             "enable_network_address_usage_metrics": false,
-            "id": "vpc-c33a969a24f021273",
+            "id": "vpc-536b038f709a37253",
             "instance_tenancy": "default",
             "ipv4_ipam_pool_id": null,
             "ipv4_netmask_length": null,
@@ -287,7 +287,7 @@
             "ipv6_cidr_block_network_border_group": "",
             "ipv6_ipam_pool_id": "",
             "ipv6_netmask_length": 0,
-            "main_route_table_id": "rtb-27af1c7e15903b9e6",
+            "main_route_table_id": "rtb-8c211661bdd016b48",
             "network_firewall_association": [],
             "owner_id": "123456789012",
             "region": "eu-west-2",
@@ -314,7 +314,7 @@
             ],
             "identity": {
               "account_id": "",
-              "id": "sg-cf8bc425b73677e7e",
+              "id": "sg-9d8311298edf6c749",
               "region": "eu-west-2"
             },
             "identity_schema_version": 0,
@@ -330,10 +330,10 @@
             },
             "type": "aws_security_group",
             "values": {
-              "arn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-cf8bc425b73677e7e",
+              "arn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-9d8311298edf6c749",
               "description": "x",
               "egress": [],
-              "id": "sg-cf8bc425b73677e7e",
+              "id": "sg-9d8311298edf6c749",
               "ingress": [],
               "name": "web",
               "name_prefix": "",
@@ -346,7 +346,7 @@
                 "Project": "fixture"
               },
               "timeouts": null,
-              "vpc_id": "vpc-c33a969a24f021273"
+              "vpc_id": "vpc-536b038f709a37253"
             }
           },
           {
@@ -397,7 +397,7 @@
             "address": "aws_vpc.v",
             "identity": {
               "account_id": "",
-              "id": "vpc-c33a969a24f021273",
+              "id": "vpc-536b038f709a37253",
               "region": "eu-west-2"
             },
             "identity_schema_version": 0,
@@ -412,17 +412,17 @@
             },
             "type": "aws_vpc",
             "values": {
-              "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-c33a969a24f021273",
+              "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-536b038f709a37253",
               "assign_generated_ipv6_cidr_block": false,
               "cidr_block": "10.0.0.0/16",
-              "default_network_acl_id": "acl-2e60404122a3898d1",
-              "default_route_table_id": "rtb-27af1c7e15903b9e6",
-              "default_security_group_id": "sg-b153d5d4f8a3e7103",
+              "default_network_acl_id": "acl-db9fde226321bb282",
+              "default_route_table_id": "rtb-8c211661bdd016b48",
+              "default_security_group_id": "sg-d964370bc96e15dd3",
               "dhcp_options_id": "default",
               "enable_dns_hostnames": false,
               "enable_dns_support": true,
               "enable_network_address_usage_metrics": false,
-              "id": "vpc-c33a969a24f021273",
+              "id": "vpc-536b038f709a37253",
               "instance_tenancy": "default",
               "ipv4_ipam_pool_id": null,
               "ipv4_netmask_length": null,
@@ -431,7 +431,7 @@
               "ipv6_cidr_block_network_border_group": "",
               "ipv6_ipam_pool_id": "",
               "ipv6_netmask_length": 0,
-              "main_route_table_id": "rtb-27af1c7e15903b9e6",
+              "main_route_table_id": "rtb-8c211661bdd016b48",
               "network_firewall_association": [],
               "owner_id": "123456789012",
               "region": "eu-west-2",
@@ -462,10 +462,10 @@
           "no-op"
         ],
         "after": {
-          "arn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-cf8bc425b73677e7e",
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-9d8311298edf6c749",
           "description": "x",
           "egress": [],
-          "id": "sg-cf8bc425b73677e7e",
+          "id": "sg-9d8311298edf6c749",
           "ingress": [],
           "name": "web",
           "name_prefix": "",
@@ -478,11 +478,11 @@
             "Project": "fixture"
           },
           "timeouts": null,
-          "vpc_id": "vpc-c33a969a24f021273"
+          "vpc_id": "vpc-536b038f709a37253"
         },
         "after_identity": {
           "account_id": "",
-          "id": "sg-cf8bc425b73677e7e",
+          "id": "sg-9d8311298edf6c749",
           "region": "eu-west-2"
         },
         "after_sensitive": {
@@ -493,10 +493,10 @@
         },
         "after_unknown": {},
         "before": {
-          "arn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-cf8bc425b73677e7e",
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-9d8311298edf6c749",
           "description": "x",
           "egress": [],
-          "id": "sg-cf8bc425b73677e7e",
+          "id": "sg-9d8311298edf6c749",
           "ingress": [],
           "name": "web",
           "name_prefix": "",
@@ -509,11 +509,11 @@
             "Project": "fixture"
           },
           "timeouts": null,
-          "vpc_id": "vpc-c33a969a24f021273"
+          "vpc_id": "vpc-536b038f709a37253"
         },
         "before_identity": {
           "account_id": "",
-          "id": "sg-cf8bc425b73677e7e",
+          "id": "sg-9d8311298edf6c749",
           "region": "eu-west-2"
         },
         "before_sensitive": {
@@ -545,7 +545,7 @@
             "Project": "fixture"
           },
           "timeouts": null,
-          "vpc_id": "vpc-c33a969a24f021273"
+          "vpc_id": "vpc-536b038f709a37253"
         },
         "after_identity": {
           "account_id": null,
@@ -667,17 +667,17 @@
           "no-op"
         ],
         "after": {
-          "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-c33a969a24f021273",
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-536b038f709a37253",
           "assign_generated_ipv6_cidr_block": false,
           "cidr_block": "10.0.0.0/16",
-          "default_network_acl_id": "acl-2e60404122a3898d1",
-          "default_route_table_id": "rtb-27af1c7e15903b9e6",
-          "default_security_group_id": "sg-b153d5d4f8a3e7103",
+          "default_network_acl_id": "acl-db9fde226321bb282",
+          "default_route_table_id": "rtb-8c211661bdd016b48",
+          "default_security_group_id": "sg-d964370bc96e15dd3",
           "dhcp_options_id": "default",
           "enable_dns_hostnames": false,
           "enable_dns_support": true,
           "enable_network_address_usage_metrics": false,
-          "id": "vpc-c33a969a24f021273",
+          "id": "vpc-536b038f709a37253",
           "instance_tenancy": "default",
           "ipv4_ipam_pool_id": null,
           "ipv4_netmask_length": null,
@@ -686,7 +686,7 @@
           "ipv6_cidr_block_network_border_group": "",
           "ipv6_ipam_pool_id": "",
           "ipv6_netmask_length": 0,
-          "main_route_table_id": "rtb-27af1c7e15903b9e6",
+          "main_route_table_id": "rtb-8c211661bdd016b48",
           "network_firewall_association": [],
           "owner_id": "123456789012",
           "region": "eu-west-2",
@@ -698,7 +698,7 @@
         },
         "after_identity": {
           "account_id": "",
-          "id": "vpc-c33a969a24f021273",
+          "id": "vpc-536b038f709a37253",
           "region": "eu-west-2"
         },
         "after_sensitive": {
@@ -708,17 +708,17 @@
         },
         "after_unknown": {},
         "before": {
-          "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-c33a969a24f021273",
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-536b038f709a37253",
           "assign_generated_ipv6_cidr_block": false,
           "cidr_block": "10.0.0.0/16",
-          "default_network_acl_id": "acl-2e60404122a3898d1",
-          "default_route_table_id": "rtb-27af1c7e15903b9e6",
-          "default_security_group_id": "sg-b153d5d4f8a3e7103",
+          "default_network_acl_id": "acl-db9fde226321bb282",
+          "default_route_table_id": "rtb-8c211661bdd016b48",
+          "default_security_group_id": "sg-d964370bc96e15dd3",
           "dhcp_options_id": "default",
           "enable_dns_hostnames": false,
           "enable_dns_support": true,
           "enable_network_address_usage_metrics": false,
-          "id": "vpc-c33a969a24f021273",
+          "id": "vpc-536b038f709a37253",
           "instance_tenancy": "default",
           "ipv4_ipam_pool_id": null,
           "ipv4_netmask_length": null,
@@ -727,7 +727,7 @@
           "ipv6_cidr_block_network_border_group": "",
           "ipv6_ipam_pool_id": "",
           "ipv6_netmask_length": 0,
-          "main_route_table_id": "rtb-27af1c7e15903b9e6",
+          "main_route_table_id": "rtb-8c211661bdd016b48",
           "network_firewall_association": [],
           "owner_id": "123456789012",
           "region": "eu-west-2",
@@ -739,7 +739,7 @@
         },
         "before_identity": {
           "account_id": "",
-          "id": "vpc-c33a969a24f021273",
+          "id": "vpc-536b038f709a37253",
           "region": "eu-west-2"
         },
         "before_sensitive": {
@@ -762,10 +762,10 @@
           "update"
         ],
         "after": {
-          "arn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-cf8bc425b73677e7e",
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-9d8311298edf6c749",
           "description": "x",
           "egress": [],
-          "id": "sg-cf8bc425b73677e7e",
+          "id": "sg-9d8311298edf6c749",
           "ingress": [],
           "name": "web",
           "name_prefix": "",
@@ -778,7 +778,7 @@
             "Project": "fixture"
           },
           "timeouts": null,
-          "vpc_id": "vpc-c33a969a24f021273"
+          "vpc_id": "vpc-536b038f709a37253"
         },
         "after_sensitive": {
           "egress": [],
@@ -788,10 +788,10 @@
         },
         "after_unknown": {},
         "before": {
-          "arn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-cf8bc425b73677e7e",
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-9d8311298edf6c749",
           "description": "x",
           "egress": [],
-          "id": "sg-cf8bc425b73677e7e",
+          "id": "sg-9d8311298edf6c749",
           "ingress": [],
           "name": "web",
           "name_prefix": "",
@@ -804,7 +804,7 @@
             "Project": "fixture"
           },
           "timeouts": null,
-          "vpc_id": "vpc-c33a969a24f021273"
+          "vpc_id": "vpc-536b038f709a37253"
         },
         "before_sensitive": {
           "egress": [],
@@ -896,17 +896,17 @@
           "update"
         ],
         "after": {
-          "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-c33a969a24f021273",
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-536b038f709a37253",
           "assign_generated_ipv6_cidr_block": false,
           "cidr_block": "10.0.0.0/16",
-          "default_network_acl_id": "acl-2e60404122a3898d1",
-          "default_route_table_id": "rtb-27af1c7e15903b9e6",
-          "default_security_group_id": "sg-b153d5d4f8a3e7103",
+          "default_network_acl_id": "acl-db9fde226321bb282",
+          "default_route_table_id": "rtb-8c211661bdd016b48",
+          "default_security_group_id": "sg-d964370bc96e15dd3",
           "dhcp_options_id": "default",
           "enable_dns_hostnames": false,
           "enable_dns_support": true,
           "enable_network_address_usage_metrics": false,
-          "id": "vpc-c33a969a24f021273",
+          "id": "vpc-536b038f709a37253",
           "instance_tenancy": "default",
           "ipv4_ipam_pool_id": null,
           "ipv4_netmask_length": null,
@@ -915,7 +915,7 @@
           "ipv6_cidr_block_network_border_group": "",
           "ipv6_ipam_pool_id": "",
           "ipv6_netmask_length": 0,
-          "main_route_table_id": "rtb-27af1c7e15903b9e6",
+          "main_route_table_id": "rtb-8c211661bdd016b48",
           "network_firewall_association": [],
           "owner_id": "123456789012",
           "region": "eu-west-2",
@@ -932,17 +932,17 @@
         },
         "after_unknown": {},
         "before": {
-          "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-c33a969a24f021273",
+          "arn": "arn:aws:ec2:eu-west-2:123456789012:vpc/vpc-536b038f709a37253",
           "assign_generated_ipv6_cidr_block": false,
           "cidr_block": "10.0.0.0/16",
-          "default_network_acl_id": "acl-2e60404122a3898d1",
-          "default_route_table_id": "rtb-27af1c7e15903b9e6",
-          "default_security_group_id": "sg-b153d5d4f8a3e7103",
+          "default_network_acl_id": "acl-db9fde226321bb282",
+          "default_route_table_id": "rtb-8c211661bdd016b48",
+          "default_security_group_id": "sg-d964370bc96e15dd3",
           "dhcp_options_id": "default",
           "enable_dns_hostnames": false,
           "enable_dns_support": true,
           "enable_network_address_usage_metrics": false,
-          "id": "vpc-c33a969a24f021273",
+          "id": "vpc-536b038f709a37253",
           "instance_tenancy": "default",
           "ipv4_ipam_pool_id": null,
           "ipv4_netmask_length": null,
@@ -951,7 +951,7 @@
           "ipv6_cidr_block_network_border_group": "",
           "ipv6_ipam_pool_id": "",
           "ipv6_netmask_length": 0,
-          "main_route_table_id": "rtb-27af1c7e15903b9e6",
+          "main_route_table_id": "rtb-8c211661bdd016b48",
           "network_firewall_association": [],
           "owner_id": "123456789012",
           "region": "eu-west-2",
@@ -973,7 +973,7 @@
     }
   ],
   "terraform_version": "1.13.3",
-  "timestamp": "2026-12-27T21:18:14Z",
+  "timestamp": "2026-12-28T02:39:33Z",
   "variables": {
     "cost_centre": {
       "value": "platform"

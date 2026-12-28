@@ -1,0 +1,55 @@
+{
+  "completed": [
+    {
+      "action": "create",
+      "address": "aws_s3_bucket.logs"
+    },
+    {
+      "action": "create",
+      "address": "aws_s3_bucket_lifecycle_configuration.logs"
+    },
+    {
+      "action": "create",
+      "address": "aws_s3_bucket_policy.logs"
+    },
+    {
+      "action": "create",
+      "address": "aws_s3_bucket_public_access_block.logs"
+    },
+    {
+      "action": "create",
+      "address": "aws_s3_bucket_versioning.logs"
+    },
+    {
+      "action": "delete",
+      "address": "aws_s3_bucket.logs"
+    },
+    {
+      "action": "delete",
+      "address": "aws_s3_bucket_lifecycle_configuration.logs"
+    },
+    {
+      "action": "delete",
+      "address": "aws_s3_bucket_policy.logs"
+    },
+    {
+      "action": "delete",
+      "address": "aws_s3_bucket_public_access_block.logs"
+    },
+    {
+      "action": "delete",
+      "address": "aws_s3_bucket_versioning.logs"
+    },
+    {
+      "action": "update",
+      "address": "aws_ssm_parameter.bystander"
+    },
+    {
+      "action": "update",
+      "address": "terraform_data.version"
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "vanished": []
+}

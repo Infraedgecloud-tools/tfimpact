@@ -14,3 +14,7 @@ message = "no final snapshot will be taken (Memcached cannot snapshot; Redis wou
 attr = "node_type"
 effect = "nodes are replaced; the cache is cold afterwards"
 severity = "medium"
+
+[[unique]]
+attrs = ["cluster_id"]
+error = "CacheClusterAlreadyExists"

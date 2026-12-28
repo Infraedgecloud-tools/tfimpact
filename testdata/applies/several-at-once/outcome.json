@@ -31,5 +31,6 @@
       "action": "delete",
       "address": "aws_s3_bucket.logs"
     }
-  ]
+  ],
+  "vanished": []
 }

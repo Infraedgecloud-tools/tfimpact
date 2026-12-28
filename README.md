@@ -68,10 +68,13 @@ WHAT THIS APPLY LEAVES BEHIND
        remove create_before_destroy.
 ```
 
-It is [one of 49 changes](testdata/applies/) that were planned and then really applied, with Terraform against a
+It is [one of 59 changes](testdata/applies/) that were planned and then really applied, with Terraform against a
 mock of AWS, to record what happened. A test compares every recording with what tfimpact said beforehand. Of the
-49 applies, 29 failed and tfimpact predicted each one. It never said "will fail" about one that worked.
+59 applies, 32 failed and tfimpact predicted each one. It never said "will fail" about one that worked.
 The scenarios were written for this project, so that is a regression test, not a measure of how it does on your plans.
+
+An apply can also succeed and still lose something. Replace an IAM role and the policy attached to it by name
+goes with the old role, while the plan calls it unchanged. `PLAN-LOST-001` names what will be missing.
 
 `PLAN-FAIL-001` means the plan alone settles it. `PLAN-FAIL-002` means it depends on something the plan cannot
 show, such as whether a bucket is empty, and names what to check. No finding is not a promise: permissions,
@@ -202,6 +205,7 @@ they have not been run on those providers in this change.
 |---|---|
 | `PLAN-FAIL-001` | The apply cannot finish: deletion or termination protection, a missing final snapshot, a name still taken, a target group still in use, a duplicate rule or route, a subnet range that overlaps or falls outside its VPC. |
 | `PLAN-FAIL-002` | The apply stops if something the plan cannot show is true: a bucket, repository or zone that is not empty, or a rename whose create runs before its delete. |
+| `PLAN-LOST-001` | The apply succeeds, but something the plan calls unchanged is gone: a role policy, bucket setting or Lambda permission that refers to its parent by name, when the parent is replaced. |
 | `PLAN-DATA-001` / `PLAN-DATA-002` | A resource that holds data is destroyed or replaced. Names what is lost and whether a final snapshot, deletion protection, point-in-time recovery or a recovery window softens it. |
 | `PLAN-RENAME-001` | A resource was renamed in code without a `moved` block: the plan destroys one address and creates another with the same name. |
 | `PLAN-REPLACE-001` | Anything else replaced, with the attribute that forced it and the service effect (new DNS name, new IP, dependent resources). A replacement that changes nothing outside Terraform, such as a certificate validation wait or an underscore-named DNS record, is listed as routine instead. |

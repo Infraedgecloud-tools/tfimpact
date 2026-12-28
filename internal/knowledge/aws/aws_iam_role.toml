@@ -10,3 +10,23 @@ kind = "trust"
 [[unique]]
 attrs = ["name"]
 error = "EntityAlreadyExists"
+
+[[takes]]
+type = "aws_iam_role_policy_attachment"
+attr = "role"
+key = "name"
+severity = "high"
+
+[[takes.when]]
+attr = "managed_policy_arns[0]"
+present = true
+
+[[takes]]
+type = "aws_iam_role_policy"
+attr = "role"
+key = "name"
+severity = "high"
+
+[[takes.when]]
+attr = "inline_policy[0]"
+present = true

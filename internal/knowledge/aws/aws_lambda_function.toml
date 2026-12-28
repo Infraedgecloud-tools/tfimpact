@@ -13,3 +13,27 @@ severity = "medium"
 [[unique]]
 attrs = ["function_name"]
 error = "ResourceConflictException: Function already exist"
+
+[[takes]]
+type = "aws_lambda_permission"
+attr = "function_name"
+key = "function_name"
+severity = "high"
+
+[[takes]]
+type = "aws_lambda_alias"
+attr = "function_name"
+key = "function_name"
+severity = "high"
+
+[[takes]]
+type = "aws_lambda_function_url"
+attr = "function_name"
+key = "function_name"
+severity = "high"
+
+[[takes]]
+type = "aws_lambda_function_event_invoke_config"
+attr = "function_name"
+key = "function_name"
+severity = "medium"

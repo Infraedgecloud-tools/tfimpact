@@ -9,3 +9,7 @@ identity = ["name"]
 attr = "shard_count"
 effect = "the stream is resharded; producers and consumers see shards split or merge"
 severity = "low"
+
+[[unique]]
+attrs = ["name"]
+error = "ResourceInUseException: Stream already exists"
