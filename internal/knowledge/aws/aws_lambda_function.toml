@@ -10,6 +10,12 @@ attr = "reserved_concurrent_executions"
 effect = "concurrency is capped; a value of 0 stops the function being invoked at all"
 severity = "medium"
 
+[[disruptive]]
+attr = "runtime"
+effect = "the function's code runs on another language version as soon as this is applied, and no plan can show whether the code, its packages and its layers work there"
+severity = "medium"
+advice = "Run the function on the new runtime with its own test events first. Going back means setting the old runtime again, which AWS refuses once it blocks updates for that runtime: publish a version and call it through an alias if that day is near."
+
 [[unique]]
 attrs = ["function_name"]
 error = "ResourceConflictException: Function already exist"

@@ -7,6 +7,10 @@ meaning; a rule that needs different semantics gets a new ID.
 ## [Unreleased]
 
 ### Added
+- A changed Lambda `runtime` is a medium `PLAN-DISRUPT-001`. It used to be a routine change,
+  although the plan of an upgrade that breaks every call looks the same as one that works.
+- Knowledge files: `advice` in `[[disruptive]]`, for a change where a maintenance window is
+  not what helps.
 - "Not assessed": the changes tfimpact has no rules for, grouped by type instead of one
   low finding of three lines each. In JSON this is the new `coverage` object, with the
   reason for every gap. The findings schema is now 1.3, with nothing removed.

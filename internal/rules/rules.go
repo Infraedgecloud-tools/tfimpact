@@ -660,12 +660,16 @@ func (a *analysis) updated(c change) {
 			if s, ok := findings.Parse(d.Severity); ok {
 				sev = s
 			}
+			advice := "Apply in a maintenance window or confirm that clients tolerate the interruption."
+			if d.Advice != "" {
+				advice = d.Advice
+			}
 			a.add(findings.Finding{
 				RuleID:         RuleDisruptive,
 				Severity:       sev,
 				Title:          fmt.Sprintf("`%s`: changing `%s` in place has a service effect", c.rc.Address, d.Attr),
 				Observed:       fmt.Sprintf("`%s` changes %s: %s.", d.Attr, a.topChange(c, d.Attr), d.Effect),
-				Recommendation: "Apply in a maintenance window or confirm that clients tolerate the interruption.",
+				Recommendation: advice,
 				Domain:         "availability",
 				Path:           ptr(c.rc.Address),
 				Tags:           []string{c.rc.Type, "disruptive", d.Attr},

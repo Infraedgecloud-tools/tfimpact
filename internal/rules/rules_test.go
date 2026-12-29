@@ -280,3 +280,20 @@ func TestForgetIsRoutine(t *testing.T) {
 		t.Fatalf("forget handling wrong: %s %+v %+v", titles(r), r.Counts, r.Routine)
 	}
 }
+
+// The plan of a runtime change is one line and always succeeds. Whether the function still works is not in it.
+func TestLambdaRuntimeChangeIsNotRoutine(t *testing.T) {
+	fn := func(runtime string, memory int) map[string]any {
+		return map[string]any{"function_name": "orders", "runtime": runtime, "memory_size": memory}
+	}
+	r := analyze(t, wrap(rc("aws_lambda_function.f", "aws_lambda_function", []string{"update"}, "", fn("python3.9", 128), fn("python3.13", 128))))
+	if len(r.Findings) != 1 || r.Findings[0].RuleID != RuleDisruptive || r.Findings[0].Severity != findings.Medium {
+		t.Fatalf("want one medium %s, got %s", RuleDisruptive, titles(r))
+	}
+	if got := r.Findings[0].Recommendation; !strings.Contains(got, "own test events") || strings.Contains(got, "maintenance window") {
+		t.Errorf("recommendation: %s", got)
+	}
+	if r := analyze(t, wrap(rc("aws_lambda_function.f", "aws_lambda_function", []string{"update"}, "", fn("python3.13", 128), fn("python3.13", 256)))); len(r.Findings) != 0 {
+		t.Errorf("a change of memory is routine, got %s", titles(r))
+	}
+}

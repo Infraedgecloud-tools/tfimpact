@@ -185,6 +185,7 @@ type Disruptive struct {
 	Attr     string `toml:"attr"`
 	Effect   string `toml:"effect"`
 	Severity string `toml:"severity"` // low, medium, high; default medium
+	Advice   string `toml:"advice"`   // what to do first; default: a maintenance window
 }
 
 // PolicyAttr names an attribute carrying an IAM policy document.
